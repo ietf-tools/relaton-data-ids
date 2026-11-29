@@ -17,14 +17,14 @@ abstract:
 - content: "<p>HTTP applications frequently expose one logical object through several
     representations or resources. Ordinary HTTP entity tags identify selected representations;
     they do not, by themselves, provide a conditional-update mechanism spanning different
-    request targets. This document specifies Agentic State Transfer (AST), an HTTP
-    profile for preventing lost updates to shared application state. AST Core requires
-    a client to mutate the State-Bearing Resource using the strong ETag of its State-Bearing
-    Representation and the standard If- Match field. AST Semantic uses Semantic-ETag
-    and If-Semantic-Match when a protected mutation targets a different resource or
-    representation in the same concurrency domain. The profile also defines state
-    discovery, atomic compare-and-commit behavior, conflict handling, deferred processing,
-    caching constraints, and security requirements.</p>"
+    request targets. This Experimental document specifies Agentic State Transfer (AST),
+    an HTTP profile for preventing lost updates to shared application state. It designates
+    one State-Bearing Resource for each concurrency domain and requires every Core
+    protected mutation to target that resource using the strong ETag of its State-Bearing
+    Representation in the standard If-Match field. The profile also defines all-writer
+    atomicity, strict nonmutating failure, deferred-commit protection, reconciliation
+    after conflict, state discovery, cache and representation constraints, and security
+    requirements. It uses only existing HTTP conditional request fields.</p>"
   language:
   - en
   script:
@@ -60,6 +60,16 @@ relation:
       primary: true
     formattedref:
       content: draft-jurkovikj-httpapi-agentic-state-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-jurkovikj-httpapi-agentic-state-03
+    docid:
+    - id: draft-jurkovikj-httpapi-agentic-state-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-jurkovikj-httpapi-agentic-state-03
       format: text/plain
 ext:
   schema-version: v1.0.1

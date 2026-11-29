@@ -14,11 +14,13 @@ docid:
   primary: true
 abstract:
 - content: "<p>This document specifies epoch checkpoints, the transparency witness
-    and the anchoring of checkpoints as SCITT Signed Statements for the Cedulon audit
-    layer. The spend receipt, rail-extract reconciliation and trust-root rules live
+    and the anchoring of checkpoints for the Cedulon audit layer. The object an audit
+    hashes is the bare checkpoint COSE_Sign1. Registering a SCITT Signed Statement
+    remains allowed (MUST-T11-14) and that outer statement is not the object the audit
+    matches. The spend receipt, rail-extract reconciliation and trust-root rules live
     in the companion Cedulon Core document. A verifier that pins a witness key and
     holds a usable issuer root can detect a withheld or rolled-back checkpoint from
-    a body that answers to that root (MUST-T11-16); without those pins the suppression
+    a body that answers to that root (MUST- T11-16); without those pins the suppression
     guarantee is conditional.</p>"
   language:
   - en
@@ -45,6 +47,16 @@ relation:
       primary: true
     formattedref:
       content: draft-dogru-cedulon-checkpoint-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-dogru-cedulon-checkpoint-02
+    docid:
+    - id: draft-dogru-cedulon-checkpoint-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-dogru-cedulon-checkpoint-02
       format: text/plain
 ext:
   schema-version: v1.0.1
