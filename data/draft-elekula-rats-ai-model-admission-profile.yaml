@@ -14,23 +14,23 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>AI inference environments dynamically load, transform, configure, and
-    execute model artifacts across heterogeneous software and hardware trust domains.
-    Independent measurements of model artifacts and inference runtimes do not establish
-    that a particular model representation was admitted into a particular runtime
-    instance or maintained within the execution environment. This document specifies
-    a Remote ATtestation procedureS (RATS) profile for cryptographically protected
-    evidence of AI inference model admission and runtime binding. The profile defines
-    an information model and processing requirements for identifying source model
-    artifacts, recording transformation provenance, measuring admitted model representations,
-    identifying inference-runtime instances, and establishing a protected association
-    between admitted representations and execution environments. The profile builds
-    on the RATS architecture, the Entity Attestation Token (EAT), and the EAT measured-component
-    information model. It defines requirements for model identity, transformation
-    continuity, admission events, runtime identity, evidence protection, freshness,
-    and verifier appraisal. The resulting evidence enables a Verifier to evaluate
-    whether an identified model representation was admitted into an identified inference-runtime
-    instance within the declared attestation boundary.</p>"
+- content: "<p>This document specifies a Remote ATtestation procedureS (RATS) profile
+    for establishing cryptographically verifiable evidence that an artificial intelligence
+    (AI) inference model has been admitted into an execution environment and that
+    the admitted model representation is bound to the runtime and execution components
+    used to execute inference. The profile defines an Entity Attestation Token (EAT)
+    claim for model admission, uses the EAT Measurements claim and the measured-component
+    data model specified in RFC 10013, and defines a deterministic cryptographic binding
+    across model provenance, admitted representation, runtime identity, execution-domain
+    measurements, admission state, and Verifier freshness. Evidence is encoded as
+    a CBOR Web Token (CWT) carried in a COSE_Sign1 structure. ESP256 is the mandatory-to-implement
+    signature algorithm. SHA-256 is the mandatory-to-implement admission-binding algorithm.
+    The profile specifies Attester and Verifier requirements, component-reference
+    resolution, transformation provenance, admission lifecycle, runtime continuity,
+    freshness, replay protection, failure handling, and interoperability requirements.
+    The protocol establishes evidence about model identity, admission, and runtime
+    association. It does not establish model correctness, model safety, or the correctness
+    of an inference result.</p>"
   language:
   - en
   script:
@@ -46,6 +46,16 @@ relation:
       primary: true
     formattedref:
       content: draft-elekula-rats-ai-model-admission-profile-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-elekula-rats-ai-model-admission-profile-01
+    docid:
+    - id: draft-elekula-rats-ai-model-admission-profile-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-elekula-rats-ai-model-admission-profile-01
       format: text/plain
 ext:
   schema-version: v1.0.1
