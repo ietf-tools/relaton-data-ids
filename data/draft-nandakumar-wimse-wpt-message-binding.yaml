@@ -14,16 +14,16 @@ docid:
   primary: true
 abstract:
 - content: "<p>The WIMSE Workload Proof Token (WPT) proves possession of a workload's
-    key for an HTTP request and binds the tokens that travel with it. Agent protocols
-    increasingly carry their messages over other transports, such as Media over QUIC,
-    WebSocket, or QUIC streams, often through intermediaries that terminate TLS, such
-    as relays, message brokers, or gateways. There, a proof has no HTTP request to
-    bind to, and the intermediaries that forward a message do not verify it, so freshness
-    has to be established by the receiving verifier. This document defines how a WPT
-    is used with a message that carries it, adds a claim that binds the proof to the
-    content of that message and a claim that echoes a nonce supplied by the verifier,
-    and defines a registry of message canonicalization profiles, with a profile for
-    JSON messages. The same claims can be used in an SD-JWT Key Binding JWT.</p>"
+    key for an HTTP request and binds the tokens that travel with it. However, workloads
+    also send messages that are not HTTP requests, such as messages through publish-subscribe
+    brokers or over WebSocket connections, often through intermediaries that terminate
+    TLS. Such a message has no HTTP request for the proof to bind to, and the intermediaries
+    that forward it do not verify the proof. The purpose of this specification is
+    to define how a WPT is carried in such a message, a claim that binds the WPT to
+    the content of the message, and a claim that echoes a nonce supplied by the verifier.
+    This specification also defines a registry of message canonicalization profiles,
+    with a profile for JSON messages, and allows the same claims in an SD-JWT Key
+    Binding JWT.</p>"
   language:
   - en
   script:
@@ -39,6 +39,16 @@ relation:
       primary: true
     formattedref:
       content: draft-nandakumar-wimse-wpt-message-binding-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-nandakumar-wimse-wpt-message-binding-01
+    docid:
+    - id: draft-nandakumar-wimse-wpt-message-binding-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-nandakumar-wimse-wpt-message-binding-01
       format: text/plain
 ext:
   schema-version: v1.0.1
