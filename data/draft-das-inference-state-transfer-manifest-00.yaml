@@ -1,0 +1,113 @@
+---
+schema-version: v1.2.3
+id: draft-das-inference-state-transfer-manifest-00
+title:
+- content: Compatibility Manifest and Admission Gate for Cross-Model KV Cache and
+    Latent State Transfer
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-inference-state-transfer-manifest-00
+  type: src
+type: standard
+docid:
+- id: draft-das-inference-state-transfer-manifest-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-inference-state-transfer-manifest
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-inference-state-transfer-manifest
+date:
+- type: published
+  value: '2026-11-30'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-11-30'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Serving systems increasingly move intermediate inference state, such
+    as KV-cache blocks or hidden-state tensors, between processes, hosts and sometimes
+    between different models. Transport work in the IETF and elsewhere describes how
+    such bytes can be carried. It does not say whether the receiving model is entitled
+    to use them. This document defines a Compatibility Manifest that describes the
+    producing and consuming model, tokenizer, layer geometry, positional encoding,
+    numeric format and prefix; a fixed little-endian binary packet format with bounded
+    headers and block descriptors, including grouped INT8 and INT4 quantisation; and
+    an Admission Gate that binds each transfer to the exact destination, task generation,
+    sequence lease and resource reservation before any device memory is allocated
+    or any state is injected. The document treats plain text or structured-artifact
+    transfer as the default, interoperable route and native state transfer as an optional,
+    capability-gated route (four capability tiers, A to D). It states when a native
+    transfer is not worth its cost, gives worked arithmetic for that decision, lists
+    threats (replay, time-of-check/ time-of-use, adapter supply chain, latent poisoning,
+    inversion leakage, resource exhaustion) and describes a benchmark design that
+    starts with a same-checkpoint control. It is intended to sit above KV-cache transport
+    and below agent or workflow orchestration. It is complementary to, and does not
+    replace, open serving engines and vendor stacks such as vLLM, SGLang, Mooncake,
+    AMD ROCm on Instinct GPUs, NVIDIA's inference-serving and transfer libraries,
+    and cloud model-serving services from Google, Microsoft, Meta and others. PATENT
+    PENDING CONCEPT (INDIA): Indian Patent Application No. 202631141999, filed 27
+    November 2026, foundational public disclosure 28 November 2026. Differentiation
+    in short: existing work moves or reuses cached state; this document adds a manifest-and-gate
+    layer in which a manifest or digest is never itself admission authority, and a
+    transfer cannot be used unless the exact request, destination, generation and
+    resource reservation are bound at a single protected transition. Company and product
+    names appear only to indicate where the layer could be placed; they imply no endorsement,
+    affiliation, validation or infringement finding. Zenodo disclosure, full link:
+    https://zenodo.org/records/24622479 Zenodo title: Beyond AI Token Saving: Protected
+    Incremental Inference Across Multiple AI Models to Reduce Redundant Reasoning,
+    GPU/NPU Compute, Context Transfer and Energy Consumption.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-inference-state-transfer-manifest-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

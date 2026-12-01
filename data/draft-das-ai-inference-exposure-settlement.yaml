@@ -1,0 +1,69 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-inference-exposure-settlement
+title:
+- content: Uncertain-Completion Handling and Reserve-and-Settle Accounting for Distributed
+    AI Inference
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-inference-exposure-settlement
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>An AI inference request sent to a remote model has an awkward property:
+    the sender often cannot tell whether it was delivered, whether it is still running,
+    whether cancelling it worked, or what it will finally cost. Billing reports arrive
+    late, are sometimes corrected, and may use units, such as provider-specific tokens
+    or hidden reasoning tokens, that do not map to each other or to the accelerator
+    work actually done. Budget and reserve-then-settle proposals exist for agent calls;
+    this document defines the extra rules needed when completion is uncertain. It
+    specifies resource coordinates with explicit units and boundaries; the difference
+    between a hard ceiling, a provider-accepted bound and a mere estimate; a reservation
+    record; a cumulative exposure invariant (settled use plus outstanding bounds plus
+    the new request must not exceed the budget); separate capacity constraints for
+    memory and connections; an admission transaction with a linearisation point and
+    a durable dispatch outbox; three independent state machines for execution, eligibility
+    and accounting; and rules for revocation, uncertain delivery, cancellation, partial
+    observation, final settlement, overrun, correction and credit. The document also
+    covers cross-provider normalisation, tariff change, delegated tool and sub-model
+    use, exclusive quota escrow for distributed workers, ledger owner fencing and
+    crash recovery, and local scheduler integration. A central rule is that a response
+    that is no longer valid still consumed resources, and that the next governed operation
+    can proceed on terminal evidence even while settlement is pending. It is a profile
+    intended to extend, not replace, authorisation budgets and credit-control style
+    accounting (for example IETF budget and reserve-then-settle drafts and RFC 4006)
+    and to sit in front of serving stacks such as vLLM, SGLang and AMD ROCm on Instinct
+    GPUs, and of hosted model APIs from Google, Microsoft, Amazon, OpenAI, Anthropic
+    and others. PATENT PENDING CONCEPT (INDIA): Indian Patent Application No. 202631141999,
+    filed 27 November 2026, foundational public disclosure 28 November 2026. Differentiation
+    in short: budgets, quotas, two- phase commit and metered billing exist; this document
+    adds an exposure invariant that keeps an unterminated operation's full bound reserved
+    until termination evidence arrives, separates sequencing from settlement, and
+    couples both to dependency invalidation and protected admission. Company and product
+    names indicate possible placement only and imply no endorsement, affiliation,
+    validation or infringement finding. Zenodo disclosure, full link: https://zenodo.org/records/24622479
+    Zenodo title: Beyond AI Token Saving: Protected Incremental Inference Across Multiple
+    AI Models to Reduce Redundant Reasoning, GPU/NPU Compute, Context Transfer and
+    Energy Consumption.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-inference-exposure-settlement-00
+    docid:
+    - id: draft-das-ai-inference-exposure-settlement-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-inference-exposure-settlement-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

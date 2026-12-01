@@ -1,0 +1,67 @@
+---
+schema-version: v1.2.3
+id: draft-das-agent-effect-path-coverage
+title:
+- content: Effect-Path Coverage Verification and Restriction Compilation for AI Agent
+    Sandboxes
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-agent-effect-path-coverage
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>A control is only as strong as the set of paths it covers. Agent sandboxes
+    commonly guard the paths their designers thought of, such as a network proxy or
+    a tool gateway, and leave others open: a shell that spawns a process, an inherited
+    file handle, a connector with its own credentials, a failover route, a device
+    interface, a DMA path. If one effect-capable path reaches the outside world without
+    passing the gate, the gate has not been shown to govern the effect. This document
+    specifies effect-path coverage verification. A registry records the effect-capable
+    paths of an agent environment. A machine-verifiable coverage predicate states
+    which governed effect classes are reachable only through a verified parent finality
+    sink, which paths are technically disabled, and which are restricted by compiled
+    policy. The coverage state is committed in protected form and bound to the candidate
+    act, so that a material change in coverage invalidates authorisation. Profiles
+    cover process execution, containers, system calls, existing handles, proxies,
+    API gateways, connector gateways, credential paths, failover, file and database
+    mutation, persistent memory, devices, display release and DMA. The mechanism is
+    intended to complement isolation and policy tools such as Firecracker, gVisor,
+    Kata Containers, Landlock, seccomp, eBPF-based enforcement, Open Policy Agent,
+    Cedar and cloud gateways from Google, Microsoft, Amazon and others, and agent
+    runtimes from Anthropic and OpenAI. Companies and products are named only to show
+    where the mechanism could sit in infrastructure that already exists. No endorsement,
+    partnership, adoption, validation or infringement statement is made or implied.
+    Zenodo record (full disclosure): https://zenodo.org/records/24554242 Zenodo title:
+    Autonomous AI Agent Security Beyond Sandboxing: Protected Execution-Finality,
+    Independent Validation, Micro-VM Isolation and Hardware-Enforced Control PATENT
+    PENDING CONCEPT (INDIA): Indian Patent Application No. 202631125689 (filed 22
+    October 2026) and No. 202631126401 (filed 23 October 2026). Differentiation in
+    one line: conventional sandboxes, gateways and cloud IAM confine or authorise
+    the request as presented, whereas this document specifies a check at the effectuation
+    boundary that verifies the exact pending operation against independently collected
+    evidence and refuses it otherwise. These are pending applications only; no patent
+    is granted or implied. The underlying concept is human-originated; this document
+    was prepared with AI-assisted tools, may contain errors, and MUST be cross-checked
+    against the public filings listed in the Patent Filing section.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-agent-effect-path-coverage-00
+    docid:
+    - id: draft-das-agent-effect-path-coverage-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-agent-effect-path-coverage-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

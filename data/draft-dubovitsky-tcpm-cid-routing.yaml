@@ -1,0 +1,47 @@
+---
+schema-version: v1.2.3
+id: draft-dubovitsky-tcpm-cid-routing
+title:
+- content: Connection Identifier Routing for TCP (TCP-CID)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-dubovitsky-tcpm-cid-routing
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Changes in forwarding decisions, load balancer availability, backend
+    membership, or local flow state can send packets of an established TCP connection
+    to a backend that lacks its TCP state. TCP-CID defines a TCP option carrying an
+    opaque, backend-selected Connection Identifier (CID). A client advertises support,
+    accepts one CID selected during the handshake, and echoes it on eligible later
+    segments. Assignment preferably uses SYN-ACK; option-space pressure can defer
+    delivery until after establishment. A participating load balancer uses a valid
+    CID in an unfragmented IP packet to select the original backend independently
+    of its ordinary selection algorithm. Directly decodable profiles do not require
+    synchronized per-connection state across load balancers. Protection depends on
+    CID carriage and resolution, backend reachability, and retained TCP state. Packets
+    without a usable CID use ordinary routing. TCP-CID changes neither TCP tuples
+    nor connection acceptance, provides no migration, and does not guarantee connection
+    survival. Its option format is identical over IPv4 and IPv6.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-dubovitsky-tcpm-cid-routing-00
+    docid:
+    - id: draft-dubovitsky-tcpm-cid-routing-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-dubovitsky-tcpm-cid-routing-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

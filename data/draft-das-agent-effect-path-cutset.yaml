@@ -1,0 +1,65 @@
+---
+schema-version: v1.2.3
+id: draft-das-agent-effect-path-cutset
+title:
+- content: Effect-Path Cutset Enforcement, Hardware-Topology Discovery and Bypass
+    Detection for AI Agents
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-agent-effect-path-cutset
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Enforcement is only meaningful if every route to the effect passes
+    through it. On modern machines the routes are many: a network card with its own
+    queue, a GPU that can issue DMA, a storage controller, a peripheral reachable
+    through a bus bridge, a management controller. A control placed on the software
+    path does nothing about a hardware path that reaches the same resource. This document
+    specifies effect-path cutset enforcement. A cutset is a set of enforcement points
+    such that no effect-capable route from the agent to the resource avoids them.
+    The document defines how the topology is discovered under protection, how dynamic
+    or hidden bypass paths are detected, how enforcement coverage is attested, and
+    how finality is bound to a coverage generation so that a topology change invalidates
+    earlier authorisation. Profiles also cover heterogeneous hardware effectuation
+    with device-bound authority, DMA-aware operation, accelerator command queues,
+    and hardware roots of trust with measured execution and attested finality enforcement.
+    The mechanisms are intended to work with platform and device security features
+    such as IOMMUs, PCIe access-control services, confidential- computing platforms
+    from AMD, Intel and NVIDIA, data-processing units, and cloud nitro-style offload
+    cards, and with agent runtimes from Anthropic, OpenAI and Google. Companies and
+    products are named only to show where the mechanism could sit in infrastructure
+    that already exists. No endorsement, partnership, adoption, validation or infringement
+    statement is made or implied. Zenodo record (full disclosure): https://zenodo.org/records/24554242
+    Zenodo title: Autonomous AI Agent Security Beyond Sandboxing: Protected Execution-Finality,
+    Independent Validation, Micro-VM Isolation and Hardware-Enforced Control PATENT
+    PENDING CONCEPT (INDIA): Indian Patent Application No. 202631125689 (filed 22
+    October 2026) and No. 202631126401 (filed 23 October 2026). Differentiation in
+    one line: conventional sandboxes, gateways and cloud IAM confine or authorise
+    the request as presented, whereas this document specifies a check at the effectuation
+    boundary that verifies the exact pending operation against independently collected
+    evidence and refuses it otherwise. These are pending applications only; no patent
+    is granted or implied. The underlying concept is human-originated; this document
+    was prepared with AI-assisted tools, may contain errors, and MUST be cross-checked
+    against the public filings listed in the Patent Filing section.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-agent-effect-path-cutset-00
+    docid:
+    - id: draft-das-agent-effect-path-cutset-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-agent-effect-path-cutset-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

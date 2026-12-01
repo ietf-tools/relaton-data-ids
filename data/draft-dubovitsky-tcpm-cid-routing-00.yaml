@@ -1,0 +1,153 @@
+---
+schema-version: v1.2.3
+id: draft-dubovitsky-tcpm-cid-routing-00
+title:
+- content: Connection Identifier Routing for TCP (TCP-CID)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-dubovitsky-tcpm-cid-routing-00
+  type: src
+type: standard
+docid:
+- id: draft-dubovitsky-tcpm-cid-routing-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.dubovitsky-tcpm-cid-routing
+  type: IETF
+  scope: anchor
+docnumber: I-D.dubovitsky-tcpm-cid-routing
+date:
+- type: published
+  value: '2026-11-30'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Nikhil
+          language:
+          - en
+        - language:
+          - en
+          initial: "N"
+        - language:
+          - en
+          initial: D
+        formatted_initials:
+          content: N. D.
+          language:
+          - en
+      surname:
+        content: Limaye
+        language:
+        - en
+      completename:
+        content: Nikhil Dixit Limaye
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Meta Platforms, Inc.
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Andrii
+          language:
+          - en
+        - language:
+          - en
+          initial: A
+        formatted_initials:
+          content: A.
+          language:
+          - en
+      surname:
+        content: Vasylevskyi
+        language:
+        - en
+      completename:
+        content: Andrii Vasylevskyi
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Meta Platforms, Inc.
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Pavel
+          language:
+          - en
+        - language:
+          - en
+          initial: P
+        formatted_initials:
+          content: P.
+          language:
+          - en
+      surname:
+        content: Dubovitsky
+        language:
+        - en
+      completename:
+        content: Pavel Dubovitsky
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Meta Platforms, Inc.
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-11-30'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Changes in forwarding decisions, load balancer availability, backend
+    membership, or local flow state can send packets of an established TCP connection
+    to a backend that lacks its TCP state. TCP-CID defines a TCP option carrying an
+    opaque, backend-selected Connection Identifier (CID). A client advertises support,
+    accepts one CID selected during the handshake, and echoes it on eligible later
+    segments. Assignment preferably uses SYN-ACK; option-space pressure can defer
+    delivery until after establishment. A participating load balancer uses a valid
+    CID in an unfragmented IP packet to select the original backend independently
+    of its ordinary selection algorithm. Directly decodable profiles do not require
+    synchronized per-connection state across load balancers. Protection depends on
+    CID carriage and resolution, backend reachability, and retained TCP state. Packets
+    without a usable CID use ordinary routing. TCP-CID changes neither TCP tuples
+    nor connection acceptance, provides no migration, and does not guarantee connection
+    survival. Its option format is identical over IPv4 and IPv6.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-dubovitsky-tcpm-cid-routing-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

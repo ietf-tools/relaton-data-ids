@@ -1,0 +1,50 @@
+---
+schema-version: v1.2.3
+id: draft-matsuda-mcep
+title:
+- content: 'Mutual Consent Email Protocol (MCEP): Sender Authentication and Strict
+    Rejection'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-matsuda-mcep
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: <p>Traditional email infrastructure follows an open-by-default model in
+    which any sender can transmit messages to any known recipient address without
+    the recipient's prior consent. Domain-level authentication mechanisms such as
+    SPF, DKIM, and DMARC establish which domain a message comes from, but not whether
+    the recipient agreed to receive it. Attackers therefore exploit leaked addresses
+    and lookalike domains, while probabilistic spam filters either deliver phishing
+    messages or silently quarantine legitimate transactional notifications. This document
+    specifies the Mutual Consent Email Protocol (MCEP), a consent-bound email authentication
+    framework built on 1-to-1 Pairwise Bindings established by explicit recipient
+    approval. Each message to a protected address carries a signature that the receiving
+    mail service provider verifies against that binding. For addresses of the "strict"
+    class, a message without a valid signature is rejected during the SMTP transaction
+    (SMTP 550) rather than quarantined; other classes follow recipient policy. MCEP
+    complements SPF, DKIM, and DMARC, relies on existing mechanisms for keys and transport
+    security without defining a new certificate format, and mitigates phishing and
+    spoofing even when a recipient address has leaked.</p>
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-matsuda-mcep-00
+    docid:
+    - id: draft-matsuda-mcep-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-matsuda-mcep-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

@@ -20,10 +20,13 @@ abstract:
     and a method for measuring that rate against a trusted reference. It also specifies
     an append-only viewed record written on the prover when a TOTP value is displayed
     or copied, and optional verifier behaviour that uses that record to reject or
-    flag an OTP accepted at a time- step the device never recorded as viewed. The
-    TOTP value itself is computed exactly as in RFC 6238. A viewed record detects
-    unviewed or wrong-step OTPs; it does not prevent acceptance unless the verifier
-    checks the record. This document is Experimental.</p>"
+    flag an OTP accepted at a time- step the device never recorded as viewed. This
+    revision adds an optional Reference Device role, guidance for new hardware including
+    offline crypto wallets, an optional binding of a viewed record to the action or
+    transaction for which the code was displayed, and test results from a local simulation
+    of verifier behaviour. The TOTP value itself is computed exactly as in RFC 6238.
+    A viewed record detects unviewed or wrong-step OTPs; it does not prevent acceptance
+    unless the verifier checks the record. This document is Experimental.</p>"
   language:
   - en
   script:
@@ -39,6 +42,16 @@ relation:
       primary: true
     formattedref:
       content: draft-rigopoulos-totp-offline-audit-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-rigopoulos-totp-offline-audit-01
+    docid:
+    - id: draft-rigopoulos-totp-offline-audit-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-rigopoulos-totp-offline-audit-01
       format: text/plain
 ext:
   schema-version: v1.0.1

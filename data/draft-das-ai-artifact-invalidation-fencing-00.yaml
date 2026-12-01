@@ -1,0 +1,114 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-artifact-invalidation-fencing-00
+title:
+- content: Dependency Invalidation and Generation Fencing for AI-Derived Artifacts
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-ai-artifact-invalidation-fencing-00
+  type: src
+type: standard
+docid:
+- id: draft-das-ai-artifact-invalidation-fencing-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-ai-artifact-invalidation-fencing
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-ai-artifact-invalidation-fencing
+date:
+- type: published
+  value: '2026-11-30'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-11-30'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>When an input to an AI workflow changes, such as a retrieved source
+    being corrected, a premise being revised or a validation policy being retired,
+    the conclusions, caches and checkpoints derived from it do not announce that they
+    are stale. Ordinary cache invalidation assumes that dependencies are known. For
+    artifacts produced by an opaque model call they are not: the model may say it
+    used only some of its inputs, but only the inputs the system actually supplied
+    can be recorded. This document defines how to maintain eligibility of AI-derived
+    artifacts under change: a dependency graph that separates established support
+    from potential exposure; a conservative rule that treats the whole observable
+    input envelope of an opaque call as potentially influencing every output of that
+    call; invalidation events with defined authority, idempotency and ordering; generation
+    identifiers that fence stale use immediately, before any graph traversal finishes;
+    a closure algorithm; preservation and repair certificates; and rules for races
+    between invalidation, admission, active computation, validation and output release.
+    The document separates historical fact from current eligibility, restoration of
+    eligibility from authority to continue, and a stale terminal result from the evidence
+    needed to settle its resource use. It covers semantic caches, KV-cache and execution
+    checkpoints (removing text from a visible prompt does not clean state computed
+    from it), shared evidence across tasks, distributed ordering, crash recovery and
+    post-release correction. It is transport- and runtime- neutral and is intended
+    to sit beside, not replace, truth-maintenance and incremental-computation systems,
+    agent-workflow checkpointing, and inference serving stacks such as vLLM, SGLang
+    and AMD ROCm on Instinct GPUs, and cloud AI platforms from Google, Microsoft,
+    Amazon, Meta and others. PATENT PENDING CONCEPT (INDIA): Indian Patent Application
+    No. 202631141999, filed 27 November 2026, foundational public disclosure 28 November
+    2026. Differentiation in short: dependency tracking, cache invalidation and checkpoint
+    recovery exist; this document adds an observation-boundary rule for opaque inference,
+    an immediate generation fence that precedes closure computation, and coupling
+    to protected admission and release so a fenced artifact cannot be used as current
+    trusted material. Company and product names indicate possible placement only and
+    imply no endorsement, affiliation, validation or infringement finding. Zenodo
+    disclosure, full link: https://zenodo.org/records/24622479 Zenodo title: Beyond
+    AI Token Saving: Protected Incremental Inference Across Multiple AI Models to
+    Reduce Redundant Reasoning, GPU/NPU Compute, Context Transfer and Energy Consumption.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-ai-artifact-invalidation-fencing-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

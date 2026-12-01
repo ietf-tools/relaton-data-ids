@@ -1,0 +1,67 @@
+---
+schema-version: v1.2.3
+id: draft-das-agent-deferred-effect-admission
+title:
+- content: Deferred-Effect Liability Accounting and Transitive Effect-Closure Admission
+    for AI Agent API Requests
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-agent-deferred-effect-admission
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>An AI agent that passes an authorisation check today may cause effects
+    tomorrow. A queued job, a scheduled retry, a delegated worker, a webhook, a database
+    trigger or a downstream service can all carry out consequences of a request that
+    was allowed when it was made. Identity and permission systems answer whether the
+    caller may make this call now. They do not account for what the call, and the
+    calls it triggers, will do later, or for how much outstanding liability an identity
+    already carries. This document specifies two linked mechanisms. Deferred-effect
+    liability accounting treats an identity's effective entitlement as its base entitlement
+    reduced by the exposure of its pending, retried, delegated and indeterminate operations,
+    with exposure conserved across delegation, retry and revocation. Transitive effect-closure
+    admission evaluates an API request against the closure of effects it can trigger,
+    using versioned effect contracts, bounded graph analysis, conservative treatment
+    of unresolved cycles and discrepancies, and atomic authorisation of the projected
+    state. Profiles cover operation and attempt identity, outstanding-effect state
+    machines, exposure accounting, entitlement projection, native resource authorisation,
+    revocation propagation and contract discovery. The mechanisms are intended to
+    sit beside identity providers, API gateways, workflow engines and policy engines
+    from vendors such as Okta, Microsoft, Google, Amazon, Cloudflare and others, and
+    beside agent platforms from Anthropic and OpenAI. Companies and products are named
+    only to show where the mechanism could sit in infrastructure that already exists.
+    No endorsement, partnership, adoption, validation or infringement statement is
+    made or implied. Zenodo record (full disclosure): https://zenodo.org/records/24554242
+    Zenodo title: Autonomous AI Agent Security Beyond Sandboxing: Protected Execution-Finality,
+    Independent Validation, Micro-VM Isolation and Hardware-Enforced Control PATENT
+    PENDING CONCEPT (INDIA): Indian Patent Application No. 202631125689 (filed 22
+    October 2026) and No. 202631126401 (filed 23 October 2026). Differentiation in
+    one line: conventional sandboxes, gateways and cloud IAM confine or authorise
+    the request as presented, whereas this document specifies a check at the effectuation
+    boundary that verifies the exact pending operation against independently collected
+    evidence and refuses it otherwise. These are pending applications only; no patent
+    is granted or implied. The underlying concept is human-originated; this document
+    was prepared with AI-assisted tools, may contain errors, and MUST be cross-checked
+    against the public filings listed in the Patent Filing section.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-agent-deferred-effect-admission-00
+    docid:
+    - id: draft-das-agent-deferred-effect-admission-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-agent-deferred-effect-admission-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
