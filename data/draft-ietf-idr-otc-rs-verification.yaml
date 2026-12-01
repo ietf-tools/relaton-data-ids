@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-ietf-idr-otc-rs-verification
 title:
-- content: Strict Only to Customer (OTC) Verification on Route Server Sessions
+- content: Route Leak Detection by RS-Client Using Only to Customer (OTC) Attribute
   language:
   - en
   script:
@@ -13,11 +13,12 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>RFC 9234 specifies how an AS receiving a route from a lateral Peer
-    can check if a route was leaked, but doesn't specify any checks for routes received
-    from a Route Server (RS). This makes the quality of filtering dependent on whether
-    the RS implements RFC 9234. This document updates RFC 9234 by adding a complementary
-    ingress check by an RS-Client.</p>"
+- content: "<p>RFC 9234 can be used for both prevention and detection of route leaks
+    by enforcing appropriate BGP Role configuration. However, RFC 9234 does not specify
+    any route leak check for routes received from Route Servers (RS), causing leak
+    detection and mitigation to be dependent on whether the RS implements BGP Roles.
+    This document updates RFC 9234 and defines a new check for RS-Clients. This new
+    check improves RFC 9234 partial deployment scenarios.</p>"
   language:
   - en
   script:
@@ -33,6 +34,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ietf-idr-otc-rs-verification-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ietf-idr-otc-rs-verification-01
+    docid:
+    - id: draft-ietf-idr-otc-rs-verification-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ietf-idr-otc-rs-verification-01
       format: text/plain
 ext:
   schema-version: v1.0.1

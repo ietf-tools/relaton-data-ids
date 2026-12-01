@@ -1,0 +1,120 @@
+---
+schema-version: v1.2.3
+id: draft-saxena-pqclink-00
+title:
+- content: 'pqclink: A Hybrid Post-Quantum Authenticated Key Exchange and Encapsulation
+    for Layer 2 Link Encryptors'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-saxena-pqclink-00
+  type: src
+type: standard
+docid:
+- id: draft-saxena-pqclink-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.saxena-pqclink
+  type: IETF
+  scope: anchor
+docnumber: I-D.saxena-pqclink
+date:
+- type: published
+  value: '2026-11-30'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - language:
+          - en
+          initial: M
+        - language:
+          - en
+          initial: C
+        formatted_initials:
+          content: M. C.
+          language:
+          - en
+      surname:
+        content: Saxena
+        language:
+        - en
+      completename:
+        content: Dr. Mohit Chandra Saxena
+        language:
+        - en
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Shrirang
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        - language:
+          - en
+          initial: M
+        formatted_initials:
+          content: S. M.
+          language:
+          - en
+      surname:
+        content: Choudhari
+        language:
+        - en
+      completename:
+        content: Shrirang Madhukar Choudhari
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Secure Systems Research Labs Private Limited
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-11-30'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies pqclink, a protocol for protecting point-to-
+    point Ethernet circuits against both classical and quantum-capable adversaries.
+    pqclink is designed to be inserted next to an existing bulk link encryptor, or
+    to replace one, on a transparent Layer 2 service. It needs no IP address on either
+    port. Two devices authenticate each other with ML-DSA-87 against pinned public
+    keys and establish keys with a hybrid of X25519 and ML-KEM-1024. Each session
+    has forward secrecy, keys are confirmed explicitly, and the whole transcript,
+    including the negotiated cipher, is bound into the keys. Ethernet frames are then
+    carried in authenticated and encrypted pqclink frames with a dedicated EtherType.
+    The data-plane cipher is negotiated in every handshake and can be changed on a
+    running link without frame loss. The protocol fails closed: the protected port
+    is held down whenever the link is not verified.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-saxena-pqclink-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
