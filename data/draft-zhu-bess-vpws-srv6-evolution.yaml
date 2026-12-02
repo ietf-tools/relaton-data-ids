@@ -1,0 +1,52 @@
+---
+schema-version: v1.2.3
+id: draft-zhu-bess-vpws-srv6-evolution
+title:
+- content: Seamless Evolution of L2VPN VPWS to EVPN-VPWS over SRv6
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-zhu-bess-vpws-srv6-evolution
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>This document specifies a solution for seamlessly evolving existing
+    L2VPN Virtual Private Wire Service (VPWS) to EVPN-VPWS carried over SRv6. The
+    solution allows EVPN and L2VPN services to coexist in the same Point-to-Point
+    (P2P) VPN instance and supports segment-by- segment evolution to EVPN-VPWS over
+    SRv6 in Multi-Segment Pseudowire (MSPW) scenarios. Three key elements are introduced:
+    (1) when EVPN- VPWS and L2VPN VPWS paths coexist on the same Attachment Circuit
+    (AC), the EVPN-VPWS path is preferred according to the operator's local policy,
+    the switchover is performed in a make-before-break fashion to minimize packet
+    loss, and fallback to the L2VPN VPWS path is supported; (2) an explicit association
+    mechanism between the EVPN- VPWS path and the L2VPN VPWS PW is specified: a Composite
+    PE carries its local L2VPN PW information (the LDP peer address, PW ID, and PW
+    type) in the Ethernet A-D per EVI route, so that the receiving PE can identify
+    and verify the associated L2VPN PW and perform the association switchover even
+    when the two paths terminate on different remote PEs in multi-homed scenarios;
+    (3) a new SRv6 endpoint behavior, End.DX2PW, is defined for the Gateway PE in
+    MSPW scenarios. End.DX2PW decouples the re-encapsulation for the next tunnel segment
+    from the SID, so that evolving the subsequent segment from MPLS to SRv6 does not
+    require re-allocating a new SID. With this solution, service providers can seamlessly
+    migrate existing L2VPN VPWS networks to EVPN-VPWS over SRv6.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-zhu-bess-vpws-srv6-evolution-00
+    docid:
+    - id: draft-zhu-bess-vpws-srv6-evolution-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhu-bess-vpws-srv6-evolution-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
