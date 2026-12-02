@@ -21,18 +21,18 @@ abstract:
     AI training is highly sensitive to network packet loss, where even minimal packet
     loss can significantly degrade training efficiency. Additionally, elephant flows
     and extreme concurrent traffic impose higher demands on network performance. ECN
-    achieves active feedback of network congestion by setting ECN flag bits in the
-    header of IP packets, which is an effective traffic control method. RFC 6040 specifies
-    how ECN is propagated across IP- in-IP tunnels. However, due to the much higher
-    end-to-end delay in WAN than in DC, and the frequent occurrence of instantaneous
-    traffic bursts in WAN, it is easy to trigger ECN at the wrong time. This document
-    addresses these limitations with a two-threshold ECN mechanism for a single managed
-    WAN domain: a lower threshold marks packets ECT(1) as a domain-local early-warning
-    signal, a higher threshold marks packets CE to indicate severe congestion, and
-    congested network devices additionally send a Congestion Event Notification (CEN)
-    to the tunnel ingress PE for prompt in-network reaction. It updates RFC 6040 to
-    specify a domain-local early- warning semantics for the ECT(1) codepoint within
-    managed WAN infrastructure.</p>"
+    provides active feedback of network congestion by marking the ECN field of IP
+    packets rather than dropping them, and is an effective traffic control method.
+    RFC 6040 specifies how ECN is propagated across IP-in-IP tunnels. However, due
+    to the much higher end-to-end delay in WAN than in DC, and the frequent occurrence
+    of instantaneous traffic bursts in WAN, ECN marking may be triggered prematurely.
+    This document addresses these limitations with a two-threshold ECN mechanism for
+    a single managed WAN domain: a lower threshold re-marks packets to ECT(1) as a
+    domain-local early-warning signal, a higher threshold marks packets to CE to indicate
+    severe congestion, and congested network devices additionally send a Congestion
+    Event Notification (CEN) to the tunnel ingress PE for prompt in-network reaction.
+    It updates RFC 6040 to specify domain-local early-warning semantics for the ECT(1)
+    codepoint within a single managed WAN domain.</p>"
   language:
   - en
   script:
@@ -48,6 +48,16 @@ relation:
       primary: true
     formattedref:
       content: draft-hu-tsvwg-ecn-early-warning-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-hu-tsvwg-ecn-early-warning-01
+    docid:
+    - id: draft-hu-tsvwg-ecn-early-warning-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-hu-tsvwg-ecn-early-warning-01
       format: text/plain
 ext:
   schema-version: v1.0.1

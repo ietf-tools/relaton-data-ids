@@ -13,18 +13,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document updates RFC 6238. It specifies two optional, backwards-compatible
-    mechanisms for the Time-Based One-Time Password (TOTP) algorithm. It specifies
-    an Offline Time Source profile in which the prover derives Unix time from a local
-    clock that has no network dependency, together with a declared maximum drift rate
-    and a method for measuring that rate against a trusted reference. It also specifies
-    an append-only viewed record written on the prover when a TOTP value is displayed
-    or copied, and optional verifier behaviour that uses that record to reject or
-    flag an OTP accepted at a time- step the device never recorded as viewed. This
-    revision adds an optional Reference Device role, guidance for new hardware including
-    offline crypto wallets, an optional binding of a viewed record to the action or
-    transaction for which the code was displayed, and test results from a local simulation
-    of verifier behaviour. The TOTP value itself is computed exactly as in RFC 6238.
+- content: "<p>This document builds on RFC 6238 and does not update or replace it.
+    It specifies two optional mechanisms, compatible with RFC 6238, for use with the
+    Time-Based One-Time Password (TOTP) algorithm. It specifies an Offline Time Source
+    profile in which the prover derives Unix time from a local clock that has no network
+    dependency, together with a declared maximum drift rate and a method for measuring
+    that rate against a trusted reference. It also specifies an append-only viewed
+    record written on the prover when a TOTP value is displayed or copied, and optional
+    verifier behaviour that uses that record to reject or flag an OTP accepted at
+    a time- step the device never recorded as viewed. This document also describes
+    an optional Reference Device role, guidance for new hardware including offline
+    crypto wallets, an optional binding of a viewed record to the action or transaction
+    for which the code was displayed, and test results from a local simulation of
+    verifier behaviour. The TOTP value itself is computed exactly as in RFC 6238.
     A viewed record detects unviewed or wrong-step OTPs; it does not prevent acceptance
     unless the verifier checks the record. This document is Experimental.</p>"
   language:
@@ -52,6 +53,16 @@ relation:
       primary: true
     formattedref:
       content: draft-rigopoulos-totp-offline-audit-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-rigopoulos-totp-offline-audit-02
+    docid:
+    - id: draft-rigopoulos-totp-offline-audit-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-rigopoulos-totp-offline-audit-02
       format: text/plain
 ext:
   schema-version: v1.0.1
