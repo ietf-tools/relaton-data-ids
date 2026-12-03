@@ -1,0 +1,49 @@
+---
+schema-version: v1.2.3
+id: draft-morrison-pq-durable-statements
+title:
+- content: A Post-Quantum Profile for Durable Signed Statements in JOSE and COSE
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-morrison-pq-durable-statements
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Some signed statements are relied on for years: records kept as evidence,
+    statements binding a key to its holder, and statements with no expiry at all.
+    A signature made with a classical algorithm can be forged by anyone who later
+    holds a sufficiently capable quantum computer, using only the public key, and
+    such a forgery needs no recorded traffic. This document profiles JSON Web Signature
+    and COSE signed statements that must stay verifiable past the move to post-quantum
+    signatures. It fixes where the algorithm identifier is read from, how classical
+    and ML-DSA-87 signatures are combined, how a verifier decides when to stop accepting
+    a classical-only signature, how a post-quantum key is bound to the issuer before
+    that point, and how an existing statement is renewed under a new algorithm. Because
+    the adversary who forges classical signatures is the same adversary who would
+    run a quantum attack on lattices, it adds a hash-based SLH-DSA signature as a
+    second post-quantum foundation for statements whose reliance outlasts confidence
+    in one. It defines one claim, the trust horizon, by which a signer states how
+    long it means a statement to be relied on. It defines no new algorithm and no
+    new header parameter.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-morrison-pq-durable-statements-00
+    docid:
+    - id: draft-morrison-pq-durable-statements-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-pq-durable-statements-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

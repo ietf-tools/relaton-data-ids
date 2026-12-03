@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-le-comparing-derived-identifiers
 title:
-- content: A Framework for Comparing Independently Derived Identifiers
+- content: Principles for Comparing Independently Derived Identifiers
   language:
   - en
   script:
@@ -13,18 +13,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Specifications use equality of independently derived identifiers to
-    compare underlying values. Those comparisons require shared rules for admission,
-    equivalence, derivation, and output interpretation. Inconsistent rules can give
-    different identifiers to equivalent values or equal identifiers to values that
-    the comparison distinguishes. This document presents a framework for specifying
-    and reviewing these rules as a comparison contract. It connects source mappings
-    to derivation-domain equivalence and the conclusions supported by equal and unequal
-    outputs. It distinguishes information loss before a downstream operation from
-    that operation's own false match properties. A review traces the relevant specification
-    clauses, records supporting evidence, and identifies failed or unestablished obligations.
-    The framework provides guidance for concrete identifier specifications; it defines
-    no identifier format or derivation algorithm.</p>"
+- content: "<p>Protocols and applications often compare independently derived identifiers,
+    such as key thumbprints or content hashes, to test whether separately held inputs
+    represent equivalent sources. Applications define source equivalence independently
+    of any derivation algorithm. Even when cryptographic primitives work as specified,
+    lossy or divergent admission, mapping, derivation, or wire-carrier rules can split
+    equivalent sources or merge non- equivalent ones, and finite output capacity can
+    force merges. This Informational document presents architectural principles for
+    such comparisons through a five-element comparison contract covering input domain
+    and source equivalence; retained distinctions; complete derivation; carrier and
+    contract binding; and intended conclusion and source binding. It clarifies what
+    mismatch, match, and inconclusive outcomes establish -- including computational
+    bounds on match inference -- without defining any new format, algorithm, authorization
+    policy, or conformance requirement.</p>"
   language:
   - en
   script:
@@ -50,6 +51,16 @@ relation:
       primary: true
     formattedref:
       content: draft-le-comparing-derived-identifiers-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-le-comparing-derived-identifiers-02
+    docid:
+    - id: draft-le-comparing-derived-identifiers-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-le-comparing-derived-identifiers-02
       format: text/plain
 ext:
   schema-version: v1.0.1

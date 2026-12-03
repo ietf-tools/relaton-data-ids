@@ -1,0 +1,46 @@
+---
+schema-version: v1.2.3
+id: draft-cadena-oauth-task-basis
+title:
+- content: 'The task_basis Claim: Recording the Basis on Which a Task Was Created'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-cadena-oauth-task-basis
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: '<p>OAuth tokens can say who a task is for and which software is acting.
+    No registered claim says how the task came to be created: whether a person took
+    part, a preconfigured trigger fired, or the requesting software started it itself.
+    Resource servers and auditors need that fact to apply different scrutiny to requests
+    that are otherwise identical. This document defines the "task_basis" JSON Web
+    Token (JWT) claim. The claim records the basis on which the issuer created a task.
+    It has three values: "human", "schedule", and "agent". The issuer asserts the
+    value from what it observed when the task was created, and never from what a client
+    or agent says about itself. The value is bound to a task identifier, the "txn"
+    claim, so that a continuation of the same task carries the same value across refresh
+    and OAuth 2.0 Token Exchange, and new work gets a value of its own. This document
+    also says how resource servers treat a missing value, and requires that the value
+    only ever restrict what a token allows.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-cadena-oauth-task-basis-00
+    docid:
+    - id: draft-cadena-oauth-task-basis-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-cadena-oauth-task-basis-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
