@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-gandhi-bpm-rfc6374-perf-metrics
 title:
-- content: Performance Metrics Registry Update for RFC 6374 Delay Metrics
+- content: Performance Metrics Registry Update for RFC 6374 Loss and Delay Metrics
   language:
   - en
   script:
@@ -13,12 +13,18 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>RFC 6374 defines one-way, two-way, and round-trip delay measurements
-    for MPLS networks, including a loopback procedure for round-trip delay measurement.
-    The IANA Performance Metrics registry includes Metric Type name elements for one-way
-    and round-trip delay, but does not include one for two-way delay. This document
-    requests that IANA add the Two-Way Delay name element and add RFC 6374 as a reference
-    for the existing One-Way Delay and Round-Trip Delay name elements.</p>"
+- content: "<p>RFC 6374 defines packet-loss and delay measurements for MPLS networks,
+    including one-way loss, loopback round-trip loss, and direct and inferred loss
+    measurement. The metrics defined here use the MPLS Generic Associated Channel
+    Label (GAL) for transport. This document specifies four packet-loss metrics using
+    the existing OWLoss and RTLoss Metric Types: one-way loss count and ratio, and
+    loopback round-trip loss count and ratio. It also specifies four delay metrics
+    following the template in RFC 8911: one-way delay, two-way channel delay, round-trip
+    delay using a DM response, and round-trip delay using loopback. It updates RFC
+    6374 and RFC 2681, and requests that IANA add the eight performance metrics, add
+    TWDelay to the Metric Type name elements, add MPLS_GAL, DM, LM, and Loopback to
+    the SubTypeMethod name elements, and update references for the applicable existing
+    Metric Type elements.</p>"
   language:
   - en
   script:
@@ -34,6 +40,16 @@ relation:
       primary: true
     formattedref:
       content: draft-gandhi-bpm-rfc6374-perf-metrics-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-gandhi-bpm-rfc6374-perf-metrics-01
+    docid:
+    - id: draft-gandhi-bpm-rfc6374-perf-metrics-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-gandhi-bpm-rfc6374-perf-metrics-01
       format: text/plain
 ext:
   schema-version: v1.0.1
