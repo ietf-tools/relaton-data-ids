@@ -24,18 +24,19 @@ abstract:
     in agentic AI systems. An HDP token binds a human authorization event to a session,
     records each agent's delegation action as a signed hop in an append-only chain,
     and lets an auditor verify the integrity of the full record using only the issuer's
-    Ed25519 public key. Verification is fully offline. No registry lookup, no network
-    call, and no third-party trust anchor is required. HDP's distinguishing contribution
-    is a signed, tamper-evident record of what the human asked for and of how each
-    agent read and acted on that request. On deployments that use capability-based
-    delegation formats such as UCAN and ZCAP-LD, the same content can travel in the
-    capability certificates' own metadata instead of a separate token. The underlying
-    append-only, offline-verifiable chain-of-custody mechanism is payload-agnostic;
-    human-authorized agentic delegation is the reference profile specified in this
-    document. HDP is not an authorization protocol. An HDP token confers no authority
-    and is not an input to any access decision. It is a record of who authorized a
-    task and of what each agent declared it did with that authorization, carried with
-    the task and read at audit.</p>"
+    public key and its registered algorithm. This revision also defines version 0.2
+    composite signatures using ML-DSA with Ed25519 or ECDSA P-384. Verification is
+    fully offline. No registry lookup, no network call, and no third-party trust anchor
+    is required. HDP's distinguishing contribution is a signed, tamper-evident record
+    of what the human asked for and of how each agent read and acted on that request.
+    On deployments that use capability-based delegation formats such as UCAN and ZCAP-LD,
+    the same content can travel in the capability certificates' own metadata instead
+    of a separate token. The underlying append-only, offline-verifiable chain-of-custody
+    mechanism is payload-agnostic; human-authorized agentic delegation is the reference
+    profile specified in this document. HDP is not an authorization protocol. An HDP
+    token confers no authority and is not an input to any access decision. It is a
+    record of who authorized a task and of what each agent declared it did with that
+    authorization, carried with the task and read at audit.</p>"
   language:
   - en
   script:
@@ -81,6 +82,16 @@ relation:
       primary: true
     formattedref:
       content: draft-helixar-hdp-agentic-delegation-03
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-helixar-hdp-agentic-delegation-04
+    docid:
+    - id: draft-helixar-hdp-agentic-delegation-04
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-helixar-hdp-agentic-delegation-04
       format: text/plain
 ext:
   schema-version: v1.0.1

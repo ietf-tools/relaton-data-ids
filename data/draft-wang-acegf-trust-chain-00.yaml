@@ -1,0 +1,96 @@
+---
+schema-version: v1.2.3
+id: draft-wang-acegf-trust-chain-00
+title:
+- content: 'ACE-GF Trust Chain: Hash-Based Key Commitment Anchors for DANE'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-wang-acegf-trust-chain-00
+  type: src
+type: standard
+docid:
+- id: draft-wang-acegf-trust-chain-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.wang-acegf-trust-chain
+  type: IETF
+  scope: anchor
+docnumber: I-D.wang-acegf-trust-chain
+date:
+- type: published
+  value: '2026-12-04'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Jian
+          language:
+          - en
+        - language:
+          - en
+          initial: J
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: J. S.
+          language:
+          - en
+      surname:
+        content: Wang
+        language:
+        - en
+      completename:
+        content: Jian Sheng Wang
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: ACE Labs
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-04'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>DANE binds a TLS server key to a domain name through a DNSSEC-signed
+    TLSA record. DNSSEC itself still relies on classical signatures, so an attacker
+    able to forge them, for example with a cryptographically relevant quantum computer,
+    can publish a TLSA record for a key of its own. This document specifies a key
+    commitment anchor: a Merkle tree, built with a hash function only, over the public
+    keys a domain owner will use, including keys of algorithms it will switch to later.
+    A client pins the tree root once. After that, the server proves each new key with
+    an inclusion proof of a few hundred bytes, and the owner revokes keys or hands
+    over to a new anchor with statements signed by a stateless hash-based signature
+    (SLH-DSA) whose key is itself a leaf of the tree. Key rotation and algorithm migration
+    then no longer depend on the security of DNSSEC at the time they happen. Anchors
+    coexist with ordinary TLSA records and can be bound to a CA-issued certificate
+    for the first pin.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-wang-acegf-trust-chain-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

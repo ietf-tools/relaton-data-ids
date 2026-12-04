@@ -1,0 +1,141 @@
+---
+schema-version: v1.2.3
+id: draft-ssmith-said-04
+title:
+- content: Self-Addressing IDentifier (SAID)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-ssmith-said-04
+  type: src
+type: standard
+docid:
+- id: draft-ssmith-said-04
+  type: Internet-Draft
+  primary: true
+- id: I-D.ssmith-said
+  type: IETF
+  scope: anchor
+docnumber: I-D.ssmith-said
+date:
+- type: published
+  value: '2026-12-03'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Samuel
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        - language:
+          - en
+          initial: M
+        formatted_initials:
+          content: S. M.
+          language:
+          - en
+      surname:
+        content: Smith
+        language:
+        - en
+      completename:
+        content: Samuel M. Smith
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: ProSapien LLC
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Ned
+          language:
+          - en
+        - language:
+          - en
+          initial: "N"
+        formatted_initials:
+          content: N.
+          language:
+          - en
+      surname:
+        content: Smith
+        language:
+        - en
+      completename:
+        content: Ned Smith
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: EntropyWorks LLC
+  role:
+  - type: author
+version:
+- draft: '04'
+revdate: '2026-12-03'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>A SAID (Self-Addressing IDentifier) is a self-referential, content-
+    addressable identifier cryptographically bound to a deterministic serialization
+    that contains the identifier as a field. Derivation replaces that field with a
+    same-length placeholder, computes a digest over the resulting serialization, and
+    encodes the digest as the SAID. Verification repeats the process; a mutation causes
+    verification to fail, assuming the digest algorithm remains collision-resistant.
+    Embedding a preferred content address in the serialization reduces ambiguity and
+    supports interoperable, tamper-evident reasoning. Given sufficient cryptographic
+    strength and successful verification under the same derivation and serialization
+    profile, a signature, digest, or other SAID that commits to a SAID also commits
+    to the serialization it identifies. SAIDs therefore support compact references
+    to immutable data, including Verifiable Credentials, Ricardian Contracts, schemas,
+    and other authenticatable data structures. Reproducible derivation requires a
+    deterministic wire-to-memory-to- wire round trip. Decoding must preserve every
+    distinction that affects serialization. Re-encoding under the same profile must
+    reproduce the same bytes. Ordered mappings, deterministic CBOR, and ASN.1 DER
+    are examples of ways to achieve this. This document describes a native, self-referential
+    CESR encoding and related profiles for COSE/CBOR and JOSE/JSON. The latter profiles
+    require additional rules to provide self-reference.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-ssmith-said-03
+    docid:
+    - id: draft-ssmith-said-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ssmith-said-03
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-ssmith-said-04
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

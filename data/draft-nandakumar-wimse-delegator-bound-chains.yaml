@@ -15,15 +15,15 @@ docid:
 abstract:
 - content: "<p>Attenuated delegation chains let a verifier check, without contacting
     any server, that no hop of a chain of AI agents holds more authority than the
-    root granted. They do not show that each hop was granted by the agent before it:
-    a child token can be signed by any key the verifier accepts. This document defines
-    an extension that requires each child token to be signed with the key that its
-    parent token confirms, so that every hop provably granted the next, with no authorization
-    server in the path. The extension also defines a per- chain pseudonym for the
-    principal, a rule that rejects chains in which an agent appears twice, a rule
-    that keeps a child's audience within its parent's, and a claim that binds a chain
-    to the dialog or transaction it was issued for. The extension builds on an existing
-    attenuated delegation token format and can be mapped to other chained-token formats.</p>"
+    root granted. However, they do not show that each hop was granted by the agent
+    before it, because a child token can be signed by any key the verifier accepts.
+    The purpose of this specification is to define an extension to Delegation Tokens
+    that requires each child token to be signed with the key that its parent token
+    confirms, so that every hop provably granted the next with no authorization server
+    in the path. This specification also defines a per-chain pseudonym for the principal,
+    a rule that rejects chains in which an agent appears twice, a rule that keeps
+    a child's audience within its parent's, and a claim that binds a chain to the
+    dialog or transaction it was issued for, and maps these rules onto Delegate SD-JWT.</p>"
   language:
   - en
   script:
@@ -39,6 +39,16 @@ relation:
       primary: true
     formattedref:
       content: draft-nandakumar-wimse-delegator-bound-chains-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-nandakumar-wimse-delegator-bound-chains-01
+    docid:
+    - id: draft-nandakumar-wimse-delegator-bound-chains-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-nandakumar-wimse-delegator-bound-chains-01
       format: text/plain
 ext:
   schema-version: v1.0.1
