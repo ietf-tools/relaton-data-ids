@@ -1,0 +1,119 @@
+---
+schema-version: v1.2.3
+id: draft-simon-moq-redundant-publishers-00
+title:
+- content: Redundant Publishers for Media over QUIC
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-simon-moq-redundant-publishers-00
+  type: src
+type: standard
+docid:
+- id: draft-simon-moq-redundant-publishers-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.simon-moq-redundant-publishers
+  type: IETF
+  scope: anchor
+docnumber: I-D.simon-moq-redundant-publishers
+date:
+- type: published
+  value: '2026-12-03'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Gwendal
+          language:
+          - en
+        - language:
+          - en
+          initial: G
+        formatted_initials:
+          content: G.
+          language:
+          - en
+      surname:
+        content: Simon
+        language:
+        - en
+      completename:
+        content: Gwendal Simon
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Quortex
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Steven
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Riedl
+        language:
+        - en
+      completename:
+        content: Steven Riedl
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Paramount
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-03'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Live streaming services run redundant encoders. The copies of a Track
+    from two encoders are interchangeable, but they can differ in bytes. Media over
+    QUIC Transport (MOQT) treats two different Objects at the same Location as a malformed
+    Track. Therefore, a relay that receives both copies ends the Track. This document
+    defines REDUNDANT_PUBLISHERS, a Mandatory Track Property by which the Original
+    Publishers of a Track declare that their copies can differ. A relay that supports
+    the property delivers each Group from one Original Publisher and continues the
+    Track when one Original Publisher fails. Every Object carries PUBLISHER_TAG, an
+    Object Property that identifies its Original Publisher. A relay uses the tag to
+    keep each Group from one Original Publisher across several hops. An optional Object
+    Property, PUBLISHER_ROLE, lets a relay prefer a main publisher.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-simon-moq-redundant-publishers-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

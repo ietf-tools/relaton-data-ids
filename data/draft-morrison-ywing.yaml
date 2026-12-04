@@ -18,11 +18,11 @@ abstract:
     vouch for a single family of mathematics. This document specifies Y-Wing, a sealed
     box that encrypts one message to one recipient under three key encapsulations
     from three unrelated families at once: X25519 (elliptic curves), ML-KEM-1024 (module
-    lattices) and Classic McEliece mceliece6688128 (binary Goppa codes). The three
-    shared secrets, every ciphertext and every public key, the two post-quantum keys
-    by their digests, are hashed with SHA3-256, under a fixed label, into one content
-    key. That key seals the message with XChaCha20-Poly1305. With SHA3-256 modelled
-    as a random oracle, the content key stays secret while any one of the three shared
+    lattices) and HQC-5 (quasi-cyclic codes in the Hamming metric). The three shared
+    secrets, every ciphertext and every public key, the two post-quantum keys by their
+    digests, are hashed with SHA3-256, under a fixed label, into one content key.
+    That key seals the message with XChaCha20-Poly1305. With SHA3-256 modelled as
+    a random oracle, the content key stays secret while any one of the three shared
     secrets stays unknown. The document describes the construction exactly as a running
     implementation builds it, byte for byte, and states what its security argument
     covers and what it does not.</p>"
@@ -41,6 +41,16 @@ relation:
       primary: true
     formattedref:
       content: draft-morrison-ywing-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-morrison-ywing-01
+    docid:
+    - id: draft-morrison-ywing-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-ywing-01
       format: text/plain
 ext:
   schema-version: v1.0.1

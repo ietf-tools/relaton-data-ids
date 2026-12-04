@@ -15,17 +15,18 @@ docid:
 abstract:
 - content: "<p>This document specifies the Atomic Cryptographic Entity Generative
     Framework (ACE-GF), a cryptographic construction for deriving and reconstructing
-    stable cryptographic identities from user-held credentials without requiring persistent
-    storage of a master secret. ACE-GF addresses a structural limitation of existing
-    deterministic key-derivation and identity systems, which rely on long-lived root
-    secrets and rigid derivation hierarchies. By separating identity reconstruction
-    from long-term secret storage, ACE-GF enables stateless identity recovery, credential
-    rekeying, and context- isolated derivation across multiple cryptographic algorithms.
-    The framework is designed to be application-agnostic and may be applied to diverse
-    environments such as authentication systems, distributed identities, secure key
-    management, and cryptographic wallets. This document defines the core construction,
-    security properties, and interoperability considerations of ACE-GF, while application-specific
-    profiles are defined separately.</p>"
+    stable cryptographic identities from user-held credentials without persistent
+    storage of a plaintext master secret. In existing deterministic key-derivation
+    schemes, the root secret is stored long-term, and changing the secret that protects
+    it changes the derived keys. ACE-GF keeps the identity root only in an encrypted
+    Sealed Artifact and derives all keys from it, so that the credential protecting
+    an identity can be changed without changing any derived key, and keys for several
+    cryptographic algorithms, including post-quantum algorithms, are derived with
+    explicit context separation. The framework is application-agnostic and may be
+    applied to authentication systems, distributed identities, key management, and
+    cryptographic wallets. This document defines the core construction, its security
+    properties, and interoperability considerations; application-specific profiles
+    are defined separately.</p>"
   language:
   - en
   script:
@@ -41,6 +42,26 @@ relation:
       primary: true
     formattedref:
       content: draft-wang-acegf-protocol-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-wang-acegf-protocol-01
+    docid:
+    - id: draft-wang-acegf-protocol-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wang-acegf-protocol-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-wang-acegf-protocol-02
+    docid:
+    - id: draft-wang-acegf-protocol-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wang-acegf-protocol-02
       format: text/plain
 ext:
   schema-version: v1.0.1

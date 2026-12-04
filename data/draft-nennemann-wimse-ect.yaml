@@ -14,11 +14,20 @@ docid:
   primary: true
 abstract:
 - content: "<p>This document defines Execution Context Tokens (ECTs), a JWT-based
-    extension to the WIMSE architecture that records task execution across distributed
-    agentic workflows. Each ECT is a signed record of a single task, linked to predecessor
-    tasks through a directed acyclic graph (DAG). ECTs reuse the WIMSE signing model
-    and are transported in a new Execution-Context HTTP header field alongside existing
-    WIMSE identity headers.</p>"
+    mechanism for recording task execution across distributed agentic workflows. Each
+    ECT captures a single task, linked to predecessor tasks through a directed acyclic
+    graph (DAG). ECTs are transported in a new Execution-Context HTTP header field.
+    While designed for use with the WIMSE architecture, ECTs are identity-framework
+    agnostic and can operate with any asymmetric key infrastructure including WIMSE
+    WIT/WPT, X.509 certificates, OAuth-based credentials, or plain JWK Sets. An ECT
+    is a record of a task; it does not authorize anything. It is issued after the
+    task has been performed or, for an action on an external system, also before the
+    action as a record of the attempt. ECTs are intended to serve as verifiable evidence
+    of execution, for example in auditable or regulated deployments of AI-assisted
+    workflows. ECTs support three assurance levels: Level 1 (unsigned JSON), Level
+    2 (JOSE asymmetric signing), and Level 3 (JOSE signing with an audit ledger),
+    allowing deployments to choose the appropriate trade-off between simplicity and
+    the strength of the evidence.</p>"
   language:
   - en
   script:
@@ -34,6 +43,16 @@ relation:
       primary: true
     formattedref:
       content: draft-nennemann-wimse-ect-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-nennemann-wimse-ect-01
+    docid:
+    - id: draft-nennemann-wimse-ect-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-nennemann-wimse-ect-01
       format: text/plain
 ext:
   schema-version: v1.0.1

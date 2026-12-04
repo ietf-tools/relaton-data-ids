@@ -13,13 +13,15 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Conventional traffic engineering approaches for resource management
-    used by RSVP-TE and SR-TE often leverage estimates of the ingress traffic demands,
-    during path placement. Unforeseen and/or dynamic events, can skew these estimates
-    by significant enough margins to result in unexpected network congestion. Recomputed
-    paths that address the new demands may take a considerable amount of time, leaving
-    the network in a sub-optimal state for far too long. This document proposes one
-    mechanism that can avert congestion on a real-time basis.</p>"
+- content: "<p>Conventional traffic engineering (TE) methods, including RSVP-TE and
+    SR-TE, place traffic using estimates of ingress demand. Unexpected changes in
+    demand or network availability can cause congestion that persists while paths
+    are recomputed. This document describes tactical traffic engineering (TTE), a
+    complementary, threshold-driven mechanism that shifts traffic from congested links
+    to precomputed alternate paths and restores it when utilization recovers. TTE
+    applies to RSVP-TE and SR: RSVP-TE can use existing bypass or detour paths and
+    signal the ingress to reoptimize, while SR-TE can use applicable protection paths,
+    such as TI-LFA. TTE complements, but does not replace, longer-term TE optimization.</p>"
   language:
   - en
   script:
@@ -55,6 +57,16 @@ relation:
       primary: true
     formattedref:
       content: draft-li-rtgwg-tte-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-li-rtgwg-tte-03
+    docid:
+    - id: draft-li-rtgwg-tte-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-li-rtgwg-tte-03
       format: text/plain
 ext:
   schema-version: v1.0.1
