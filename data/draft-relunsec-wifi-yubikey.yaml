@@ -13,9 +13,20 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document proposes a phishing-resistant authentication mechanism
-    for home Wi-Fi networks using hardware security keys (e.g., YubiKey) alongside
-    traditional passwords to mitigate Evil Twin attacks.</p>"
+- content: <p>Password-based Wi-Fi networks, as deployed in homes and small offices,
+    authenticate every station with one shared secret that users know and can be tricked
+    into disclosing. "Evil twin" access points exploit this by imitating a network
+    and asking the user for its password through a captive portal. Once the password
+    is disclosed, nothing else stands between the attacker and the network. This document
+    describes a mechanism that adds a second, phishing- resistant factor to password-based
+    Wi-Fi authentication. The second factor is a signature made by a FIDO2 hardware
+    security key, or by a device-bound key whose enrollment was authorized by one.
+    The signature is cryptographically bound to the password-authenticated key exchange
+    in which it is used, and the access point authenticates itself with a long-term
+    key that stations pin. As a result, a disclosed password alone is sufficient neither
+    to join the network nor to impersonate it to an enrolled station. The document
+    gives the threat model, the requirements, the protocol and its key schedule, the
+    enrollment and recovery procedures, and the deployment considerations.</p>
   language:
   - en
   script:
@@ -31,6 +42,16 @@ relation:
       primary: true
     formattedref:
       content: draft-relunsec-wifi-yubikey-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-relunsec-wifi-yubikey-01
+    docid:
+    - id: draft-relunsec-wifi-yubikey-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-relunsec-wifi-yubikey-01
       format: text/plain
 ext:
   schema-version: v1.0.1

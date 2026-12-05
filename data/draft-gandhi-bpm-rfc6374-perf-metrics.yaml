@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-gandhi-bpm-rfc6374-perf-metrics
 title:
-- content: Performance Metrics Registry Update for RFC 6374 Loss and Delay Metrics
+- content: Performance Metrics Registry Update for Delay and Loss Metrics
   language:
   - en
   script:
@@ -13,18 +13,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>RFC 6374 defines packet-loss and delay measurements for MPLS networks,
-    including one-way loss, loopback round-trip loss, and direct and inferred loss
-    measurement. The metrics defined here use the MPLS Generic Associated Channel
-    Label (GAL) for transport. This document specifies four packet-loss metrics using
-    the existing OWLoss and RTLoss Metric Types: one-way loss count and ratio, and
-    loopback round-trip loss count and ratio. It also specifies four delay metrics
-    following the template in RFC 8911: one-way delay, two-way channel delay, round-trip
-    delay using a DM response, and round-trip delay using loopback. It updates RFC
-    6374 and RFC 2681, and requests that IANA add the eight performance metrics, add
-    TWDelay to the Metric Type name elements, add MPLS_GAL, DM, LM, and Loopback to
-    the SubTypeMethod name elements, and update references for the applicable existing
-    Metric Type elements.</p>"
+- content: "<p>This document updates RFC 2681 by adding the loopback procedure in
+    RFC 6374 as an additional method for measuring round-trip delay. To register metrics
+    that use RFC 6374 procedures, this document requests changes to the Performance
+    Metric Name Elements - Metric Type registry and the Performance Metrics Registry.
+    In the Metric Type registry, it adds a name element for two-way channel delay
+    and adds RFC 6374 as a reference for the existing one- way delay, round-trip delay,
+    one-way loss, and round-trip loss elements. It also requests eight entries in
+    the Performance Metrics Registry: four delay metrics using the RFC 6374 Delay
+    Measurement (DM) procedures as reference methods and four loss metrics using the
+    Loss Measurement (LM) procedures as reference methods. Further, this document
+    requests that the Metric Type registry add RFC 8911 as a reference for two-way
+    channel delay, RFC 2681 for round- trip delay, RFC 7679 for one-way delay, RFC
+    7680 for one-way loss, and RFC 6673 for round-trip loss.</p>"
   language:
   - en
   script:
@@ -50,6 +51,16 @@ relation:
       primary: true
     formattedref:
       content: draft-gandhi-bpm-rfc6374-perf-metrics-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-gandhi-bpm-rfc6374-perf-metrics-02
+    docid:
+    - id: draft-gandhi-bpm-rfc6374-perf-metrics-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-gandhi-bpm-rfc6374-perf-metrics-02
       format: text/plain
 ext:
   schema-version: v1.0.1

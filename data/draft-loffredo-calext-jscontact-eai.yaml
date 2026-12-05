@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-loffredo-calext-jscontact-eai
 title:
-- content: Internationalized Email Addresses in JSContact
+- content: 'JSContact: A JSON Representation of Contact Data'
   language:
   - en
   script:
@@ -13,12 +13,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>JSContact defines the EmailAddress object for representing an email
-    address, but its address property is restricted to the ASCII syntax of an addr-spec
-    in RFC 5322. This document redefines that property to also support internationalized
-    email addresses, as defined in RFC 6532. Since such values are incompatible with
-    JSContact version 2.0, this document defines JSContact version 3.0. This document
-    updates RFC 9553.</p>"
+- content: <p>This specification defines a data model and JavaScript Object Notation
+    (JSON) representation of contact card information that can be used for data storage
+    and exchange in address book or directory applications. It aims to be an alternative
+    to the vCard data format and to be unambiguous, extendable, and simple to process.
+    In contrast to the JSON-based jCard format, it is not a direct mapping from the
+    vCard data model and expands semantics where appropriate. Two additional specifications
+    define new vCard elements and how to convert between JSContact and vCard. This
+    document defines JSContact version "3.0" and obsoletes RFC 9553 and RFC 9982.
+    Compared to RFC 9553, email addresses may now be internationalized, the street
+    name of an address may be combined with the street number, the uid property is
+    optional as in JSContact version "2.0" (RFC 9982), and the registry policy for
+    reserved properties is aligned with JSCalendar. All other changes apply errata
+    and clarify existing definitions.</p>
   language:
   - en
   script:
@@ -44,6 +51,16 @@ relation:
       primary: true
     formattedref:
       content: draft-loffredo-calext-jscontact-eai-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-loffredo-calext-jscontact-eai-02
+    docid:
+    - id: draft-loffredo-calext-jscontact-eai-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-loffredo-calext-jscontact-eai-02
       format: text/plain
 ext:
   schema-version: v1.0.1

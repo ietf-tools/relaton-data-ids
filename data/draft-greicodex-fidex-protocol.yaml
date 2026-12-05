@@ -21,7 +21,10 @@ abstract:
     adopts the "AS" naming lineage: AS2 ([RFC4130]) used S/MIME over HTTP; AS4 ([OASIS-ebMS])
     used SOAP/WS-Security; AS5 (FideX) uses REST/JSON/JOSE over HTTPS. This document
     defines the message format, cryptographic operations, partner discovery, state
-    management, acknowledgment receipts (J-MDN), and error handling.</p>'
+    management, acknowledgment receipts (J-MDN), and error handling. This revision
+    adds an optional event capability. Events are represented as CNCF CloudEvents
+    version 1.0 and are exchanged between partners inside the existing FideX envelope,
+    with the same signature, encryption, and receipt guarantees as business documents.</p>'
   language:
   - en
   script:
@@ -47,6 +50,16 @@ relation:
       primary: true
     formattedref:
       content: draft-greicodex-fidex-protocol-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-greicodex-fidex-protocol-02
+    docid:
+    - id: draft-greicodex-fidex-protocol-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-greicodex-fidex-protocol-02
       format: text/plain
 ext:
   schema-version: v1.0.1

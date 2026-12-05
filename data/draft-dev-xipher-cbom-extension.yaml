@@ -2,8 +2,8 @@
 schema-version: v1.2.3
 id: draft-dev-xipher-cbom-extension
 title:
-- content: Output Schema Based on Cryptographic Bill of Materials (CBoM) for Post-Quantum
-    Cryptography Usage
+- content: Post-Quantum Migration Recommendations for Building Cryptographic Asset
+    Inventory
   language:
   - en
   script:
@@ -14,11 +14,22 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document defines an output schema for inventorying cryptographic
-    assets based on Cryptographic Bill of Materials (CBoM). It highlights key differences
-    between an inventoring schema and CBoM, identifies gaps, and proposes a unified
-    schema that can leverage existing CycloneDX parameters to create a usable cryptographic
-    asset inventory.</p>"
+- content: "<p>Organizations preparing to migrate to post-quantum cryptography (PQC)
+    first need to understand where cryptography is used, what function it performs,
+    which assets depend on it, and who is responsible for those assets. A Cryptographic
+    Bill of Materials (CBoM) provides a structured representation of cryptographic
+    components and their properties. However, component-level cryptographic information
+    alone may not provide the organizational and operational context needed to assess
+    risk, assign responsibility, prioritize remediation, and manage a PQC migration
+    across an organization. This document provides guidelines for using and extending
+    CBoM information to support an organization-level Cryptographic Asset Inventory
+    (CAI), with particular consideration for PQC migration. It identifies additional
+    information useful for application and ownership mapping, relationships between
+    cryptographic elements, compliance assessment, PQC readiness, and migration prioritization.
+    An illustrative information structure and a mapping to existing CycloneDX CBoM
+    fields are also provided. The illustrative structure demonstrates one possible
+    implementation of these guidelines and does not prescribe a particular schema
+    or serialization.</p>"
   language:
   - en
   script:
@@ -34,6 +45,16 @@ relation:
       primary: true
     formattedref:
       content: draft-dev-xipher-cbom-extension-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-dev-xipher-cbom-extension-01
+    docid:
+    - id: draft-dev-xipher-cbom-extension-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-dev-xipher-cbom-extension-01
       format: text/plain
 ext:
   schema-version: v1.0.1
