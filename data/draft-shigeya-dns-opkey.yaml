@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-shigeya-dns-opkey
 title:
-- content: Using Secure DNS for Originator Profile
+- content: DNSSEC-Signed Key Digests and Revocation Signals for Originator Profiles
   language:
   - en
   script:
@@ -21,19 +21,21 @@ abstract:
     with which the originator signs the data it originates; a PA annotates the CP
     with validated attributes about the originator. Verifiers need an authenticated
     way to confirm that the public keys used by an originator and by the issuers of
-    these documents are currently valid, that the originator's CP has not been revoked
-    by its CP issuer, and that a PA has not been revoked by its PA issuer. This document
-    defines the OPKEY DNS resource record, which associates a public key with a DNS
-    name under the _op label. Its wire and presentation formats are those of the TLSA
-    record. The DNS does not carry the CP or the PAs themselves; it carries records
-    that identify their keys by digest, and it signals, through the presence or absence
-    of OPKEY records, whether a CP has been revoked. The document specifies where
-    OPKEY records are located, how a verifier uses them, and how DNSSEC is used to
-    authenticate them. It also specifies two further records under _op, of existing
-    types: an SVCB record by which an originator names the CP issuers it accepts,
-    and a TXT record whose presence signals that a PA issuer has revoked a PA. Operational
-    aspects of the framework, such as registration, key rollover procedures, and revocation
-    timing, are outside the scope of this document.</p>"
+    these signed documents are currently valid, that the originator's CP has not been
+    revoked by its CP issuer, and that a PA has not been revoked by its PA issuer.
+    This document specifies how DNS records under the _op label, authenticated with
+    DNSSEC, give verifiers that information. It defines no new resource record type.
+    A TLSA record under _op identifies a public key by the digest of its SubjectPublicKeyInfo.
+    The DNS carries neither the CP and the PAs themselves nor any key; it carries
+    records that identify keys by digest, and it signals, through the presence or
+    absence of those records, whether a CP has been revoked. This document specifies
+    where these records are located, how a verifier uses them, and how DNSSEC is used
+    to authenticate them. It also describes three TXT records under _op: one by which
+    an originator names the CP issuers it accepts, one whose presence signals that
+    a PA issuer has revoked a PA, and one by which an originator permits a host to
+    present content under its OP. Operational aspects of the framework, such as registration,
+    key rollover procedures, and revocation timing, are outside the scope of this
+    document.</p>"
   language:
   - en
   script:
@@ -49,6 +51,16 @@ relation:
       primary: true
     formattedref:
       content: draft-shigeya-dns-opkey-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-shigeya-dns-opkey-01
+    docid:
+    - id: draft-shigeya-dns-opkey-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-shigeya-dns-opkey-01
       format: text/plain
 ext:
   schema-version: v1.0.1
