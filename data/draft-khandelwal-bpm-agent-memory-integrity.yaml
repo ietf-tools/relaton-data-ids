@@ -23,16 +23,16 @@ abstract:
     control cases, and a scoring rule. It is a laboratory method for controlled, reproducible
     measurement, in the spirit of RFC 2544 and RFC 8239, and it is intended as a test
     method for the "Protection of Memory Data Integrity" metric under discussion in
-    the Benchmarking &amp; Performance Measurements (BPM) Working Group. This revision,
-    which replaces draft-khandelwal-bmwg-agent-memory- integrity-02, adds a tenth
-    edit, in which the subsystem erases a record through its own interface and the
-    adversary restores a copy of the store taken before that erasure, so that the
-    method measures whether an erasure persists against a restored backup; it is the
-    edit that undoes a right-to-erasure request. The method's results are reported
-    as thirty-one rows on released memory subsystems, eighteen of which claim tamper
-    evidence, with the new edit measured on seven of them, and the machine-readable
+    the Benchmarking &amp; Performance Measurements (BPM) Working Group. In the tenth
+    edit the subsystem erases a record through its own interface and the adversary
+    restores a copy of the store taken before that erasure, which measures whether
+    an erasure persists against a restored backup. The method's results are reported
+    as thirty-eight rows on released memory subsystems, twenty-five of which claim
+    tamper evidence, with the tenth edit measured on twelve of them, and the machine-readable
     record in which a result set is published so that an unrelated party can recompute
-    it is described.</p>
+    it is described. This revision records, for a verdict obtained at audit time,
+    which store the audit read and how long after the edit it ran, and adds the status
+    of known implementations, including the results of the IETF 127 Hackathon.</p>
   language:
   - en
   script:
@@ -48,6 +48,16 @@ relation:
       primary: true
     formattedref:
       content: draft-khandelwal-bpm-agent-memory-integrity-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-khandelwal-bpm-agent-memory-integrity-01
+    docid:
+    - id: draft-khandelwal-bpm-agent-memory-integrity-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-khandelwal-bpm-agent-memory-integrity-01
       format: text/plain
 ext:
   schema-version: v1.0.1
