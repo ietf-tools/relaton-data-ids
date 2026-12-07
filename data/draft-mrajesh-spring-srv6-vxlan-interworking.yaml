@@ -14,14 +14,17 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies Option B-style service interworking between
-    Segment Routing over IPv6 (SRv6) and Virtual eXtensible Local Area Network (VXLAN)
-    domains. It defines three SRv6 endpoint behaviors that decapsulate an SRv6 packet
-    and encapsulate its payload in VXLAN: End.DXV4 for IPv4 Layer 3 VPN or Ethernet
-    VPN (EVPN) services, End.DXV6 for IPv6 Layer 3 VPN or EVPN services, and End.DXV2
-    for Layer 2 virtual services. Each behavior uses a VXLAN Network Identifier (VNI)
-    associated with the local Segment Identifier (SID). It also describes VXLAN-to-SRv6
-    service interworking, which requires no new SRv6 endpoint behavior or SID.</p>"
+- content: "<p>This document specifies service interworking between Segment Routing
+    over IPv6 (SRv6) and Virtual eXtensible Local Area Network (VXLAN) domains. It
+    describes a gateway model, in which a border node performs a lookup in a local
+    service instance using existing SRv6 behaviors, and an Option B-style translation
+    model. For the translation model, it defines three SRv6 endpoint behaviors that
+    decapsulate an SRv6 packet and encapsulate its payload in VXLAN: End.DXV4 for
+    IPv4 Layer 3 VPN or Ethernet VPN (EVPN) services, End.DXV6 for IPv6 Layer 3 VPN
+    or EVPN services, and End.DXV2 for Layer 2 virtual services. Each behavior uses
+    a VXLAN Network Identifier (VNI) associated with the local Segment Identifier
+    (SID). It also describes VXLAN-to-SRv6 translation, which requires no new SRv6
+    endpoint behavior or SID.</p>"
   language:
   - en
   script:
@@ -37,6 +40,16 @@ relation:
       primary: true
     formattedref:
       content: draft-mrajesh-spring-srv6-vxlan-interworking-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-mrajesh-spring-srv6-vxlan-interworking-01
+    docid:
+    - id: draft-mrajesh-spring-srv6-vxlan-interworking-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-mrajesh-spring-srv6-vxlan-interworking-01
       format: text/plain
 ext:
   schema-version: v1.0.1

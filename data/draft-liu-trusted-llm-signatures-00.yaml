@@ -1,0 +1,94 @@
+---
+schema-version: v1.2.3
+id: draft-liu-trusted-llm-signatures-00
+title:
+- content: Trusted LLM Response Signatures
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-liu-trusted-llm-signatures-00
+  type: src
+type: standard
+docid:
+- id: draft-liu-trusted-llm-signatures-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.liu-trusted-llm-signatures
+  type: IETF
+  scope: anchor
+docnumber: I-D.liu-trusted-llm-signatures
+date:
+- type: published
+  value: '2026-12-06'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - language:
+          - en
+          initial: L
+        formatted_initials:
+          content: L.
+          language:
+          - en
+      surname:
+        content: 刘锋
+        language:
+        - en
+      completename:
+        content: 刘锋
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: China OSS (Open Source Software) Promotion Union
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-06'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>LLM inference responses frequently traverse multiple network hops --
+    API gateways, reverse proxies, and inference relays -- before reaching the client.
+    Any hop can silently alter the content: substituting a different model, tampering
+    with the answer, or answering a substituted request. This document specifies a
+    wire protocol for multi-hop LLM response signing. Each hop that handles an LLM
+    response emits an Ed25519 signature envelope bound to the response content, the
+    request it answers, and that hop's identity in an out-of-band registry. Envelopes
+    nest through parent links, forming a chain from the outermost relay to the innermost
+    generator (origin). Two hash modes -- byte-exact sealing (bytes) and canonical-JSON
+    content anchoring (jcs) -- allow chains to traverse gateways that legitimately
+    re-serialize responses, while mandatory per-hop receipt anchors (child_hash, child_content_hash)
+    keep content divergence attributable and client-blockable. This document specifies
+    the envelope format, canonicalization profile, signing inputs, client verification
+    algorithm, error codes, streaming aggregation, registry records, relay contract,
+    fallback semantics, privacy and security considerations, client display and mandatory
+    block policy, and signing-policy declarations. A reference implementation, protocol
+    test vectors, and an attack matrix accompany this document.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-liu-trusted-llm-signatures-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

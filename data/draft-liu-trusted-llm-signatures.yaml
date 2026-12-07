@@ -1,0 +1,50 @@
+---
+schema-version: v1.2.3
+id: draft-liu-trusted-llm-signatures
+title:
+- content: Trusted LLM Response Signatures
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-liu-trusted-llm-signatures
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>LLM inference responses frequently traverse multiple network hops --
+    API gateways, reverse proxies, and inference relays -- before reaching the client.
+    Any hop can silently alter the content: substituting a different model, tampering
+    with the answer, or answering a substituted request. This document specifies a
+    wire protocol for multi-hop LLM response signing. Each hop that handles an LLM
+    response emits an Ed25519 signature envelope bound to the response content, the
+    request it answers, and that hop's identity in an out-of-band registry. Envelopes
+    nest through parent links, forming a chain from the outermost relay to the innermost
+    generator (origin). Two hash modes -- byte-exact sealing (bytes) and canonical-JSON
+    content anchoring (jcs) -- allow chains to traverse gateways that legitimately
+    re-serialize responses, while mandatory per-hop receipt anchors (child_hash, child_content_hash)
+    keep content divergence attributable and client-blockable. This document specifies
+    the envelope format, canonicalization profile, signing inputs, client verification
+    algorithm, error codes, streaming aggregation, registry records, relay contract,
+    fallback semantics, privacy and security considerations, client display and mandatory
+    block policy, and signing-policy declarations. A reference implementation, protocol
+    test vectors, and an attack matrix accompany this document.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-liu-trusted-llm-signatures-00
+    docid:
+    - id: draft-liu-trusted-llm-signatures-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-liu-trusted-llm-signatures-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

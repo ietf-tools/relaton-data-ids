@@ -18,7 +18,12 @@ abstract:
     The nested object keeps the core profile, including its Ed25519 signature. A wrapper
     adds one ML-DSA-87 COSE_Sign1 over the same payload and binds that signature to
     the classic COSE bytes. A verifier that does not implement this profile is given
-    the nested object. It does not read the wrapper.</p>"
+    the nested object. It does not read the wrapper. Receipts and checkpoints are
+    audit records that may be retained for years. Under a hybrid policy, a verifier
+    accepts a hybrid receipt or checkpoint only when both signatures verify under
+    pinned keys, so an attacker who can forge Ed25519 signatures, for example with
+    a cryptographically relevant quantum computer, cannot by that alone obtain acceptance
+    of new claims.</p>"
   language:
   - en
   script:
@@ -34,6 +39,16 @@ relation:
       primary: true
     formattedref:
       content: draft-dogru-cedulon-pq-hybrid-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-dogru-cedulon-pq-hybrid-01
+    docid:
+    - id: draft-dogru-cedulon-pq-hybrid-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-dogru-cedulon-pq-hybrid-01
       format: text/plain
 ext:
   schema-version: v1.0.1

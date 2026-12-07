@@ -14,12 +14,14 @@ docid:
   primary: true
 abstract:
 - content: "<p>This document updates RFC 6724 with three improvements to IPv6 destination
-    address selection. The updates allow recent IPv6 connection or service failures
-    to influence IPv6/IPv4 ordering, incorporate likely source/destination address
-    pairs when sorting candidates, and let ISP and enterprise operators preserve DNS
-    load- balancing order where Rule 9 would otherwise override it. The updates are
-    intended to be implementable inside getaddrinfo() or an equivalent system mechanism,
-    without requiring changes to existing application-facing socket APIs.</p>"
+    address selection. The updates allow recent IPv6 connection failures to influence
+    IPv6/IPv4 ordering, incorporate likely source/destination address pairs when sorting
+    candidates, and let ISP and enterprise operators preserve DNS load-balancing order
+    where Rule 9 would otherwise override it. The updates are intended to be implementable
+    inside getaddrinfo() or an equivalent system mechanism and, for Connection-Informed
+    destination selection, in transport connection-establishment mechanisms such as
+    connect() for TCP and the corresponding mechanism for QUIC, without requiring
+    changes to existing application-facing socket APIs.</p>"
   language:
   - en
   script:
@@ -35,6 +37,16 @@ relation:
       primary: true
     formattedref:
       content: draft-martin-ipv6-addr-selection-updates-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-martin-ipv6-addr-selection-updates-01
+    docid:
+    - id: draft-martin-ipv6-addr-selection-updates-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-martin-ipv6-addr-selection-updates-01
       format: text/plain
 ext:
   schema-version: v1.0.1
