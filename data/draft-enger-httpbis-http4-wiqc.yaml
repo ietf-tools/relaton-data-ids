@@ -3,7 +3,7 @@ schema-version: v1.2.3
 id: draft-enger-httpbis-http4-wiqc
 title:
 - content: 'HTTP/4: Mapping HTTP Semantics over the WIQC Decentralized Real-Time Torrent
-    Transport Protocol'
+    Transport Protocol with Geolocation-Aware Swarm Prioritization'
   language:
   - en
   script:
@@ -16,17 +16,25 @@ docid:
 abstract:
 - content: "<p>This document specifies HTTP/4, an application-layer mapping of HTTP
     semantics over a decentralized, peer-to-peer real-time streaming transport protocol
-    named WIQC (Web-Integrated QUIC-derived Content- swarming). By design, the HTTP/4
-    protocol allows decentralized real- time streaming via a torrent protocol called
-    not QUIC but WIQC. While HTTP/3 delegates stream multiplexing and congestion control
-    to unicast client-server QUIC connections, HTTP/4 extends these capabilities to
-    multipoint peer swarms. WIQC integrates encrypted UDP stream multiplexing with
-    fine-grained cryptographic block verification using SHA-256 Merkle hash trees,
-    live sliding-window chunk addressing, Unified Merkle Tree signatures for low-latency
-    live streams, mutual peer authentication without centralized certificate authorities,
-    and native UDP hole punching. This specification defines the wire framing, stream
-    mapping, swarm discovery headers, real-time object prioritization, and security
-    properties required to operate HTTP/4 natively across decentralized networks.</p>"
+    named WIQC (Web-Integrated QUIC-derived Content- swarming), enhanced with Geolocation-Aware
+    Swarm Prioritization. By design, the HTTP/4 protocol allows decentralized real-time
+    streaming via a torrent protocol called not QUIC but WIQC. While HTTP/3 delegates
+    stream multiplexing and congestion control to unicast client-server QUIC connections,
+    HTTP/4 extends these capabilities to multipoint peer swarms. WIQC integrates encrypted
+    UDP stream multiplexing with fine-grained cryptographic block verification using
+    SHA-256 Merkle hash trees, live sliding-window chunk addressing, Unified Merkle
+    Tree signatures for low-latency live streams, mutual peer authentication without
+    centralized certificate authorities, and native UDP hole punching. Revision -01
+    introduces Geolocation-Aware Swarm Prioritization (Priority Matching A &gt; B
+    &gt; C), enabling peers that are geographically closer to one another to exchange
+    higher-priority shares of content across three hierarchical proximity tiers: domestic
+    and same-city swarms (Priority A, subdivided into A1 metro/city and A2 same- country),
+    same-continent regional neighbor swarms (Priority B), and intercontinental baseline
+    trunk links (Priority C). This specification defines the compact 32-bit GeoTag
+    wire representation, the GEO_CAPABILITY handshake option, the WIQC_GEO_ANNOUNCE
+    control frame, geo-weighted Earliest Deadline First (EDF) and upload-share allocation,
+    optional localized semantic adaptation hooks, RTT-bounded anti-spoofing verification,
+    and geolocation privacy safeguards.</p>"
   language:
   - en
   script:
@@ -42,6 +50,16 @@ relation:
       primary: true
     formattedref:
       content: draft-enger-httpbis-http4-wiqc-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-enger-httpbis-http4-wiqc-01
+    docid:
+    - id: draft-enger-httpbis-http4-wiqc-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-enger-httpbis-http4-wiqc-01
       format: text/plain
 ext:
   schema-version: v1.0.1

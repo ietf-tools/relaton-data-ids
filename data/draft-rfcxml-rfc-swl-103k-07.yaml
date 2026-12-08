@@ -1,0 +1,105 @@
+---
+schema-version: v1.2.3
+id: draft-rfcxml-rfc-swl-103k-07
+title:
+- content: SWL103K Protocol
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-rfcxml-rfc-swl-103k-07
+  type: src
+type: standard
+docid:
+- id: draft-rfcxml-rfc-swl-103k-07
+  type: Internet-Draft
+  primary: true
+- id: I-D.rfcxml-rfc-swl-103k
+  type: IETF
+  scope: anchor
+docnumber: I-D.rfcxml-rfc-swl-103k
+date:
+- type: published
+  value: '2026-12-07'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Chazah
+          language:
+          - en
+        - language:
+          - en
+          initial: C
+        formatted_initials:
+          content: C.
+          language:
+          - en
+      surname:
+        content: Group
+        language:
+        - en
+      completename:
+        content: Chazah Group
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: ChazahGroup
+  role:
+  - type: author
+version:
+- draft: '07'
+revdate: '2026-12-07'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies SWL103K, a link-scoped Layer 2 compression
+    and decompression mechanism. SWL103K applies stateful compression to complete
+    payloads using shared context between communicating peers. It defines a fixed
+    26-octet wire header with an explicitly reserved extension area, an algorithm
+    code point registry, a template cache with 256 slots, and a negotiated analyzer
+    that selects a compression mode per frame. It does not attempt to compress high-entropy
+    ciphertext: when Layer 4 or above payloads are encrypted, SWL103K reduces transport
+    overhead through shared dictionaries and context, header and metadata compression,
+    delta encoding, and frame aggregation, leaving the ciphertext unchanged. For traffic
+    that matches its stated assumptions, SWL103K can substantially reduce transmitted
+    octets and may reach compression ratios on the order of 103:1 for batches of selected
+    telemetry and control messages; a single frame cannot reach that ratio. SWL103K
+    is intended for scoped, operator-managed deployments on a single link, not for
+    global Internet deployment.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-rfcxml-rfc-swl-103k-06
+    docid:
+    - id: draft-rfcxml-rfc-swl-103k-06
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-rfcxml-rfc-swl-103k-06
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-rfcxml-rfc-swl-103k-07
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

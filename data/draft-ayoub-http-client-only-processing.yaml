@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-ayoub-http-client-only-processing
 title:
-- content: The Client-Only-Processing HTTP Response Header Field for Verifiable Zero-Upload
+- content: The Client-Only-Processing HTTP Response Header Field for Auditable Client-Side
     Web Applications
   language:
   - en
@@ -14,18 +14,21 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Modern web applications increasingly execute compute-intensive document,
-    media, cryptographic, and clinical imaging workloads entirely inside the user
-    agent using WebAssembly, Web Workers, and WebGPU without transmitting user-supplied
-    files to a remote server. However, HTTP currently lacks a standardized, machine-readable
-    response header field allowing an origin to declare verifiable zero- upload execution
-    invariants that user agents, browser extensions, and automated security auditors
-    can cross-check against active transport policies. This document specifies the
-    Client-Only-Processing HTTP response header field, structured as an RFC 9651 Dictionary,
-    together with an optional /.well-known/client-only-processing.json attestation
-    manifest. Together, they enable an origin to declare strict client- local payload
-    confinement, network egress restrictions, and cryptographic subresource digests
-    that an independent verifier can audit deterministically at runtime.</p>"
+- content: "<p>Modern web applications increasingly execute document, media, cryptographic,
+    and computational workloads inside the user agent using WebAssembly, Web Workers,
+    and WebGPU without transmitting user- supplied files to remote servers. However,
+    HTTP currently lacks a machine-readable response header allowing an origin to
+    publish an auditable declaration of client-only payload handling that automated
+    verifiers and browser extensions can cross-check against accompanying transport
+    and Content Security Policy (CSP) constraints. This individual Internet-Draft
+    specifies the proposed Client-Only- Processing HTTP response header field—encoded
+    using the RFC 9651 Structured Field Dictionary syntax—together with an optional
+    /.well- known/client-only-processing.json artifact manifest and deterministic
+    verification rules. Crucially, RFC 9651 defines only the wire syntax, and the
+    presence of the header alone is an unverified self- declaration that does not
+    constitute proof of non-upload; it becomes meaningful only when independently
+    audited against CSP directives, caching consistency, runtime egress channels,
+    and cryptographic artifact digests.</p>"
   language:
   - en
   script:
@@ -41,6 +44,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ayoub-http-client-only-processing-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ayoub-http-client-only-processing-01
+    docid:
+    - id: draft-ayoub-http-client-only-processing-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ayoub-http-client-only-processing-01
       format: text/plain
 ext:
   schema-version: v1.0.1

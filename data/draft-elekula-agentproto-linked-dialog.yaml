@@ -14,23 +14,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Agentic systems increasingly create, delegate, relay, and transform
-    dialogs across multiple agents, protocols, services, and administrative trust
-    boundaries. In these environments, a verifier may need to determine whether two
-    dialogs are related without requiring unrestricted disclosure of their contents
-    or relying exclusively on the assertions of an intermediary. This document describes
-    properties and a conceptual evaluation model for privacy-preserving verification
-    of linked-dialog relationships across trust boundaries. It distinguishes dialog
-    association from context propagation, relationship verification from authentication
-    and authorization, and verification outcomes from assessments of evidence completeness.
-    The document also considers evidence scope, source positions, temporal references,
-    intermediary continuity, lifecycle changes, identity binding, privacy, and evidence
-    availability. It identifies requirements intended to help future protocol designs
-    represent linked-dialog relationships in a way that can be independently evaluated
-    while limiting unnecessary disclosure. This document does not define a wire format,
-    cryptographic mechanism, identifier format, transport binding, authorization protocol,
-    audit-log structure, or completeness-proof mechanism. It provides terminology,
-    design properties, and interoperability considerations for further discussion.</p>"
+- content: "<p>Agentic systems create related dialogs across agents, services and
+    administrative trust boundaries. Preserving relationships between these dialogs
+    does not necessarily require every participant to receive originating dialog identifiers
+    or the complete upstream interaction history. This document examines how linked-dialog
+    relationships can be maintained and, where necessary, independently verified across
+    trust boundaries. It describes a domain-scoped model in which a participant initiating
+    a linked dialog maintains the relationship to the preceding dialog, while the
+    receiving domain establishes and manages its own dialog. The document distinguishes
+    dialog correlation, relationship verification, delegation provenance and authorization.
+    It identifies the conditions under which downstream verification may be needed,
+    the evidence such verification would require, and the privacy and interoperability
+    implications of different visibility models. It does not define a wire format
+    or cryptographic verification mechanism.</p>"
   language:
   - en
   script:
@@ -56,6 +52,16 @@ relation:
       primary: true
     formattedref:
       content: draft-elekula-agentproto-linked-dialog-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-elekula-agentproto-linked-dialog-02
+    docid:
+    - id: draft-elekula-agentproto-linked-dialog-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-elekula-agentproto-linked-dialog-02
       format: text/plain
 ext:
   schema-version: v1.0.1

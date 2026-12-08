@@ -2,8 +2,7 @@
 schema-version: v1.2.3
 id: draft-moore-scitt-ciris-trace-context
 title:
-- content: 'Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance
-    for AI Agent Decision Traces'
+- content: 'Context Manifests: Prompt Context Provenance for AI Agent Decision Traces'
   language:
   - en
   script:
@@ -28,9 +27,9 @@ abstract:
     ablation stubs that stand in for text withheld from a stage, and the checks a
     verifier runs against the manifest and against the bytes actually sent. It states
     the safety properties of the policy as invariants checked by a model checker.
-    The context manifest is the context_manifest member of the LLM_CALL event of the
-    CIRIS agent trace, carried in a CEG trace row; it can also be the payload of any
-    SCITT signed statement.</p>"
+    The context manifest is self-contained and independent of any trace format: it
+    can be the payload of a SCITT Signed Statement, or a member of any agent trace.
+    One binding, to the CIRIS agent trace, is given in this document.</p>"
   language:
   - en
   script:
@@ -46,6 +45,16 @@ relation:
       primary: true
     formattedref:
       content: draft-moore-scitt-ciris-trace-context-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-moore-scitt-ciris-trace-context-01
+    docid:
+    - id: draft-moore-scitt-ciris-trace-context-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-moore-scitt-ciris-trace-context-01
       format: text/plain
 ext:
   schema-version: v1.0.1

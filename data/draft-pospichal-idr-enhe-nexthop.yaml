@@ -1,0 +1,58 @@
+---
+schema-version: v1.2.3
+id: draft-pospichal-idr-enhe-nexthop
+title:
+- content: IPv4 Next Hop Handling for ENHE Routes at Route Servers
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-pospichal-idr-enhe-nexthop
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>RFC 8950 allows IPv4 NLRI to be advertised with an IPv6 next hop (Extended
+    Next Hop Encoding, ENHE). A route server that re- advertises such a route to a
+    peer that does not support ENHE has no IPv4 next hop it could put into the route.
+    This document defines how the originating peer hands the route server its own
+    IPv4 next hop in a BGP Large Community (the primary variant) or, as a fallback,
+    in a plain 32-bit BGP community, so that the route server can rewrite the next
+    hop on output without becoming a data-plane element and without withholding the
+    route. Without the community, the route server can only guess the address from
+    its ARP and neighbor caches, which is less reliable. The document also covers
+    the opposite direction, a legacy origin and an ENHE-only receiver, where a link-local
+    IPv6 next hop is computed from the MAC address of the origin. The mechanism is
+    not specific to RFC 8950. It applies equally to other encodings of the next hop
+    that a legacy peer cannot use, for example the Link Next Hop capability. It is
+    a transition mechanism: it is needed only until all peers at the exchange support
+    the non-IPv4 next hop, and it becomes unnecessary once they do.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-pospichal-idr-enhe-nexthop-00
+    docid:
+    - id: draft-pospichal-idr-enhe-nexthop-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-pospichal-idr-enhe-nexthop-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-pospichal-idr-enhe-nexthop-01
+    docid:
+    - id: draft-pospichal-idr-enhe-nexthop-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-pospichal-idr-enhe-nexthop-01
+      format: text/plain
+ext:
+  schema-version: v1.0.1

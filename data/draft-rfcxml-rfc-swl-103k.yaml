@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-rfcxml-rfc-swl-103k
 title:
-- content: SW103K PROTOCOL
+- content: SWL103K Protocol
   language:
   - en
   script:
@@ -13,28 +13,20 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This specification defines a new protocol sw103k addresses challenges
-    in networks with limited bandwidth, latency constraints, and data integrity concerns.
-    It provides compression and decompression to optimize bandwidth utilization in
-    environments such as Data centers, internet exchange points, and mobile communications.
-    The protocol operates at the data link layer with a custom frame format including
-    SW103K and HAVI headers. Key features include: - Batch processing of 103 packets
-    with compression - Merkle tree- based integrity verification (merklesw103k root
-    hash) - QoS mechanisms with 8-bit priority field - Security features including
-    AES-256-GCM encryption - Physical layer synchronization with +-1us accuracy Jutifying
-    why sw103k is unique: The sw103k protocol is a Layer-2 mechanism that applies
-    stateful compression to complete payloads using shared context between communicating
-    entities. The protocol assumes that traffic in constrained networks is often structured
-    and repetitive and therefore allows endpoints to provision payload templates,
-    dictionaries, and delta-encoding state prior to data exchange. During operation,
-    payloads may be represented by compact identifiers together with fields that describe
-    deviations from previously established state. For traffic patterns that conform
-    to these assumptions, this approach can substantially reduce the number of transmitted
-    octets and may achieve compression ratios on the order of 103:1 for selected telemetry
-    and control messages. By operating independently of IP version, transport protocol,
-    and application encoding, sw103k is intended to reduce airtime usage, energy consumption,
-    and the need for fragmentation in environments where link capacity and device
-    resources are limited.</p>"
+- content: "<p>This document specifies SWL103K, a link-scoped Layer 2 compression
+    and decompression mechanism. SWL103K applies stateful compression to complete
+    payloads using shared context between communicating peers. It defines a fixed
+    26-octet wire header with an explicitly reserved extension area, an algorithm
+    code point registry, a template cache with 256 slots, and a negotiated analyzer
+    that selects a compression mode per frame. It does not attempt to compress high-entropy
+    ciphertext: when Layer 4 or above payloads are encrypted, SWL103K reduces transport
+    overhead through shared dictionaries and context, header and metadata compression,
+    delta encoding, and frame aggregation, leaving the ciphertext unchanged. For traffic
+    that matches its stated assumptions, SWL103K can substantially reduce transmitted
+    octets and may reach compression ratios on the order of 103:1 for batches of selected
+    telemetry and control messages; a single frame cannot reach that ratio. SWL103K
+    is intended for scoped, operator-managed deployments on a single link, not for
+    global Internet deployment.</p>"
   language:
   - en
   script:
@@ -110,6 +102,16 @@ relation:
       primary: true
     formattedref:
       content: draft-rfcxml-rfc-swl-103k-06
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-rfcxml-rfc-swl-103k-07
+    docid:
+    - id: draft-rfcxml-rfc-swl-103k-07
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-rfcxml-rfc-swl-103k-07
       format: text/plain
 ext:
   schema-version: v1.0.1
