@@ -13,16 +13,18 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>The Governed Action Protocol (GAP) is an open wire protocol for a Universal
-    Action Coordination Fabric. GAP defines a four-phase lifecycle (Declare, Grant,
-    Invoke, Receipt) that governs every action an AI agent, smart device, industrial
-    controller, or automated pipeline may take. Every gate decision produces a content-addressed,
-    immutable receipt; receipts are signed at L2+ (Ed25519) and L4 (hybrid ML-DSA-65).
-    The protocol is designed to be language- and platform-neutral, applicable across
-    enterprise AI agent pipelines, consumer smart home devices, medical equipment,
-    industrial control systems, and game engines. This document specifies the wire
-    format, object model, grant evaluation rules, HTTP API surface, workflow semantics,
-    revocation mechanisms, and conformance tiers for GAP version 1.0.</p>"
+- content: "<p>The Governed Action Protocol (GAP) is an open, transport-agnostic protocol
+    for authorizing and recording the actions that AI agents take through tool calls.
+    GAP defines a four-phase lifecycle (Declare, Grant, Invoke, Receipt). Every gate
+    decision, including a denial or a hold, produces a content-addressed, immutable
+    receipt. A receipt binds the tool, a digest of the arguments, the grant, the acting
+    agent, and the person (the principal) on whose behalf the agent acted. GAP receipts
+    are two-sided. The principal can obtain and keep an independent copy of each receipt
+    for the retention period, acknowledge or dispute it, and verify it without trusting
+    the operator of the gateway that issued it. This document specifies the object
+    model, canonicalization based on RFC 8785, signatures, identity binding, grant
+    evaluation, receipt delivery to principals, revocation, an HTTP API surface, and
+    conformance tiers for GAP version 1.1.</p>"
   language:
   - en
   script:
@@ -38,6 +40,16 @@ relation:
       primary: true
     formattedref:
       content: draft-shovan-gap-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-shovan-gap-01
+    docid:
+    - id: draft-shovan-gap-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-shovan-gap-01
       format: text/plain
 ext:
   schema-version: v1.0.1

@@ -1,0 +1,48 @@
+---
+schema-version: v1.2.3
+id: draft-hu-idr-4map6-aspath-validation
+title:
+- content: AS_PATH Verification for 4map6 Mapping Routes
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-hu-idr-4map6-aspath-validation
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>The 4map6 extension to BGP advertises IPv4/IPv6 mapping rules across
+    an IPv6-only underlay. Together with the mapping rule, the egress PE copies the
+    Origin ASN and the AS_PATH of the original IPv4 route into the ATTR_SET attribute.
+    The receiving procedures of the 4map6 extension check the reachability of the
+    IPv6 mapping prefix, but the carried IPv4 routing information is not verified
+    by any procedure of the 4map6 extension. This document specifies verification
+    procedures for the embedded IPv4 routing information of 4map6 routes at ingress
+    PEs. It defines the verification inputs and their order, and applies existing
+    mechanisms to these inputs: Mapping Origin Validation (MOV) for the mapping authorization,
+    Route Origin Validation (ROV) for the embedded Origin ASN, and ASPA-based AS_PATH
+    validation for the embedded AS_PATH. It also defines a consistency check between
+    the embedded Origin ASN and the embedded AS_PATH, and describes how the Only To
+    Customer (OTC) attribute is processed in this context. The document does not define
+    new BGP attributes, new RPKI objects, or any change to the semantics of AS_PATH
+    or ATTR_SET.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-hu-idr-4map6-aspath-validation-00
+    docid:
+    - id: draft-hu-idr-4map6-aspath-validation-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-hu-idr-4map6-aspath-validation-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

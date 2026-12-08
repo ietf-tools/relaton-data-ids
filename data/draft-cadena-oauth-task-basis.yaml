@@ -20,12 +20,12 @@ abstract:
     that are otherwise identical. This document defines the "task_basis" JSON Web
     Token (JWT) claim. The claim records the basis on which the issuer created a task.
     It has three values: "human", "schedule", and "agent". The issuer asserts the
-    value from what it observed when the task was created, and never from what a client
-    or agent says about itself. The value is bound to a task identifier, the "txn"
-    claim, so that a continuation of the same task carries the same value across refresh
-    and OAuth 2.0 Token Exchange, and new work gets a value of its own. This document
-    also says how resource servers treat a missing value, and requires that the value
-    only ever restrict what a token allows.</p>'
+    value from what it observed or verified when the task was created, and never from
+    a client''s or agent''s own statement of how its task began. The value is bound
+    to a task identifier, the "txn" claim, so that a continuation of the same task
+    carries the same value across refresh and OAuth 2.0 Token Exchange, and new work
+    gets a value of its own. This document also says how resource servers treat a
+    missing value, and requires that the value only ever restrict what a token allows.</p>'
   language:
   - en
   script:
@@ -41,6 +41,16 @@ relation:
       primary: true
     formattedref:
       content: draft-cadena-oauth-task-basis-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-cadena-oauth-task-basis-01
+    docid:
+    - id: draft-cadena-oauth-task-basis-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-cadena-oauth-task-basis-01
       format: text/plain
 ext:
   schema-version: v1.0.1
