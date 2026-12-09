@@ -21,12 +21,12 @@ abstract:
     the tension between two failure modes of a null-routing mux: silently dropping
     traffic to a dead peer (a false positive - the sender believes it landed) and
     answering honestly to everyone (an enumeration oracle mapping who is alive, dead,
-    or revoked). Honest status travels only on a relationship-scoped trusted path;
-    to the world, and to any merely authenticated but unrelated peer, the entire frame
-    is zero. Status is derived from the canonical naming record and session liveness,
-    not from a separate blocklist. The encoding is deterministic so independent implementations
-    agree byte-for-byte. This protocol is transport-agnostic and complements JIS [JIS],
-    AINS [AINS], TIBET [TIBET], and RVP [RVP].</p>"
+    or revoked). The frame carries an honest liveness/tombstone status ONLY on a relationship-scoped
+    trusted path; to the world, and to any merely authenticated but unrelated peer,
+    the entire frame is zero. Status is derived from the canonical naming record and
+    session liveness, not from a separate blocklist. The encoding is deterministic
+    so independent implementations agree byte-for-byte. This protocol is transport-agnostic
+    and complements JIS [JIS], AINS [AINS], TIBET [TIBET], and RVP [RVP].</p>"
   language:
   - en
   script:
@@ -42,6 +42,16 @@ relation:
       primary: true
     formattedref:
       content: draft-vandemeent-mux-status-frame-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-vandemeent-mux-status-frame-01
+    docid:
+    - id: draft-vandemeent-mux-status-frame-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-vandemeent-mux-status-frame-01
       format: text/plain
 ext:
   schema-version: v1.0.1
