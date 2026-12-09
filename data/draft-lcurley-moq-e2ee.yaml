@@ -13,14 +13,16 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies moq-e2ee-00, a versioned profile for end-to-
+- content: "<p>This document specifies moq-e2ee-01, a versioned profile for end-to-
     end encryption of MoQ application payloads. Authorized publishers and subscribers
-    share a 32-byte broadcast secret out of band. Each publisher instance mints an
-    epoch and publishes under an opaque broadcast path ending in it. HKDF-SHA-256
-    derives opaque physical track names and per-track AES-128-GCM keys from the secret
-    and the epoch; grouped frames and datagrams use separate key domains. Media frames
-    and datagrams carry only ciphertext plus a 16-byte tag. The profile binds object
-    identity through derivation and the nonce, not an on-wire header.</p>"
+    share a 32-byte broadcast secret out of band. Each publisher instance announces
+    its Identity on the route for an opaque broadcast path. HKDF-SHA-256 derives an
+    AES-128-GCM key per group, and per run of datagrams, from the secret, the semantic
+    broadcast name, and that Identity, with separate domains for grouped frames and
+    datagrams. Physical track names deterministically encrypt semantic names under
+    AES-128-GCM with an HMAC-derived nonce, so publishers can recover requested names
+    without pre-declaring them. Media frames and datagrams carry only ciphertext plus
+    a 16-byte tag, with no on-wire header.</p>"
   language:
   - en
   script:
@@ -36,6 +38,16 @@ relation:
       primary: true
     formattedref:
       content: draft-lcurley-moq-e2ee-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-lcurley-moq-e2ee-01
+    docid:
+    - id: draft-lcurley-moq-e2ee-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-lcurley-moq-e2ee-01
       format: text/plain
 ext:
   schema-version: v1.0.1

@@ -1,0 +1,94 @@
+---
+schema-version: v1.2.3
+id: draft-lcurley-moq-flate-01
+title:
+- content: DEFLATE Compressed Tracks for MoQ
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-lcurley-moq-flate-01
+  type: src
+type: standard
+docid:
+- id: draft-lcurley-moq-flate-01
+  type: Internet-Draft
+  primary: true
+- id: I-D.lcurley-moq-flate
+  type: IETF
+  scope: anchor
+docnumber: I-D.lcurley-moq-flate
+date:
+- type: published
+  value: '2026-12-08'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Luke
+          language:
+          - en
+        - language:
+          - en
+          initial: L
+        formatted_initials:
+          content: L.
+          language:
+          - en
+      surname:
+        content: Curley
+        language:
+        - en
+      completename:
+        content: Luke Curley
+        language:
+        - en
+  role:
+  - type: author
+version:
+- draft: '01'
+revdate: '2026-12-08'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies how a MoQ Transport [moqt] or moq-lite [moql]
+    track carries DEFLATE-compressed payloads. Each subgroup is one raw DEFLATE stream,
+    sync-flushed at each object boundary, so every object stays self-delimited while
+    compressing against earlier objects in the subgroup and a dropped group never
+    corrupts later groups. The transport declares compression and each object's inflated
+    size, so a relay forwards compressed bytes to peers that support the extension
+    and inflates them for peers that do not.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-lcurley-moq-flate-00
+    docid:
+    - id: draft-lcurley-moq-flate-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-lcurley-moq-flate-00
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-lcurley-moq-flate-01
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

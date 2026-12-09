@@ -1,0 +1,95 @@
+---
+schema-version: v1.2.3
+id: draft-lcurley-moq-timestamp-02
+title:
+- content: MoQ ID Timestamps
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-lcurley-moq-timestamp-02
+  type: src
+type: standard
+docid:
+- id: draft-lcurley-moq-timestamp-02
+  type: Internet-Draft
+  primary: true
+- id: I-D.lcurley-moq-timestamp
+  type: IETF
+  scope: anchor
+docnumber: I-D.lcurley-moq-timestamp
+date:
+- type: published
+  value: '2026-12-08'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Luke
+          language:
+          - en
+        - language:
+          - en
+          initial: L
+        formatted_initials:
+          content: L.
+          language:
+          - en
+      surname:
+        content: Curley
+        language:
+        - en
+      completename:
+        content: Luke Curley
+        language:
+        - en
+  role:
+  - type: author
+version:
+- draft: '02'
+revdate: '2026-12-08'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies how a [moqt] track carries transport-level
+    decode timestamps in its Group IDs and Object IDs using two MOQ Properties: ID_TIMESCALE
+    (0x40B70, Track scope) and TIMESTAMP_TIE (0x40B72, Object scope). On a track declaring
+    ID_TIMESCALE, each Group ID is the group's start time and each object's timestamp
+    is Group ID + Object ID - TIMESTAMP_TIE (with absent TIMESTAMP_TIE equal to 0).
+    Exposing media time in IDs avoids per-object property overhead in the common case,
+    coexists cleanly with [loc], and lets relays make consistent age-based drop decisions
+    without inspecting payloads.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-lcurley-moq-timestamp-01
+    docid:
+    - id: draft-lcurley-moq-timestamp-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-lcurley-moq-timestamp-01
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-lcurley-moq-timestamp-02
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
