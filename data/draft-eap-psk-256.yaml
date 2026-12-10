@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-eap-psk-256
 title:
-- content: 'EAP-PSK-256: A Quantum resistant version of EAP-PSK'
+- content: 'EAP-PSK-256: A 256-Bit Pre-Shared-Key EAP Method'
   language:
   - en
   script:
@@ -13,20 +13,13 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document proposes a lightweight, quantum-resistant protocol for
-    mutual authentication and secret key establishment based on a shared secret over
-    a network. While the existing EAP-PSK protocol provides mutual authentication
-    and key establishment, it faces significant limitations due to evolving security
-    standards. EAP-PSK-256 addresses these vulnerabilities through the following rationales:
-    * Quantum resistance: Legacy EAP-PSK uses the symmetric algorithm AES-128, which
-    is theoretically vulnerable to Grover's cryptographic attack. This document specifies
-    a new EAP protocol that uses quantum-resistant symmetric algorithms. * Regulatory
-    Alignment: EAP-PSK-256 replaces the key generation mechanism used in EAP-PSK with
-    a standardized key derivation mechanism from NIST SP800-108. * Enhanced Entropy:
-    Unlike EAP-PSK, which relied solely on Peer randomness (RAND_P) for session keys
-    derivation, EAP-PSK-256 strengthens these keys by mixing entropy from both the
-    Peer and the Server (RAND_S). This ensures that both parties contribute to the
-    cryptographic randomness of the session.</p>"
+- content: "<p>This document specifies EAP-PSK-256, a lightweight pre-shared key EAP
+    method providing mutual authentication and a protected channel for key distribution
+    or the transfer of arbitrary-sized data. In its standard authentication mode it
+    preserves the four-message exchange defined in [EAP-PSK] while introducing 256-bit
+    keys instead of 128-bit key size, a NIST [SP800-108] key derivation function with
+    identity and method context binding, and key derivation mechanisms that incorporate
+    contributions from both peers.</p>"
   language:
   - en
   script:
@@ -52,6 +45,16 @@ relation:
       primary: true
     formattedref:
       content: draft-eap-psk-256-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-eap-psk-256-02
+    docid:
+    - id: draft-eap-psk-256-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-eap-psk-256-02
       format: text/plain
 ext:
   schema-version: v1.0.1
