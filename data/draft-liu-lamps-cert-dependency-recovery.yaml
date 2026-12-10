@@ -2,8 +2,7 @@
 schema-version: v1.2.3
 id: draft-liu-lamps-cert-dependency-recovery
 title:
-- content: Certificate Enrollment Dependencies, Coordinated Revocation, and Recovery
-    in Post-Quantum PKIs
+- content: An X.509 Extension for RFC 9883 Key-Establishment Certificate Dependencies
   language:
   - en
   script:
@@ -14,18 +13,16 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Post-quantum migration can introduce separate signature and key- establishment
-    certificates, parallel traditional and post-quantum credentials, and additional
-    certificate discovery and certification path choices. When issuance of one certificate
-    relies on another credential, compromise of that credential can require coordinated
-    action beyond ordinary path validation. This document provides operational guidance
-    for recording enrollment dependencies, evaluating events, coordinating revocation,
-    and restoring authorized certificate use. It also describes resource budgets and
-    failure handling for the dependency lookup, certificate discovery, status processing,
-    and path construction needed by those operations. The guidance distinguishes authorization
-    dependencies from issuer relationships and discovery links, and distinguishes
-    incomplete processing from an invalid certificate or a completed revocation operation.
-    It uses existing PKIX and enrollment mechanisms and defines no new wire format.</p>"
+- content: "<p>RFC 9883 defines a signed statement that can be used instead of technical
+    proof of possession when enrolling a key-establishment certificate. It recommends
+    that a CA revoking a compromised statement-signing certificate also revoke the
+    key-establishment certificates obtained with statements signed by that certificate.
+    The issued key-establishment certificate does not itself carry the statement-signing
+    certificate reference. This document defines a non-critical X.509 certificate
+    extension that records that reference, allowing an issuer or other party that
+    has the certificate to identify the enrollment dependency. The extension does
+    not change certification path validation, certificate status processing, or the
+    authority to revoke a certificate.</p>"
   language:
   - en
   script:
@@ -41,6 +38,16 @@ relation:
       primary: true
     formattedref:
       content: draft-liu-lamps-cert-dependency-recovery-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-liu-lamps-cert-dependency-recovery-01
+    docid:
+    - id: draft-liu-lamps-cert-dependency-recovery-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-liu-lamps-cert-dependency-recovery-01
       format: text/plain
 ext:
   schema-version: v1.0.1

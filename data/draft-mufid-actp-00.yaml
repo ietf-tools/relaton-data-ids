@@ -1,0 +1,89 @@
+---
+schema-version: v1.2.3
+id: draft-mufid-actp-00
+title:
+- content: Algebraic Capability Transport Protocol (ACTP)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-mufid-actp-00
+  type: src
+type: standard
+docid:
+- id: draft-mufid-actp-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.mufid-actp
+  type: IETF
+  scope: anchor
+docnumber: I-D.mufid-actp
+date:
+- type: published
+  value: '2026-12-10'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - language:
+          - en
+          initial: I
+        formatted_initials:
+          content: I.
+          language:
+          - en
+      surname:
+        content: Mufid
+        language:
+        - en
+      completename:
+        content: M. Ilham Mufid
+        language:
+        - en
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-10'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Large Language Model (LLM) agents increasingly rely on external tools
+    to read data, query services, and execute actions. Today, most tool- calling protocols
+    ship raw tool outputs straight back into the model's prompt window and trust the
+    model to decide what happens next. That design creates two practical problems:
+    prompt windows bloat rapidly when intermediate datasets are large, and untrusted
+    text inside a tool response can hijack the agent into calling sensitive tools
+    or leaking secrets. This document specifies the Algebraic Capability Transport
+    Protocol (ACTP), a language-neutral broker layer positioned between an LLM agent
+    and its tools. Instead of streaming raw intermediate payloads through the model,
+    ACTP stores data out-of-band behind unforgeable capability handles (cap://), executes
+    deterministic data pipelines in a total-functional intermediate representation
+    (ACTP-IR) with no arbitrary code execution, and enforces a 3-tier Dual-Lattice
+    Information Flow Control (IFC) policy across both integrity and confidentiality.
+    ACTP also defines a quarantine extraction primitive (q_extract) with strict entropy
+    budgets, single-use cryptographic approval tokens for high-risk actions, and fail-closed
+    adapters for bridging existing Model Context Protocol (MCP) servers.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-mufid-actp-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

@@ -20,14 +20,16 @@ abstract:
     interface through which the datagram would have been forwarded had it been forwardable,
     the sub- IP component of an IP interface through which the datagram would have
     been forwarded had it been forwardable, and the IP next hop to which the datagram
-    would have been forwarded. Devices can use this ICMP extension to identify interfaces
-    and their components by any combination of the following: ifIndex, IPv4 address,
-    IPv6 address, name, and MTU. ICMP-aware devices can use these extensions to identify
-    both numbered and unnumbered interfaces. This document obsoletes RFC 5837. To
-    preserve strict backward compatibility with legacy implementations, it preserves
-    the original Interface Information Object (Class-Num 2) as defined in RFC 5837,
-    and introduces a new Extended Interface Information Object to accommodate new
-    interface roles.</p>"
+    would have been forwarded (including an IPv6 next hop for an IPv4 eliciting datagram).
+    Devices can use this ICMP extension to identify interfaces and their components
+    by any combination of the following: ifIndex, IPv4 address, IPv6 address, name,
+    and MTU. ICMP-aware devices can use these extensions to identify both numbered
+    and unnumbered interfaces. This document obsoletes RFC 5837. To preserve backward
+    compatibility with legacy implementations, it retains the wire format and roles
+    of the original Interface Information Object (Class-Num 2) from RFC 5837 (relaxing
+    only the address-family restriction on the IP next-hop role to permit an IPv6
+    next hop for an IPv4 eliciting datagram), and introduces a new Extended Interface
+    Information Object to accommodate new interface roles.</p>"
   language:
   - en
   script:
@@ -63,6 +65,16 @@ relation:
       primary: true
     formattedref:
       content: draft-mitchell-intarea-rfc5837bis-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-mitchell-intarea-rfc5837bis-03
+    docid:
+    - id: draft-mitchell-intarea-rfc5837bis-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-mitchell-intarea-rfc5837bis-03
       format: text/plain
 ext:
   schema-version: v1.0.1

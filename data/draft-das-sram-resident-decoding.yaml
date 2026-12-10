@@ -1,0 +1,83 @@
+---
+schema-version: v1.2.3
+id: draft-das-sram-resident-decoding
+title:
+- content: 'Disaggregated AI Inference with SRAM-Resident Decoding: Dependency-Qualified
+    Prefill Handoffs and Selective Weight-Bank Transitions'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-sram-resident-decoding
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Public disclosure records (Zenodo, 10 December 2026): https://zenodo.org/records/25034137
+    https://zenodo.org/records/25035092 Status: patent-pending concept, India. Indian
+    provisional applications 202631147142 and 202631148147 are pending applications
+    only; no patent has been granted. Related earlier public disclosures: Mothership
+    PCT/IB2026/055615 (filed 4 June 2026, publicly disclosed 16 July 2026) and ALF
+    PCT/IB2026/053385 (WO 2026/115520, filed 7 April 2026, disclosed 4 June 2026).
+    Current status should be checked only on official registers (WIPO PATENTSCOPE
+    and national patent offices). Problem. Disaggregated AI inference separates prompt
+    processing and token generation, but a decoder serving overlapping immutable model
+    revisions can repeatedly reconstruct weight groups from a resident base and reversible
+    difference. A bank transition that reduces repeated reconstruction in isolation
+    can interfere with context ingress, the first native operand read, or the reserved
+    fallback and publication schedule. Existing disaggregation, caching, delta encodings,
+    model switching and SRAM residency already address parts of the problem. Proposed
+    solution. This informational document describes a vendor- independent next-generation
+    semiconductor architecture coupling qualified prefill handoffs to bank-local weight-base
+    orientation selection. A protected pair directory, private replacement group,
+    versioned map, joint physical service calendar and native token-slot interlock
+    admit a transition only when exact model-epoch reconstruction, current context
+    dependencies, success and failure service, and net resource benefit are qualified.
+    Old and new admitted requests continue under their respective weight images. Native
+    read acceptance, token publication and physical retirement remain separate. The
+    intended effect is reduced weight-side memory transactions and reversible reconstruction
+    without changing neural arithmetic or the fixed qualified token schedule. The
+    Internet-facing question concerns interoperable descriptions of prefill state,
+    model epoch, receiver readiness, bounded service and physical outcomes across
+    independently developed inference endpoints. No new wire encoding, mandatory implementation
+    or IANA allocation is proposed. Fundamental engineering requirement. Does the
+    proposed semiconductor improvement save more computational resources, energy,
+    memory traffic and execution time than its own implementation consumes? Benefits
+    are conditional; compare with optimized fixed-base overlays, adaptive overlays
+    and disjoint resident images, charging transition, retention, metadata, fallback
+    and actual physical costs. Analytical and finite functional results are not fabricated-silicon
+    measurements. AI-Generated Industry Relevance Analysis. This section is AI- generated
+    and may contain factual errors, inaccuracies, omissions or incorrect interpretations.
+    Readers MUST independently cross-check all information against original authoritative
+    sources for accuracy. Company and product references are solely for prospective
+    technical evaluation; no affiliation, endorsement, collaboration, implementation,
+    infringement, copying or technical equivalence is implied. This supplementary
+    analysis does not establish, modify or extend original inventive subject matter.
+    Industrial relevance. Prospective comparison contexts include NVIDIA Dynamo and
+    NIXL, AMD ROCm and vLLM, Google Cloud TPU and TPU Sync, AWS Trainium and Neuron,
+    and Cerebras Wafer-Scale Engine and disaggregated inference (independent proposal;
+    no affiliation or endorsement implied). No internal implementation is inferred
+    from these publicly described products. Patent basis. Indian Patent Application
+    202631147142, and Indian Patent Application 202631148147, principally MISC-11
+    and the related 01Q embodiment. The exact filed versions have not been independently
+    verified. This independent AI-assisted informational contribution is neither a
+    granted patent nor an IETF-endorsed architecture.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-sram-resident-decoding-00
+    docid:
+    - id: draft-das-sram-resident-decoding-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-sram-resident-decoding-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
