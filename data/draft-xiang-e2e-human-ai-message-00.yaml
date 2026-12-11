@@ -1,0 +1,96 @@
+---
+schema-version: v1.2.3
+id: draft-xiang-e2e-human-ai-message-00
+title:
+- content: End-to-End Encrypted Messaging for Humans and AI Services
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-xiang-e2e-human-ai-message-00
+  type: src
+type: standard
+docid:
+- id: draft-xiang-e2e-human-ai-message-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.xiang-e2e-human-ai-message
+  type: IETF
+  scope: anchor
+docnumber: I-D.xiang-e2e-human-ai-message
+date:
+- type: published
+  value: '2026-12-10'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Huimin
+          language:
+          - en
+        - language:
+          - en
+          initial: H
+        formatted_initials:
+          content: H.
+          language:
+          - en
+      surname:
+        content: Xiang
+        language:
+        - en
+      completename:
+        content: Huimin Xiang
+        language:
+        - en
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-10'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document defines a two-party, end-to-end encrypted messaging protocol
+    for asynchronous communication between people and between a person and an AI service.
+    Messages exist as ciphertext both in transit and while stored on a relay server;
+    only the sending and receiving devices hold the keys needed for decryption. The
+    relay forwards and temporarily stores ciphertext envelopes and can neither read
+    plaintext nor modify messages undetectably. The design includes three elements.
+    First, post-quantum hybrid key establishment runs X25519 [RFC7748] and ML-KEM-768
+    [FIPS203] in parallel and combines both shared secrets with HKDF [RFC5869], so
+    a session remains secure if either algorithm is broken, including a future quantum
+    break of X25519. Second, metadata protection uses one-time delivery addresses
+    (a sealed-sender approach), padding to fixed size buckets, and optional delivery
+    delay and mixing, making it harder for the server to learn who communicates with
+    whom. Third, a human-AI encrypted channel gives an AI service an identity key,
+    requires it to sign its replies, binds replies to a model/service identifier,
+    gives the user ownership and export of the transcript, and defines secure context
+    migration when the user changes AI services. The protocol reuses established cryptographic
+    components: X25519, ML-KEM-768, Ed25519 signatures [RFC8032], HKDF, and ChaCha20-Poly1305
+    authenticated encryption [RFC8439]. It introduces no new cryptographic algorithm.
+    It provides confidentiality, integrity, sender authentication, forward secrecy,
+    replay protection, and offline ciphertext delivery.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-xiang-e2e-human-ai-message-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

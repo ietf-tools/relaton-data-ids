@@ -2,8 +2,7 @@
 schema-version: v1.2.3
 id: draft-arroyo-gap32-sponge1024
 title:
-- content: 'GAP-32 / Sponge-1024: Constant-Time Table-Free Cryptographic Sponge, XMSS-D1024
-    Stateful Signatures, and Blok AEAD (V6)'
+- content: GAP-32 Sponge-1024 Permutation, Blok AEAD, and Constant-Time MAC
   language:
   - en
   script:
@@ -14,15 +13,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies the Sponge-1024 bijective 1024-bit cryptographic
-    permutation (rate r = 512 bits, capacity c = 512 bits, 24 rounds) and its derived
-    Layer-Zero primitives: the constant-time 64-block leveled GAP32-V5 keyed-first
-    MAC, the R58A Encrypt-then-MAC authenticated encryption container, the Blok AEAD
-    V6 construction with an exact unimodular integer pre-diffusion layer (W20) over
-    Z/2^64Z, and the XMSS-D1024 stateful hash-based post-quantum signature scheme.
-    All primitives are strictly table-free (zero S-boxes, zero lookup-table BRAM)
-    to eliminate cache-timing and memory side-channel vectors in financial messaging,
-    critical OT/SCADA infrastructure, and bare-metal hardware deployments.</p>"
+- content: "<p>This document specifies Sponge-1024, a 1024-bit table-free, constant-
+    time ARX-multiplicative cryptographic permutation (24 bijective rounds, zero S-box
+    lookup tables), together with its high-capacity duplex authenticated encryption
+    mode Blok AEAD (rate r = 512 bits, capacity c = 512 bits, 256-bit key, 192-bit
+    nonce, 256-bit authentication tag), the GAP32-V5 keyed-first MAC, and the IANA
+    Private Enterprise Number 67975 OID registry subtree. Version -01 isolates the
+    core symmetric primitives, incorporates official IANA PEN 67975 object identifiers,
+    references reproducible Known Answer Tests (KATs) in the public MIT repository,
+    and summarizes formal and empirical reduced-round cryptanalysis (Z3 64-bit SMT,
+    OR-Tools CP-SAT, truncated/impossible differential, boomerang quartet, integral
+    cube, rotational, and linear probes). All mode-level security bounds hold strictly
+    within the ideal- permutation sponge/duplex model; public independent cryptanalysis
+    is explicitly invited.</p>"
   language:
   - en
   script:
@@ -38,6 +41,16 @@ relation:
       primary: true
     formattedref:
       content: draft-arroyo-gap32-sponge1024-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-arroyo-gap32-sponge1024-01
+    docid:
+    - id: draft-arroyo-gap32-sponge1024-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-arroyo-gap32-sponge1024-01
       format: text/plain
 ext:
   schema-version: v1.0.1

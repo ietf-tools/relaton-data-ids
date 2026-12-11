@@ -13,22 +13,20 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Autonomous Artificial Intelligence (AI) agents translate high-level,
-    often ambiguous natural-language instructions from end users into multi-step chains
-    of downstream API invocations. Traditional OAuth 2.0 authorization mechanisms
-    bind access tokens to static, pre- configured scopes or fine-grained resource
-    parameters known at the time of user consent, leaving a semantic gap when an agent
-    dynamically determines exact execution parameters at runtime. This document specifies
-    the Intent Token, a cryptographically signed, sender-constrained JSON Web Token
-    (JWT) profile that captures either user-approved authorization bounds or host-attested
-    user instructions, together with an upper-bound authorization envelope and optional
-    step-up action triggers. Rather than being presented directly to Resource Servers,
-    an Intent Token serves as a verifiable input artifact at the Authorization Server
-    or a dedicated Policy Decision Point (PDP) — either exchanged via OAuth 2.0 Token
-    Exchange (RFC 8693) — optionally accompanied by a client-side Agent Delegation
-    Proof (ADP) — for short-lived, narrowly scoped downstream access tokens, or submitted
-    via Pushed Authorization Requests (RFC 9126) to establish or advance a stateful
-    authorization workflow.</p>"
+- content: "<p>Autonomous AI agents translate high-level natural-language instructions
+    into multi-step chains of downstream API invocations. Traditional OAuth 2.0 binds
+    access tokens to static scopes or resource parameters known at consent time, leaving
+    a semantic gap when an agent determines exact execution parameters at runtime.
+    This document defines the Intent Token (intent+jwt): a cryptographically signed,
+    sender-constrained JWT that captures a user-approved authorization bound, a host-attested
+    user instruction, or a device-attested user instruction, together with an upper-bound
+    authorization envelope and optional step-up action triggers. An Intent Token is
+    never presented directly to a Resource Server. It is consumed by an Authorization
+    Server or a Policy Decision Point via OAuth 2.0 Token Exchange (RFC 8693), optionally
+    accompanied by an Agent Delegation Proof (ADP), to obtain short-lived, narrowly
+    scoped Downstream Access Tokens. This document also defines how an Intent Token
+    may be submitted via Pushed Authorization Requests (RFC 9126) to establish or
+    advance a stateful authorization workflow.</p>"
   language:
   - en
   script:
@@ -84,6 +82,16 @@ relation:
       primary: true
     formattedref:
       content: draft-chen-oauth-agent-intent-token-04
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-chen-oauth-agent-intent-token-05
+    docid:
+    - id: draft-chen-oauth-agent-intent-token-05
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-chen-oauth-agent-intent-token-05
       format: text/plain
 ext:
   schema-version: v1.0.1
