@@ -13,16 +13,14 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Automated systems, including AI models and AI agents, increasingly
-    make decisions and take actions that affect people, money and data. Emerging work
-    on agent identity answers which agent made a request and whether it was authorised.
-    It does not give the parties involved a portable, independently checkable record
-    of what was decided. This document defines AI-Decision-Receipt, an HTTP response
-    header field that carries a compact receipt for a governed automated decision:
-    the outcome, a fingerprint of the exact request the decision was made on, the
-    position and hash of the record in the issuer's tamper-evident log, and a location
-    where anyone can verify that record without trusting the issuer. The field uses
-    the Structured Field Values for HTTP Dictionary type.</p>"
+- content: "<p>This document defines AI-Decision-Receipt, an HTTP response header
+    field that carries a checkable receipt for a decision made by, or about, an artificial
+    intelligence system: what was decided, where the decision is recorded, a fingerprint
+    of the exact request, and where anyone can verify it without trusting the issuer.
+    This revision adds an optional binding from the header to a Signed Statement registered
+    at a SCITT Transparency Service, so that the decision can be verified with a standard
+    COSE Receipt, and it profiles the receipt for use with the proposed SCITT common
+    layer for typed statements and cross- statement references.</p>"
   language:
   - en
   script:
@@ -38,6 +36,16 @@ relation:
       primary: true
     formattedref:
       content: draft-dobson-ai-decision-receipt-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-dobson-ai-decision-receipt-01
+    docid:
+    - id: draft-dobson-ai-decision-receipt-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-dobson-ai-decision-receipt-01
       format: text/plain
 ext:
   schema-version: v1.0.1
