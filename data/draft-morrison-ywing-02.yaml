@@ -1,0 +1,106 @@
+---
+schema-version: v1.2.3
+id: draft-morrison-ywing-02
+title:
+- content: 'Y-Wing: A Three-Family Hybrid Sealed Box'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-morrison-ywing-02
+  type: src
+type: standard
+docid:
+- id: draft-morrison-ywing-02
+  type: Internet-Draft
+  primary: true
+- id: I-D.morrison-ywing
+  type: IETF
+  scope: anchor
+docnumber: I-D.morrison-ywing
+date:
+- type: published
+  value: '2026-12-11'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Blake
+          language:
+          - en
+        - language:
+          - en
+          initial: B
+        formatted_initials:
+          content: B.
+          language:
+          - en
+      surname:
+        content: Morrison
+        language:
+        - en
+      completename:
+        content: Blake Morrison
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Alter Meridian Pty Ltd
+  role:
+  - type: author
+version:
+- draft: '02'
+revdate: '2026-12-11'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Data encrypted today can be recorded today and decrypted once any algorithm
+    protecting it is broken. Some data must stay secret for longer than anyone can
+    vouch for a single family of mathematics. This document specifies Y-Wing, a sealed
+    box that encrypts one message to one recipient under three key encapsulations
+    from three unrelated families at once: X25519 (elliptic curves), ML-KEM-1024 (module
+    lattices) and HQC-5 (quasi-cyclic codes in the Hamming metric). The three shared
+    secrets, every ciphertext and every public key, the two post-quantum keys by their
+    digests, are hashed with SHA3-256, under a fixed label, into one content key.
+    That key seals the message with XChaCha20-Poly1305. With SHA3-256 modelled as
+    a random oracle, the content key stays secret while any one of the three shared
+    secrets stays unknown. The document describes the construction exactly as a running
+    implementation builds it, byte for byte, and states what its security argument
+    covers and what it does not. A second construction, led by the octet 0x05, replaces
+    X25519 with NIST P-384 and takes an application context. It is specified beside
+    the first, and the first stays fully specified.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-morrison-ywing-01
+    docid:
+    - id: draft-morrison-ywing-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-ywing-01
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-morrison-ywing-02
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

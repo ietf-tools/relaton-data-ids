@@ -1,0 +1,51 @@
+---
+schema-version: v1.2.3
+id: draft-morrison-acts-for-blind
+title:
+- content: 'Blind Passes for Acts-For: Agent Sign-In the Issuer Cannot Link'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-morrison-acts-for-blind
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Acts-For lets an agent sign in at a website for a person, with a short-lived
+    pass from an issuer that names the person by a number unique to that website.
+    The issuer computes that number and issues each pass for a named website, and
+    so can link every sign-in. This document defines a second pass for Acts-For, the
+    blind pass, built from hash functions, lattice and hash-based signatures and a
+    lattice key encapsulation, and so post-quantum throughout. Only the person holds
+    the secret that makes her per-site numbers, on her own device. The issuer approves
+    a grant's terms and places a hiding commitment to it in a signed tree each hour,
+    without learning which websites it covers or which commitment is whose. The device
+    makes a ticket for each website with a zero-knowledge proof over that tree, and
+    the website checks it without calling the issuer. Websites that collude with the
+    issuer cannot link the person's visits across websites by any field of the protocol
+    beyond a tier, bands and policy that a published number of enrolled persons share,
+    now or, while ML-KEM holds, with a quantum computer later. Which person an act
+    was for can still be answered. Two parties open one act, one of them the person
+    herself or two independent authorities under a recorded legal instrument, and
+    only then can the issuer map the opened value to the person. Every opening is
+    logged first in a public log.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-morrison-acts-for-blind-00
+    docid:
+    - id: draft-morrison-acts-for-blind-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-acts-for-blind-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
