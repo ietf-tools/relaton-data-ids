@@ -21,10 +21,13 @@ abstract:
     addresses of the communicating hosts in a compact, variable-length overlay header.
     The original packet is tunneled between UTO-Gateways (UGWs) across the transit
     network and is converted to the destination's address family by a single stateless
-    header translation performed only at the egress UGW. UTO requires no DNS64, no
-    stateful per-flow translation in the common IPv4-to-IPv6 direction, and no changes
-    to backbone routers or end-host stacks. The transit network forwards only pure
-    IPv4 or pure IPv6 packets.</p>"
+    header translation performed at the egress UGW. The ingress UGW decides the address
+    mapping once and signals its result to the egress UGW in the UTO header; return
+    traffic is not encapsulated and is translated back by the UGW that serves the
+    original sender. UTO requires no DNS64, no per-flow state in the IPv4-to-IPv6
+    direction, and no changes to backbone routers or end-host stacks; in the IPv6-to-IPv4
+    direction it is stateless only when the IPv6 sources are drawn from a 1:1-mapped
+    range. The transit network forwards only pure IPv4 or pure IPv6 packets.</p>"
   language:
   - en
   script:
@@ -70,6 +73,16 @@ relation:
       primary: true
     formattedref:
       content: draft-montero-uto-03
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-montero-uto-04
+    docid:
+    - id: draft-montero-uto-04
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-montero-uto-04
       format: text/plain
 ext:
   schema-version: v1.0.1

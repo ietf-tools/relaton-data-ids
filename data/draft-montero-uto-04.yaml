@@ -1,0 +1,106 @@
+---
+schema-version: v1.2.3
+id: draft-montero-uto-04
+title:
+- content: 'Unified Transition Overlay (UTO): A Stateless Cross-Version Transition
+    Mechanism for IPv4/IPv6'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-montero-uto-04
+  type: src
+type: standard
+docid:
+- id: draft-montero-uto-04
+  type: Internet-Draft
+  primary: true
+- id: I-D.montero-uto
+  type: IETF
+  scope: anchor
+docnumber: I-D.montero-uto
+date:
+- type: published
+  value: '2026-12-11'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - language:
+          - en
+          initial: "N"
+        - language:
+          - en
+          initial: M
+        formatted_initials:
+          content: N. M.
+          language:
+          - en
+      surname:
+        content: Torrealba
+        language:
+        - en
+      completename:
+        content: Nicolás Montero Torrealba
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent Researcher
+  role:
+  - type: author
+version:
+- draft: '04'
+revdate: '2026-12-11'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies Unified Transition Overlay (UTO), a stateless
+    encapsulation-plus-translation mechanism that enables bidirectional communication
+    between IPv4-only and IPv6-only hosts across a transit network whose forwarding
+    plane uses the opposite IP version. UTO carries the native source and destination
+    addresses of the communicating hosts in a compact, variable-length overlay header.
+    The original packet is tunneled between UTO-Gateways (UGWs) across the transit
+    network and is converted to the destination's address family by a single stateless
+    header translation performed at the egress UGW. The ingress UGW decides the address
+    mapping once and signals its result to the egress UGW in the UTO header; return
+    traffic is not encapsulated and is translated back by the UGW that serves the
+    original sender. UTO requires no DNS64, no per-flow state in the IPv4-to-IPv6
+    direction, and no changes to backbone routers or end-host stacks; in the IPv6-to-IPv4
+    direction it is stateless only when the IPv6 sources are drawn from a 1:1-mapped
+    range. The transit network forwards only pure IPv4 or pure IPv6 packets.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-montero-uto-03
+    docid:
+    - id: draft-montero-uto-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-montero-uto-03
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-montero-uto-04
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
