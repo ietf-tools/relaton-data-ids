@@ -15,20 +15,20 @@ docid:
 abstract:
 - content: "<p>This document defines a git commit trailer grammar for identity- attributed
     contributions using the ~handle identity primitive defined in the MCP DNS discovery
-    draft. The grammar binds sovereign actors, automated bots, and AI instruments
-    to specific commits via three tier-structured trailers (Acted-By, Executed-By,
-    Drafted-With) and three optional cryptographic trailers (Identity-Signature, Identity-
-    Key-Id, Identity-Anchor). The signature is computed with Ed25519 over the commit's
-    patch identifier, the value git patch-id derives from the change the commit makes,
-    under a fixed domain-separation prefix. The signed value therefore depends on
-    the change alone, and the resulting tree and the commit hash do not enter it.
-    A commit that carries the same change keeps a verifying signature across rebase
-    onto an unrelated base, cherry-pick, and message amendment. A merge commit carries
-    no signature, and a squash is a new change signed by whoever squashed it. Conformant
-    parsers reject cross-tier category errors (e.g., an Instrument-tier handle in
-    an Acted-By slot) as malformed. The mechanism is provider-neutral. It depends
-    only on DNS and the ~handle resolution algorithm of that draft and needs no central
-    authority or verification service run by a platform.</p>"
+    draft. The grammar has three tier- structured trailers: Acted-By binds a sovereign
+    actor to a specific commit, Executed-By an automated bot and Drafted-With an AI
+    instrument. It also defines three optional cryptographic trailers: Identity-Signature,
+    Identity-Key-Id and Identity-Anchor. The signature is computed with Ed25519 over
+    the commit's patch identifier, the value git patch-id derives from the change
+    the commit makes, under a fixed domain-separation prefix. The signed value therefore
+    depends on the change alone, and the resulting tree and the commit hash do not
+    enter it. A commit that carries the same change keeps a verifying signature across
+    rebase onto an unrelated base, cherry-pick, and message amendment. A merge commit
+    carries no signature, and a squash is a new change signed by whoever squashed
+    it. Conformant parsers reject cross-tier category errors (e.g., an Instrument-tier
+    handle in an Acted-By slot) as malformed. The mechanism is provider-neutral. It
+    depends only on DNS and the ~handle resolution algorithm of that draft and needs
+    no central authority or verification service run by a platform.</p>"
   language:
   - en
   script:
@@ -104,6 +104,16 @@ relation:
       primary: true
     formattedref:
       content: draft-morrison-identity-attributed-commits-06
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-morrison-identity-attributed-commits-07
+    docid:
+    - id: draft-morrison-identity-attributed-commits-07
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-identity-attributed-commits-07
       format: text/plain
 ext:
   schema-version: v1.0.1

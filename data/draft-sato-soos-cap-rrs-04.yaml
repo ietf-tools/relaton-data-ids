@@ -1,0 +1,147 @@
+---
+schema-version: v1.2.3
+id: draft-sato-soos-cap-rrs-04
+title:
+- content: Constitutional AI Protocol -- Regulation Record Specification (CAP-RRS)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-sato-soos-cap-rrs-04
+  type: src
+type: standard
+docid:
+- id: draft-sato-soos-cap-rrs-04
+  type: Internet-Draft
+  primary: true
+- id: I-D.sato-soos-cap-rrs
+  type: IETF
+  scope: anchor
+docnumber: I-D.sato-soos-cap-rrs
+date:
+- type: published
+  value: '2026-12-13'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Tom
+          language:
+          - en
+        formatted_initials:
+          language:
+          - en
+      surname:
+        content: Sato
+        language:
+        - en
+      completename:
+        content: Tom Sato
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: MyAuberge K.K.
+  role:
+  - type: author
+version:
+- draft: '04'
+revdate: '2026-12-13'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Compliance with applicable law should be a package import, not a Cedar
+    authoring problem. The Constitutional AI Protocol (CAP) defines the enforcement
+    architecture for governed AI agent systems: a three-tier Cedar policy evaluation
+    model that distinguishes absolute prohibitions, jurisdictional legal constraints,
+    operator policies, and resource limits. CAP specifies what the Governance Execution
+    Controller (GEC) does when a Cedar policy fires. It does not specify how Cedar
+    policies are authored, certified, distributed, or maintained as law changes. This
+    document defines the Regulation Record: the structured representation of a compliance
+    obligation at any CAP tier. A Regulation Record is the human-readable, machine-compilable
+    intermediate form between legal text and Cedar policy. This document specifies
+    the Regulation Record schema, the Cedar Compilation Profile that governs how Regulation
+    Records are translated into Cedar policies, the conflict declaration model, the
+    certification model governing which publishers may certify records at each tier,
+    and the versioning and update protocol for the Constitutional Mandate Registry.
+    Version -02 adds the Law Reference Interface (LRI) generic model, the Statute-Primacy
+    Rule, and the Operational Requirements for catalog amendment and interpretation
+    detection. These three additions complete the regulation lifecycle: from law encoding
+    through law reference and provenance, through the consequences of law amendment,
+    through the operational cadence governing detection and response. Version -03
+    corrects the Statute-Primacy Rule's event schemas to record resolution as a new,
+    causally-linked GAR event rather than an in-place mutation of the original conflict
+    event. Version -04 extends the Regulation Record beyond prohibitions and permissions.
+    An explicit rule_type -- prohibition, permission, obligation, authority_grant,
+    definition or procedure_ref -- is added, because most operative provisions in
+    public law, and nearly all of disaster-response law, grant a power to a specific
+    office holder rather than forbid or permit an action in general. A verification
+    suite lets the endorsing authority run and sign concrete scenarios with intended
+    outcomes together with the record, so that a regulator can confirm that the encoding
+    reflects the design intent of the provision. Extraction provenance covers records
+    drafted with machine assistance, and legal identifiers must never originate from
+    a language model. Organization records cover provisions that create bodies and
+    offices and say how they are filled; substitution entries say who acts when an
+    office holder cannot; standing records hold determinations and designations an
+    office holder makes in advance; delegations record subordinate instruments; and
+    a five-level modality is shared with operational records. The Statute-Primacy
+    Rule's timing is corrected: an amendment is detected when promulgated, but the
+    affected policy is suspended when the amendment takes effect, so that policies
+    encoding law still in force are not switched off between promulgation and enforcement.
+    The LRI gains an enforcement schedule and per-co-endorser signatures, an Akoma
+    Ntoso profile, and a generic profile for other jurisdictions, and a first-cut
+    runtime rule selects records across jurisdictions. The rule vocabulary is aligned
+    with OASIS LegalRuleML, and the description of OSCAL is corrected. The Japan worked
+    example and the Japan profile notes are corrected (law identifier, post-2022 article
+    numbering, XPath form). This revision also specifies two previously open gaps:
+    Tier 1 pattern-before-threshold detection (narrowed rather than fully deferred)
+    and Tier 3 resource-budget accumulation, now computed via an explicit aggregation
+    window and aggregation source, which closes a request-versus-settlement concurrency
+    race. Both use a four-operator trajectory vocabulary (formerly, count_within,
+    count_distinct_within, sum_within) defined by this document. Every window-based
+    aggregation declares a pin scope (per agent or per delegation cluster), and the
+    computation basis for any GEC-state field consumed by a Cedar decision is logged
+    so that a verifier can confirm the value independently. The question of how a
+    temporal condition matches an ALLOW decision is resolved by the Governance Audit
+    Record's plain Cedar action attribute on both PERMIT and DENY spans. The formal-verification
+    half of the pattern-detection question remains open. The core developer experience
+    this document enables: a developer imports certified Regulation Record packages
+    from the Constitutional Mandate Registry, declares their own Tier 2 operator policies
+    and Tier 3 resource policies, calls compile(), and receives a Cedar policy set
+    ready for GEC loading. No Cedar is authored by hand for compliance purposes. Compliance
+    is a package management operation.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-sato-soos-cap-rrs-03
+    docid:
+    - id: draft-sato-soos-cap-rrs-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-cap-rrs-03
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-sato-soos-cap-rrs-04
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

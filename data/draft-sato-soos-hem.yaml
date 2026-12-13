@@ -23,7 +23,7 @@ abstract:
     under a mission that has already entered a terminal state, producing actions with
     no legitimate purpose. In all three cases, the humans responsible for the system
     find out too late. This document defines the Human Escalation Mechanism (HEM):
-    a normative protocol specifying what a Governance Execution Controller (GEC) does
+    a normative protocol specifying what a Governing Enforcement Component (GEC) does
     when an AI agent session requires human judgment before execution may continue.
     HEM replaces the three failure modes above with a single governed path: the GEC
     places the session into a formally defined HEM_PENDING state, routes a structured
@@ -43,13 +43,24 @@ abstract:
     whether HRS data persists across sessions, reconstructs several sections whose
     base content had gone missing from the -05 text, and extends DoS rate-limiting
     guidance to the -05 interaction-class triggers. Version -07 is an editorial revision
-    with no normative content changes: bracket-delimited array type notation ([string],
-    [object]) and a state-diagram terminal-state label were reworded to resolve idnits
-    parser warnings that misread them as broken citations. HEM is enforced by the
-    GEC, not by the agent and not by the application layer. An agent cannot opt out;
-    an application cannot suppress it. This non-bypassability is the source of HEM's
-    regulatory utility and provides the technical specification for human oversight
-    required by EU AI Act Article 14.</p>"
+    with no normative content changes: bracket-delimited array type notation and a
+    state-diagram terminal-state label were reworded to resolve idnits parser warnings
+    that misread them as broken citations. Version -08 adds three trigger classes
+    for Regulation Records. HEM_AUTHORITY_ROUTING (Class 11) routes a request for
+    an action the law reserves to an office holder to that holder, along a designation
+    chain derived from the law's own substitution provisions rather than configured
+    by the operator. HEM_OBLIGATION_DUE and HEM_OBLIGATION_OVERDUE (Classes 12 and
+    13) carry legal and organizational duties. A duty never blocks an agent: it is
+    tracked as a duty instance bound to the bearer's office, with its own states,
+    decisions and deadline clock, and it never enters HEM_PENDING. -08 also adds a
+    non-blocking notice pathway; optional check records, in which a principal states
+    which named properties of the governed object were checked and with what outcome;
+    a revision identifier for the governed object in the escalation request; and a
+    principal signature that covers the whole decision submission. HEM is enforced
+    by the GEC, not by the agent and not by the application layer. An agent cannot
+    opt out; an application cannot suppress it. This non-bypassability is the source
+    of HEM's regulatory utility and provides the technical specification for human
+    oversight required by EU AI Act Article 14.</p>"
   language:
   - en
   script:
@@ -135,6 +146,16 @@ relation:
       primary: true
     formattedref:
       content: draft-sato-soos-hem-07
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sato-soos-hem-08
+    docid:
+    - id: draft-sato-soos-hem-08
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-hem-08
       format: text/plain
 ext:
   schema-version: v1.0.1

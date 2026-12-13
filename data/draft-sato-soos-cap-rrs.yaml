@@ -34,11 +34,45 @@ abstract:
     through the operational cadence governing detection and response. Version -03
     corrects the Statute-Primacy Rule's event schemas to record resolution as a new,
     causally-linked GAR event rather than an in-place mutation of the original conflict
-    event. The core developer experience this document enables: a developer imports
-    certified Regulation Record packages from the Constitutional Mandate Registry,
-    declares their own Tier 2 operator policies and Tier 3 resource policies, calls
-    compile(), and receives a Cedar policy set ready for GEC loading. No Cedar is
-    authored by hand for compliance purposes. Compliance is a package management operation.</p>"
+    event. Version -04 extends the Regulation Record beyond prohibitions and permissions.
+    An explicit rule_type -- prohibition, permission, obligation, authority_grant,
+    definition or procedure_ref -- is added, because most operative provisions in
+    public law, and nearly all of disaster-response law, grant a power to a specific
+    office holder rather than forbid or permit an action in general. A verification
+    suite lets the endorsing authority run and sign concrete scenarios with intended
+    outcomes together with the record, so that a regulator can confirm that the encoding
+    reflects the design intent of the provision. Extraction provenance covers records
+    drafted with machine assistance, and legal identifiers must never originate from
+    a language model. Organization records cover provisions that create bodies and
+    offices and say how they are filled; substitution entries say who acts when an
+    office holder cannot; standing records hold determinations and designations an
+    office holder makes in advance; delegations record subordinate instruments; and
+    a five-level modality is shared with operational records. The Statute-Primacy
+    Rule's timing is corrected: an amendment is detected when promulgated, but the
+    affected policy is suspended when the amendment takes effect, so that policies
+    encoding law still in force are not switched off between promulgation and enforcement.
+    The LRI gains an enforcement schedule and per-co-endorser signatures, an Akoma
+    Ntoso profile, and a generic profile for other jurisdictions, and a first-cut
+    runtime rule selects records across jurisdictions. The rule vocabulary is aligned
+    with OASIS LegalRuleML, and the description of OSCAL is corrected. The Japan worked
+    example and the Japan profile notes are corrected (law identifier, post-2022 article
+    numbering, XPath form). This revision also specifies two previously open gaps:
+    Tier 1 pattern-before-threshold detection (narrowed rather than fully deferred)
+    and Tier 3 resource-budget accumulation, now computed via an explicit aggregation
+    window and aggregation source, which closes a request-versus-settlement concurrency
+    race. Both use a four-operator trajectory vocabulary (formerly, count_within,
+    count_distinct_within, sum_within) defined by this document. Every window-based
+    aggregation declares a pin scope (per agent or per delegation cluster), and the
+    computation basis for any GEC-state field consumed by a Cedar decision is logged
+    so that a verifier can confirm the value independently. The question of how a
+    temporal condition matches an ALLOW decision is resolved by the Governance Audit
+    Record's plain Cedar action attribute on both PERMIT and DENY spans. The formal-verification
+    half of the pattern-detection question remains open. The core developer experience
+    this document enables: a developer imports certified Regulation Record packages
+    from the Constitutional Mandate Registry, declares their own Tier 2 operator policies
+    and Tier 3 resource policies, calls compile(), and receives a Cedar policy set
+    ready for GEC loading. No Cedar is authored by hand for compliance purposes. Compliance
+    is a package management operation.</p>"
   language:
   - en
   script:
@@ -84,6 +118,16 @@ relation:
       primary: true
     formattedref:
       content: draft-sato-soos-cap-rrs-03
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sato-soos-cap-rrs-04
+    docid:
+    - id: draft-sato-soos-cap-rrs-04
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-cap-rrs-04
       format: text/plain
 ext:
   schema-version: v1.0.1

@@ -52,10 +52,20 @@ abstract:
     occurs, and under the same signature as that write. This is the enforcement point
     for a rule the data governance companion specification had defined but this document,
     until now, gave no mechanism to actually apply. Version -04 is an editorial revision
-    with no normative content changes: the KEE-1 citation was migrated from the versioned
-    [I-D.sato-soos-kee] form to the non-versioned [SOOS-KEE] form, since KEE-1 is
-    a permanent local-only specification that will never be submitted to the IETF
-    Datatracker.</p>"
+    with no normative content changes: the KEE-1 citation was migrated from a versioned
+    Internet-Draft form to a non-versioned form, since KEE-1 is a permanent local-only
+    specification that will never be submitted to the IETF Datatracker. Version -05
+    adds a fifth stall reason, STALL_DATA_INCOMPLETE. A first deployment stopped a
+    shipping decision because one of twelve inspection results was missing, and had
+    no stall reason to record it under. The new reason covers a session that cannot
+    proceed because required information is missing or incomplete. The GEC records
+    references to the missing items, never their content. When a session stalls on
+    consecutive denials, the notice now also goes to a designated reviewer: by default,
+    the person who granted the human principal's MANDATE_ISSUANCE right. In the first
+    deployment the human principal is the user asking the questions, so the person
+    who approved that use was not told. Version -05 also corrects stale cross-references:
+    the agent is now named by the MJWT sub claim, and the XPID derivation is cited
+    from the section of KIA that now defines it.</p>"
   language:
   - en
   script:
@@ -111,6 +121,16 @@ relation:
       primary: true
     formattedref:
       content: draft-sato-soos-aep-04
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sato-soos-aep-05
+    docid:
+    - id: draft-sato-soos-aep-05
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-aep-05
       format: text/plain
 ext:
   schema-version: v1.0.1

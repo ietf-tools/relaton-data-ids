@@ -20,7 +20,7 @@ abstract:
     before it reaches this agent. This document defines the Mandate JWT (MJWT): a
     WIMSE workload credential profile that binds an AI agent''s authority to a specific
     Sovereign Object instance under a named human principal, with a cryptographically
-    enforced delegation ceiling and an eight-dimensional Narrowing Property that prevents
+    enforced delegation ceiling and an nine-dimensional Narrowing Property that prevents
     any sub-agent from exceeding the authority of the human principal at the root
     of the chain. Version -02 adds a seventh narrowing dimension (consent scope),
     the consent_scope claim carrying data subject consent state for APPI/GDPR compliance,
@@ -53,7 +53,38 @@ abstract:
     normative content changes: six sibling-draft citations (HEM, CAP, KIA, MAD, AEP,
     IDP) had gone stale against those drafts'' current live versions and are updated
     to draft-sato-soos-hem-07, draft-sato-soos-cap-06, draft-sato-soos-kia-06, draft-sato-soos-mad-04,
-    draft-sato-soos-aep-04, and draft-sato-soos-idp-06 respectively.</p>'
+    draft-sato-soos-aep-04, and draft-sato-soos-idp-06 respectively. Version -07 closes
+    three gaps found by checking this document against the JWT Best Current Practices
+    update: the JOSE header now carries an explicit "typ": "mjwt+jwt", which this
+    document should have carried from the start given its own claim to profile a WIMSE
+    Workload Credential -- WIMSE''s own WIT format requires explicit typing as a MUST,
+    and MJWT did not follow that requirement; the primary algorithm identifier is
+    changed from the polymorphic "EdDSA" to the fully-specified "Ed25519", with "EdDSA"
+    retained as an accepted legacy identifier for verification only, so that MJWTs
+    issued under -06 and earlier remain valid; and a new Step 0 (Format Validation)
+    is added to the GEC Verification Protocol, rejecting any token that is not a legally
+    formed JWS Compact Serialization before any header or claim value is extracted.
+    A new deny code, MJWT_FORMAT_INVALID, is defined for Step 0 failures. No existing
+    claim, narrowing dimension, or verification step is removed or weakened by this
+    revision. This revision also defines who may revoke a mandate. Every revocation
+    now carries one of three authority types -- the human principal, the kernel acting
+    on its own verified evidence, or the operator -- with a matching proof of authority.
+    A cascade revocation is recorded as one authoritative decision plus derived per-descendant
+    entries that reference it, so that descendants stay revoked across a kernel restart.
+    Signals from outside the kernel that are not from the mandate''s own issuer place
+    a mandate on hold, pending a human decision, rather than revoking it. This revision
+    also adds mandate supersession (a successor mandate replacing a predecessor, classified
+    as renewal, narrowing, or expansion), scheduled revocation, and a disclosure policy
+    claim, which becomes the ninth Narrowing Property dimension. No existing claim
+    or verification step is removed; the revocation entry gains fields. It also makes
+    four further changes. The aud claim now names the GEC''s stable kernel_id instead
+    of its key fingerprint, so a routine kernel key rotation no longer invalidates
+    every outstanding mandate. A Root Mandate can no longer grant more than its issuing
+    human holds: its actions must fall within that person''s MANDATE_ISSUANCE standing
+    right in the Party Registry. Step 7 of verification now also checks that the agent
+    presenting the mandate is the agent it was issued to. And one agent key seen in
+    two sessions at once is named as kernel evidence that places a hold, not a revocation.
+    Two deny codes are added.</p>'
   language:
   - en
   script:
@@ -129,6 +160,16 @@ relation:
       primary: true
     formattedref:
       content: draft-sato-soos-mjwt-06
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sato-soos-mjwt-07
+    docid:
+    - id: draft-sato-soos-mjwt-07
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-mjwt-07
       format: text/plain
 ext:
   schema-version: v1.0.1

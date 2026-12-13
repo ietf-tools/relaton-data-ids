@@ -14,7 +14,7 @@ docid:
   primary: true
 abstract:
 - content: "<p>This document specifies the Governance Audit Record (GAR), the audit
-    architecture for agentic AI systems. GAR defines five audit types, the Session
+    architecture for agentic AI systems. GAR defines six audit types, the Session
     Audit Record (SAR), the Audit Alert system, auditor principal categories, and
     the Audit Package for external regulatory inspection. GAR provides verifiable
     evidence that AI agent sessions were governed in accordance with the Intent Declaration
@@ -58,7 +58,34 @@ abstract:
     nine sibling-draft citations had gone stale against those drafts' current live
     versions and are updated to draft-sato-soos-idp-06, draft-sato-soos-hem-07, draft-sato-soos-cap-06,
     draft-sato-soos-sov-03, draft-sato-soos-mjwt-06, draft-sato-soos-mad-05, draft-sato-soos-kia-06,
-    draft-sato-soos-cap-rrs-04, and draft-sato-soos-acd-02 respectively.</p>"
+    draft-sato-soos-cap-rrs-04, and draft-sato-soos-acd-02 respectively. Version -09
+    closes a gap in this document's own non-suppressibility guarantee. Through -08,
+    session_sequence_number was committed only in the Session Audit Record, generated
+    at session close, so a GEC could let a session's governed actions take effect
+    and then suppress that record, leaving only an inferential numbering gap -- the
+    detection-only weakness publicly identified by Serhii Nikolaichuk on the RATS
+    mailing list. A new Type 6 audit commits session_sequence_number in a signed Session-Open
+    Record before any governed action may execute, making a suppressed session provable
+    rather than merely inferable. Before committing that record, the GEC resolves
+    the session's mandate against the mandate's Sovereign Object and records a binding
+    entry there, so the session-level audit trail and the mandate-issuance record
+    reference each other. This revision also records the authority under which a mandate
+    was revoked -- the human principal, the kernel on its own verified evidence, or
+    the operator -- adds a ninth revocation class for an ordinary revocation by the
+    principal, and adds events for placing a mandate on hold and releasing the hold.
+    The Authority Lifecycle Events adopt the revocation vocabulary of the KIA and
+    MJWT documents. Governance spans gain the plain Cedar action string on both PERMIT
+    and DENY outcomes, so that trajectory conditions can be matched regardless of
+    outcome. It also corrects how the document describes the span hash chain and closes
+    a gap in Session Block signing. The span hash chain uses no key, so anyone who
+    can write spans can recompute it; the earlier text claimed it detected deliberate
+    suppression and used key material separate from the block signature, and both
+    claims are withdrawn. Before signing a Session Block, the GEC checks the block
+    against the chain value and span count it computed itself, so that a span dropped
+    or inserted between the kernel and the GAR Processor is detected rather than signed.
+    The block signature is defined over the raw Merkle root octets, the chain inputs
+    for spans that carry no policy decision are specified, and the Session-Open Record
+    carries a hash of the session's Accountability Context.</p>"
   language:
   - en
   script:
@@ -154,6 +181,16 @@ relation:
       primary: true
     formattedref:
       content: draft-sato-soos-gar-08
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sato-soos-gar-09
+    docid:
+    - id: draft-sato-soos-gar-09
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-gar-09
       format: text/plain
 ext:
   schema-version: v1.0.1

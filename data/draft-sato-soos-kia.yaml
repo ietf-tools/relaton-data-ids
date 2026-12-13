@@ -13,7 +13,7 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies the Kernel Identity and Attestation (KIA) protocol
+- content: '<p>This document specifies the Kernel Identity and Attestation (KIA) protocol
     for the Sovereign Object OS (SOOS) governance architecture. KIA defines the cryptographic
     identity of the GEC, the trust chain anchoring kernel authority from hardware
     root through operator root keypair to every signed Event Log entry, the GEC Manifest
@@ -32,7 +32,7 @@ abstract:
     to the RATS WG. Version -04 corrects a registry-format mismatch identified by
     IANA early review (#1456067): the IANA Considerations request to register XPID_DERIVED
     and XPID_VERIFICATION_FAILED into the GAR Authority Lifecycle Event Types Registry
-    the GAR draft defines now uses that registry's actual column set (Event Type,
+    the GAR draft defines now uses that registry''s actual column set (Event Type,
     Class, Reference) and assigns both entries the newly-defined Class ID (Identity/
     Federation event). No new event types, fields, or normative behavior are introduced
     in -04; this is a registration-format correction only. Version -05 discloses a
@@ -44,7 +44,7 @@ abstract:
     for OQ-S-XPID-REV. No mechanism is specified in -05; resolution is deferred, consistent
     with how OQ-S-XPID-REV is treated. Version -06 closes out a full WIMSE Security
     Review checklist pass (Stage 0 through Stage 2) run against -05. It restores seven
-    GEC Manifest fields silently absent since -03 despite -03's text claiming the
+    GEC Manifest fields silently absent since -03 despite -03''s text claiming the
     -02 schema was carried forward in full, including attestation_certificate; mints
     a dedicated XPID namespace UUID in place of the reused DNS namespace UUID; updates
     the FROST reference from the CFRG working draft to RFC 9591 and corrects the nonce-generation
@@ -53,13 +53,53 @@ abstract:
     (new CONF-KIA-24); tightens Security Considerations wording describing the XPID
     derivation input; adds a new Denial of Service Security Considerations entry for
     the quorum-isolation availability asymmetry; and adds a Privacy Considerations
-    section addressing XPID's by-design stability and cross-context linkability. No
-    prior conformance requirement is weakened by this revision. Version -07 is an
-    editorial revision with no normative content changes: sibling-draft citations
-    had gone stale against those drafts' current live versions and are updated to
+    section addressing XPID''s by-design stability and cross-context linkability.
+    No prior conformance requirement is weakened by this revision. Version -07 is
+    an editorial revision with no normative content changes: sibling-draft citations
+    had gone stale against those drafts'' current live versions and are updated to
     draft-sato-soos-cap-06, draft-sato-soos-gar-08, draft-sato-soos-mad-05, draft-sato-soos-mjwt-06,
-    and draft-sato-soos-idp-06; the companion-drafts discussion's HEM and AEP mentions
-    are similarly updated to hem-07 and aep-04.</p>"
+    and draft-sato-soos-idp-06; the companion-drafts discussion''s HEM and AEP mentions
+    are similarly updated to hem-07 and aep-04. Version -08 fixes an instability in
+    the XPID derivation procedure: through -07, XPID was derived from kernel_keypair_fingerprint,
+    the GEC''s own operational signing key. Routine kernel keypair rotation -- an
+    operational hygiene event on the kernel side, unrelated to any agent -- therefore
+    silently changed the XPID of every agent correlated under that GEC instance, defeating
+    the "Stable" design property this document itself claims. XPID derivation now
+    anchors on operator_identity, the GEC Manifest field already defined as the SHA-256
+    fingerprint of the operator root Ed25519 public key, which this document already
+    requires to be held outside the GEC and rotated far less often than the kernel''s
+    own operational keypair. This is derivation version 2.0. A GEC MAY continue to
+    compute version 1.0 or 1.1 XPIDs for backward-compatible correlation against pre-(-08)
+    audit history, but MUST declare the version actually used in xpid_derivation_version
+    and MUST NOT represent a 1.x-derived value as version "2.0". No Security or Privacy
+    Consideration is weakened by this change, and the identity-takeover and attestation-channel-binding
+    defenses are, if anything, strengthened by anchoring XPID one step further from
+    the GEC''s own attestation boundary. This revision also resolves a conflict over
+    who may revoke a mandate. Through -07, this document allowed only a human-held
+    principal to revoke, while the companion delegation document requires the kernel
+    to revoke immediately on constitutional, scope, and compromise triggers, and per-descendant
+    cascade entries carried no proof of authority, so a registry rebuild could restore
+    revoked mandates. It now recognizes three revocation authorities -- the human
+    principal, the kernel on its own verified evidence, and the operator -- rebuilds
+    the registry by following each entry''s proof of authority, records holds and
+    supersessions alongside revocations, and places a hold rather than a revocation
+    on unverified external signals. Federated revocation propagation moves from a
+    document-specific CAEP event to the Mandate Lifecycle Events profile, and the
+    CAEP event registration request is withdrawn. A compromised kernel key now triggers
+    operator revocation of the mandates it signed. It also corrects the attestation
+    channel binding analysis. Through -07, this document claimed that KIA structurally
+    prevents the CVE-2026-33697 relay class. It does not: the GEC Manifest is a static
+    signed object with no freshness value and no binding to the connection, and the
+    mutual authentication handshake checked only its signatures, so a relayed Manifest
+    was accepted. This revision replaces that handshake with a mandatory Bound Attestation
+    Exchange. The agent authenticates first; the GEC keypair then signs a fresh agent
+    nonce together with a TLS 1.3 exporter value unique to the connection, and any
+    hardware Evidence carries a digest of both. Appraisal is fail-closed, including
+    comparison against Reference Values. Hardware Evidence is bound to operator-endorsed
+    hardware identities. New Security Considerations cover freshness failures (CVE-2026-92701,
+    CVE-2026-92702), hardware identity binding (CVE-2026-100835), connection pooling
+    and TLS termination, and Evidence exposure. A TLS exporter label is requested
+    from IANA.</p>'
   language:
   - en
   script:
@@ -145,6 +185,16 @@ relation:
       primary: true
     formattedref:
       content: draft-sato-soos-kia-07
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sato-soos-kia-08
+    docid:
+    - id: draft-sato-soos-kia-08
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sato-soos-kia-08
       format: text/plain
 ext:
   schema-version: v1.0.1
