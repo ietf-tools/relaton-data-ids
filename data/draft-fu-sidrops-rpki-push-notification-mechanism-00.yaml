@@ -1,0 +1,159 @@
+---
+schema-version: v1.2.3
+id: draft-fu-sidrops-rpki-push-notification-mechanism-00
+title:
+- content: A Push Notification Mechanism for RPKI Repositories
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-fu-sidrops-rpki-push-notification-mechanism-00
+  type: src
+type: standard
+docid:
+- id: draft-fu-sidrops-rpki-push-notification-mechanism-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.fu-sidrops-rpki-push-notification-mechanism
+  type: IETF
+  scope: anchor
+docnumber: I-D.fu-sidrops-rpki-push-notification-mechanism
+date:
+- type: published
+  value: '2026-12-12'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Yonghong
+          language:
+          - en
+        - language:
+          - en
+          initial: "Y"
+        formatted_initials:
+          content: Y.
+          language:
+          - en
+      surname:
+        content: Fu
+        language:
+        - en
+      completename:
+        content: Yonghong Fu
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Zhongguancun Laboratory
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Yangyang
+          language:
+          - en
+        - language:
+          - en
+          initial: "Y"
+        formatted_initials:
+          content: Y.
+          language:
+          - en
+      surname:
+        content: Wang
+        language:
+        - en
+      completename:
+        content: Yangyang Wang
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Tsinghua University
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Mingwei
+          language:
+          - en
+        - language:
+          - en
+          initial: M
+        formatted_initials:
+          content: M.
+          language:
+          - en
+      surname:
+        content: Xu
+        language:
+        - en
+      completename:
+        content: Mingwei Xu
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Tsinghua University
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-12'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>RPKI relying parties (RPs) periodically fetch and synchronize RPKI
+    repository objects associated with the five RIR trust anchors to discover newly
+    published or updated objects. Because repository synchronization occurs at periodic
+    intervals, a newly published ROA may not be discovered by an RP until its next
+    synchronization. This delay can be problematic for network operators that want
+    to publish a ROA shortly before announcing a route, rather than publishing the
+    ROA well in advance when the corresponding route is not yet in use. Such timely
+    publication can be important for operational scenarios such as traffic engineering
+    and emergency routing, where the authorization needs to become available to RPs
+    shortly before or around the time a route is announced. Therefore, a mechanism
+    that can promptly notify RPs when new repository data is available could reduce
+    the delay between ROA publication and its discovery by RPs. This document specifies
+    a push notification mechanism for RPKI repositories that enables a repository
+    to proactively notify RPKI relying parties (RPs) when a new repository state is
+    available. Upon receiving a notification, an RP can promptly initiate the existing
+    RRDP synchronization process to retrieve the updated RPKI objects, thereby reducing
+    the delay between repository publication and RP discovery. The push mechanism
+    is intended to complement, rather than replace, the existing periodic synchronization
+    mechanism and is primarily designed for time-sensitive or emergency updates. This
+    document defines the discovery of push endpoints, the format and semantics of
+    push notification events, and the interaction between push notifications and RRDP
+    synchronization. The design is extensible to support other RPKI repository access
+    protocols.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-fu-sidrops-rpki-push-notification-mechanism-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
