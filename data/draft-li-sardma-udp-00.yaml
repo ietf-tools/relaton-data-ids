@@ -1,0 +1,91 @@
+---
+schema-version: v1.2.3
+id: draft-li-sardma-udp-00
+title:
+- content: Semantic-Aware and Precision-Adaptive RDMA over UDP (SA-RDMA)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-li-sardma-udp-00
+  type: src
+type: standard
+docid:
+- id: draft-li-sardma-udp-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.li-sardma-udp
+  type: IETF
+  scope: anchor
+docnumber: I-D.li-sardma-udp
+date:
+- type: published
+  value: '2026-12-13'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Qingyuan
+          language:
+          - en
+        - language:
+          - en
+          initial: Q
+        formatted_initials:
+          content: Q.
+          language:
+          - en
+      surname:
+        content: Li
+        language:
+        - en
+      completename:
+        content: Qingyuan Li
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: CAICT
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-13'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Existing RDMA transports treat remote memory as untyped byte ranges.
+    In distributed machine learning (ML) workloads--particularly Mixture- of-Experts
+    (MoE) all-to-all dispatch and gradient synchronization-- this lack of payload
+    context forces lossless fabrics to stall on link-layer flow control during transient
+    incast and wastes wire capacity transmitting zero-valued blocks. This document
+    specifies Semantic-Aware and Precision-Adaptive RDMA over UDP (SA-RDMA), an experimental
+    datagram encapsulation for tensor transfers. Each packet carries its own element
+    offset, data type, optional sparsity bitmask, and per-block scaling exponents.
+    When IP ECN marks indicate queue buildup, the sender can step down wire precision
+    (e.g., from BF16 to FP8) to shed offered load before falling back to standard
+    UDP rate backoff.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-li-sardma-udp-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

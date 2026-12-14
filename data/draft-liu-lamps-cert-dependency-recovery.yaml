@@ -20,9 +20,10 @@ abstract:
     The issued key-establishment certificate does not itself carry the statement-signing
     certificate reference. This document defines a non-critical X.509 certificate
     extension that records that reference, allowing an issuer or other party that
-    has the certificate to identify the enrollment dependency. The extension does
-    not change certification path validation, certificate status processing, or the
-    authority to revoke a certificate.</p>"
+    has the certificate to identify this historical enrollment dependency. The extension
+    represents only this use of RFC 9883; it does not encode general issuance evidence,
+    such as domain-control validation. It does not change certification path validation,
+    certificate status processing, or the authority to revoke a certificate.</p>"
   language:
   - en
   script:
@@ -48,6 +49,16 @@ relation:
       primary: true
     formattedref:
       content: draft-liu-lamps-cert-dependency-recovery-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-liu-lamps-cert-dependency-recovery-02
+    docid:
+    - id: draft-liu-lamps-cert-dependency-recovery-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-liu-lamps-cert-dependency-recovery-02
       format: text/plain
 ext:
   schema-version: v1.0.1

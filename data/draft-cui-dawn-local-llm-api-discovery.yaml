@@ -21,11 +21,11 @@ abstract:
     available. This document specifies a DNS-Based Service Discovery (DNS-SD) profile
     for discovering LLM API services on a local link. An advertiser publishes the
     service location and a small set of API connection parameters. A discovery client
-    resolves these records and offers the resulting connection information to an AI
-    application or its configuration adapter. Subsequent LLM API requests are sent
-    directly to the discovered service, not through the advertiser or discovery client.
-    Discovery does not establish trust, distribute credentials, select models, or
-    define an application's configuration file format.</p>"
+    resolves these records, interprets the advertised API Profile, and constructs
+    candidate connection information for an AI application or its configuration adapter.
+    Subsequent LLM API requests are sent directly to the discovered service, not through
+    the advertiser or discovery client. Discovery does not establish trust, distribute
+    credentials, select models, or define an application's configuration file format.</p>"
   language:
   - en
   script:
@@ -41,6 +41,16 @@ relation:
       primary: true
     formattedref:
       content: draft-cui-dawn-local-llm-api-discovery-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-cui-dawn-local-llm-api-discovery-01
+    docid:
+    - id: draft-cui-dawn-local-llm-api-discovery-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-cui-dawn-local-llm-api-discovery-01
       format: text/plain
 ext:
   schema-version: v1.0.1
