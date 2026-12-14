@@ -27,10 +27,11 @@ abstract:
     (ACTP-IR) with no arbitrary code execution, and enforces a 3-tier Dual-Lattice
     Information Flow Control (IFC) policy across both integrity and confidentiality.
     ACTP also defines a quarantine extraction primitive (q_extract) with strict entropy
-    budgets, single-use cryptographic approval tokens for high-risk actions, fail-closed
-    adapters for bridging existing Model Context Protocol (MCP) servers, and a local
-    gateway daemon profile with HKDF-SHA256 key derivation, live Bearer token revocation,
-    and Dual-Era MCP transport negotiation.</p>"
+    budgets, single-use cryptographic approval tokens or broker-side Declarative Linear
+    Value Guards for high-risk actions, monotonic session register aliases ($0..$255),
+    fail-closed adapters for bridging existing Model Context Protocol (MCP) servers,
+    and a local gateway daemon profile with HKDF-SHA256 key derivation, live Bearer
+    token revocation, and Dual-Era MCP transport negotiation.</p>"
   language:
   - en
   script:
@@ -56,6 +57,16 @@ relation:
       primary: true
     formattedref:
       content: draft-mufid-actp-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-mufid-actp-02
+    docid:
+    - id: draft-mufid-actp-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-mufid-actp-02
       format: text/plain
 ext:
   schema-version: v1.0.1
