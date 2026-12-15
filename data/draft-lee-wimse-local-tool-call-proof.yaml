@@ -20,11 +20,11 @@ abstract:
     policy decision, and reusable credentials typically sit in the agent's process
     memory. This document defines a per-call proof for local tool invocation. A Call
     Authority that runs outside the agent process evaluates policy, issues a short-lived,
-    single-use proof bound to the exact tool name and arguments through a canonical
-    action digest, and verifies that proof on behalf of the tool server. The tool
-    server rejects invocations whose proof is missing or does not verify. The proof
-    format is opaque to the agent and the tool server; concrete formats are defined
-    as evidence type profiles. An MCP stdio binding is provided.</p>"
+    single-use proof bound to the target tool server and the exact tool name and arguments
+    through a canonical action digest, and verifies that proof on behalf of the tool
+    server. The tool server rejects invocations whose proof is missing or does not
+    verify. The proof format is opaque to the agent and the tool server; concrete
+    formats are defined as evidence type profiles. An MCP stdio binding is provided.</p>"
   language:
   - en
   script:
@@ -50,6 +50,16 @@ relation:
       primary: true
     formattedref:
       content: draft-lee-wimse-local-tool-call-proof-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-lee-wimse-local-tool-call-proof-02
+    docid:
+    - id: draft-lee-wimse-local-tool-call-proof-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-lee-wimse-local-tool-call-proof-02
       format: text/plain
 ext:
   schema-version: v1.0.1

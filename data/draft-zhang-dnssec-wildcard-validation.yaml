@@ -13,15 +13,13 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Validators for the DNS Security Extensions (DNSSEC) reconstruct the
-    original owner name of a signed resource record set (RRset) using the RRSIG Labels
-    field. This document updates RFC 4035 to make explicit how its existing signing-zone
-    authority requirement applies to that reconstructed owner, and updates RFC 8198
-    to preserve the authenticated association between wildcard data, its original
-    owner, and its signing zone during cache reuse. These clarifications prevent cryptographically
-    correct signatures from being treated as authenticating wildcard sources outside
-    the signing zone. They do not change DNS wildcard matching or synthesis rules,
-    or DNS message formats.</p>"
+- content: "<p>A DNS Security Extensions (DNSSEC) signature can verify even when the
+    reconstructed owner name lies outside the signing zone. This document updates
+    RFC 4035 to require validators to check that name against the Signer's Name in
+    each RRSIG used for authentication. It updates RFC 8198 to require that a resolver
+    using a cached wildcard resource record set (RRset) for synthesis establish that
+    the RRset data, wildcard owner name, and signing zone were authenticated together.
+    The updates do not change DNS wildcard matching or wire formats.</p>"
   language:
   - en
   script:
@@ -57,6 +55,16 @@ relation:
       primary: true
     formattedref:
       content: draft-zhang-dnssec-wildcard-validation-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-zhang-dnssec-wildcard-validation-03
+    docid:
+    - id: draft-zhang-dnssec-wildcard-validation-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhang-dnssec-wildcard-validation-03
       format: text/plain
 ext:
   schema-version: v1.0.1
