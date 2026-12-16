@@ -1,0 +1,47 @@
+---
+schema-version: v1.2.3
+id: draft-thain-zoneserver
+title:
+- content: IPv8 Zone Server Architecture
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-thain-zoneserver
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>This document specifies the Zone Server, the network-services appliance
+    at which an Internet Protocol Version 8 (IPv8) [IPv8] network meets the rest of
+    the world. A Zone Server is commodity Linux hardware running the IPv8 kernel forwarding
+    stack and a userspace platform. It is deployed as an active-active pair at.254
+    (even) and.253 (odd) on every segment it serves, and is the Provider Edge for
+    the operator's Route Numbers. The Zone Server provides XLATE8, the per-flow translation
+    engine through which traffic crosses between IPv4 and IPv8 and between route spaces;
+    DHCP8 and DNS8 servers, including the DNS8 handle mechanism by which IPv4-only
+    hosts reach other Route Numbers; OAuth8, which admits hosts into Route Numbers
+    by signed identity rather than by port; ACL8 policy authority; encrypted WireGuard
+    tunnels between sites, to clients and for management; and a single configuration
+    surface over the routing, firewall, time, discovery and bridging daemons it orchestrates.
+    This document specifies each of these functions, the synchronisation of the pair,
+    and the Zone Server's own security posture.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-thain-zoneserver-00
+    docid:
+    - id: draft-thain-zoneserver-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-thain-zoneserver-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

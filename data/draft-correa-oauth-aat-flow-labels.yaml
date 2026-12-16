@@ -22,7 +22,11 @@ abstract:
     still apply once the chain is tainted (when_tainted). It specifies how an enforcement
     point records taint along a delegation chain, how it decides a call from a tainted
     chain, how labels attenuate across delegation, and what the decision records.
-    Conformance vectors are provided.</p>"
+    Conformance vectors are provided. An additional profile carries taint with durable,
+    cross-session memory: two further per-tool labels stamp a written item with the
+    writer's taint and taint a chain that recalls a tainted or unattested item, so
+    content written once by a tainted agent is not laundered through a later, clean
+    chain.</p>"
   language:
   - en
   script:
@@ -58,6 +62,16 @@ relation:
       primary: true
     formattedref:
       content: draft-correa-oauth-aat-flow-labels-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-correa-oauth-aat-flow-labels-03
+    docid:
+    - id: draft-correa-oauth-aat-flow-labels-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-correa-oauth-aat-flow-labels-03
       format: text/plain
 ext:
   schema-version: v1.0.1

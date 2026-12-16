@@ -1,0 +1,49 @@
+---
+schema-version: v1.2.3
+id: draft-sholokhov-sdmlink
+title:
+- content: 'SDM-Link: Isochronous Network Transport Protocol for Bit-Exact PCM and
+    1-Bit Sigma-Delta Modulated (DSD) Audio'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-sholokhov-sdmlink
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: <p>This document specifies SDM-Link (version 1), a lightweight application-layer
+    network transport protocol for streaming pre- decoded Linear Pulse-Code Modulation
+    (PCM) and raw 1-bit Sigma-Delta Modulated / Direct Stream Digital (DSD) audio
+    frames from a compute host to a dedicated network-attached digital audio endpoint.
+    Unlike network-clocked studio audio protocols that require Precision Time Protocol
+    (PTP) synchronization or Asynchronous Sample Rate Conversion (ASRC), SDM-Link
+    treats the asynchronous local oscillator of the receiving Digital-to- Analog Converter
+    (DAC) as the sole master clock. SDM-Link combines a persistent TCP control channel
+    -- used for session negotiation, 20 Hz buffer-fill telemetry beacons (SACK) driving
+    a smooth Proportional-Integral PLL pacer, selective Automatic Repeat Request (NACK),
+    in-band gapless stream reconfiguration ("SDMR"), zero-DC DAC clock retention ("SDMH"),
+    and optional end-to-end bit- exact DMA stream verification ("SDMV") -- with an
+    unfragmented, MTU-locked Isochronous UDP data plane (1360 octets per datagram)
+    tagged with DSCP EF (0xB8) and compatible with hardware NIC launch-time scheduling
+    (IEEE 802.1Qbv / Linux SO_TXTIME).</p>
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-sholokhov-sdmlink-00
+    docid:
+    - id: draft-sholokhov-sdmlink-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sholokhov-sdmlink-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

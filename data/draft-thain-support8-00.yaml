@@ -1,0 +1,133 @@
+---
+schema-version: v1.2.3
+id: draft-thain-support8-00
+title:
+- content: 'IPv8 Support Protocols: ARP8, ICMPv8, Route8, ACL8, and DNS8'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-thain-support8-00
+  type: src
+type: standard
+docid:
+- id: draft-thain-support8-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.thain-support8
+  type: IETF
+  scope: anchor
+docnumber: I-D.thain-support8
+date:
+- type: published
+  value: '2026-12-15'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: James
+          language:
+          - en
+        - language:
+          - en
+          initial: J
+        formatted_initials:
+          content: J.
+          language:
+          - en
+      surname:
+        content: Thain
+        language:
+        - en
+      completename:
+        content: James Thain
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: One Limited
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Aleksei
+          language:
+          - en
+        - language:
+          - en
+          initial: A
+        formatted_initials:
+          content: A.
+          language:
+          - en
+      surname:
+        content: Aleinikov
+        language:
+        - en
+      completename:
+        content: Aleksei Aleinikov
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Open-IPv8-Lab
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-15'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies five support protocols for Internet Protocol
+    Version 8 (IPv8) [IPv8] networks. ARP8 extends ARP [RFC826] with a three-step
+    resolution (ARP8 for the Route Number asked, ARP8 to any Route Number, then ARP),
+    first-answer mode permanence for the life of a cache entry, gratuitous ARP8 on
+    boot, a duplicate-address probe and alarm, defence against spoofed answers, and
+    the ARP8 subnet query by which a segment's Route Numbers are learned where DHCP
+    does not give them. IPv4-only devices coexist on IPv8 segments indefinitely without
+    modification. ICMPv8 is ICMP [RFC792] carried inside an IPv8 packet. Because an
+    IPv8 packet is a 12-octet shim (a version word and two Route Numbers) in front
+    of an IPv4 packet whose header it does not change, ICMPv8 needs no new message
+    formats; this document specifies how Route Numbers are reported in Time Exceeded,
+    Destination Unreachable and Redirect, and the path-MTU rules for the shim and
+    for 8-over-4 transport. Route8 is the IPv8 routing function: a map from Route
+    Number to forwarding target (the IPv4 main table, the global IPv8 table, a per-
+    RN table, or an IPv4 VRF), with IPv4 longest-prefix forwarding inside the selected
+    target. It specifies the three forwarding modes, per-RN tables for the scoped
+    and Route Connect route spaces, the resolution of a Route Number with no route
+    through DNS, pseudowires, 8-over-4 transport, the carriage of IPv8 routes across
+    BGP4, transit source-RN preservation, and the even/odd dual default gateway model.
+    ACL8 is the per-device per-interface policy layer that compiles identity-based
+    policy (JWT claims) to native platform firewalls, and the interface DNS policy
+    (normal or strict). DNS8 carries the A8 and ZS resource records, serves the handle
+    mechanism by which IPv4-only clients reach other Route Numbers, and answers the
+    Route8 lookup of a Route Number's ingress: the ZS record, which spreads a Route
+    Number's traffic across many Zone Servers, and the anycast record as fallback.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-thain-support8-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
