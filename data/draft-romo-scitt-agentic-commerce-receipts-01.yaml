@@ -1,0 +1,125 @@
+---
+schema-version: v1.2.3
+id: draft-romo-scitt-agentic-commerce-receipts-01
+title:
+- content: 'Post-Quantum Verifiable Receipts for Agentic Commerce: A SCITT Profile'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-romo-scitt-agentic-commerce-receipts-01
+  type: src
+type: standard
+docid:
+- id: draft-romo-scitt-agentic-commerce-receipts-01
+  type: Internet-Draft
+  primary: true
+- id: I-D.romo-scitt-agentic-commerce-receipts
+  type: IETF
+  scope: anchor
+docnumber: I-D.romo-scitt-agentic-commerce-receipts
+date:
+- type: published
+  value: '2026-12-16'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: John
+          language:
+          - en
+        - language:
+          - en
+          initial: J
+        - language:
+          - en
+          initial: E
+        - language:
+          - en
+          initial: R
+        formatted_initials:
+          content: J. E. R.
+          language:
+          - en
+      surname:
+        content: Sanchez
+        language:
+        - en
+      completename:
+        content: John Edward Romo Sanchez
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: FractalAI
+  role:
+  - type: author
+version:
+- draft: '01'
+revdate: '2026-12-16'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: '<p>AI agents increasingly buy, sell and pay on behalf of people and organizations.
+    Existing agentic commerce protocols authorize these actions (mandates, delegated
+    payment tokens, signed agent requests) and settle payments, but each produces
+    evidence in its own format, signed with classical algorithms, and scoped to a
+    single protocol hop. An auditor, merchant, payment network or regulator that later
+    needs to establish what an agent did, under which authority, with which model,
+    and with what outcome must reassemble evidence from several parties and trust
+    that none of it will be forgeable once cryptographically relevant quantum computers
+    exist. This document defines the Agentic Commerce Receipt (ACR): a small, deterministic
+    CBOR claim set that binds an agent action to references to its authorization (for
+    example an AP2 or AMEP mandate), its parameters (for example the x402 payment
+    requirements it accepted), its inputs, the identity of the model that produced
+    it, the payment evidence, each item with its role (authorization or settlement),
+    and the outcome, together with a per-stream sequence number and hash chain. An
+    ACR is carried as one or more COSE_Sign1 envelopes over the same payload, each
+    signed with a different signature foundation (lattice-based ML-DSA-65, hash-based
+    SLH-DSA and classical Ed25519 in the default suite), all of which must verify.
+    The primary envelope is a valid SCITT Signed Statement, so receipts can be registered
+    with a SCITT Transparency Service. Verification is offline and requires only the
+    receipt and pinned issuer keys. The verification result separates a verdict on
+    the bundle, whose reason codes distinguish "the receipt is invalid" from "the
+    Verifier could not tell", from a separate status saying whether the receipt''s
+    ordering in its stream was evaluated, and from a protection status saying whether
+    its signatures, or archival renewal records, still distinguish it from a forgery.
+    When the referenced artifacts are presented with the receipt, the result also
+    says whether they match and agree with the signed claims, and whether the status
+    of the authority relied on was established at an independently known time. Every
+    accepted receipt carries at least one post-quantum signature.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-romo-scitt-agentic-commerce-receipts-00
+    docid:
+    - id: draft-romo-scitt-agentic-commerce-receipts-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-romo-scitt-agentic-commerce-receipts-00
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-romo-scitt-agentic-commerce-receipts-01
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
