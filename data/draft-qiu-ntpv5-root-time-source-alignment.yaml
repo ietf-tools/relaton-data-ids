@@ -16,13 +16,14 @@ abstract:
 - content: "<p>This document defines an NTPv5 extension that turns a time value's
     provenance from a _claim_ into _evidence_. A pre-trusted Root Time Source attests
     that a given time service instance's clock has been checked for alignment against
-    a physical source; that instance then signs the time value itself. A client holding
-    only the root public key verifies both signatures offline, so it can tell a time
-    value that carries verifiable provenance apart from one that merely claims it.
-    The extension deliberately does one thing and no more: it proves _where a signed
-    time value came from_. It does not adjust clocks, it does not rate sources, and
-    it has no revocation -- a signed proof is unilateral, it exists once signed. It
-    is opt-in, uses two extension fields, and touches nothing in the core protocol.</p>"
+    the Root Time Source's time reference; that instance then signs the time value
+    itself. A client holding only the root public key verifies both signatures offline,
+    so it can tell a time value that carries verifiable provenance apart from one
+    that merely claims it. The extension deliberately does one thing and no more:
+    it proves _where a signed time value came from_. It does not adjust clocks, it
+    does not rate sources, and it has no revocation -- a signed proof is unilateral,
+    it exists once signed. It is opt-in, uses two extension fields (RTSAS-Request
+    and RTSAS-Response), and touches nothing in the core protocol.</p>"
   language:
   - en
   script:
@@ -38,6 +39,16 @@ relation:
       primary: true
     formattedref:
       content: draft-qiu-ntpv5-root-time-source-alignment-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-qiu-ntpv5-root-time-source-alignment-01
+    docid:
+    - id: draft-qiu-ntpv5-root-time-source-alignment-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-qiu-ntpv5-root-time-source-alignment-01
       format: text/plain
 ext:
   schema-version: v1.0.1
