@@ -16,9 +16,9 @@ abstract:
 - content: "<p>When a DNS server replies an error other than NXDOMAIN, there is no
     mechanism to specify how long this error can be cached by the recepient. This
     document introduces a mechanism where a server can specify the time to live (TTL)
-    of an error by adding a SOA record to the additional section of a reply. Clients
-    can use this TTL at their discretion. In particular, clients can limit the TTL
-    to a maximum value, impose a minimum value or just ignore the TTL value all together.</p>"
+    of an error by adding an ENDS(0) option to a reply. Clients can use this TTL at
+    their discretion. In particular, clients can limit the TTL to a maximum value,
+    impose a minimum value or just ignore the TTL value all together.</p>"
   language:
   - en
   script:
@@ -34,6 +34,16 @@ relation:
       primary: true
     formattedref:
       content: draft-homburg-dnsop-dettl-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-homburg-dnsop-dettl-01
+    docid:
+    - id: draft-homburg-dnsop-dettl-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-homburg-dnsop-dettl-01
       format: text/plain
 ext:
   schema-version: v1.0.1

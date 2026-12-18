@@ -2,8 +2,8 @@
 schema-version: v1.2.3
 id: draft-zedongjia-v6ops-ipv6eh-measurement
 title:
-- content: Observations on the Reachability and Evasion of Packets with IPv6 Extension
-    Headers on the Internet
+- content: Observations on the Forwarding of IPv6 Packets with Extension Headers through
+    Intermediate Autonomous Systems
   language:
   - en
   script:
@@ -14,21 +14,13 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>IPv6 Extension Headers (EHs) are designed to provide protocol flexibility
-    and support for emerging features, while maintaining a concise base header and
-    efficient processing. In practice, their reachability is affected by middlebox
-    handling along the path, and their flexibility also introduces security considerations.
-    This document presents observations from a comprehensive, large-scale measurement
-    study of IPv6 Extension Header path traversal across more than 23,000 autonomous
-    systems. Using a feedback-driven measurement framework called 6Travel, the reachability
-    of 11 common IPv6 Extension Headers is measured over ICMPv6, TCP, and UDP. The
-    measurements indicate a change relative to earlier work: contrary to past observations
-    of heavy filtering, specific Extension Headers now achieve reachability comparable
-    to plain traffic. Two distinct forms of policy ossification are observed across
-    industry categories, together with widespread potential Extension-Header-based
-    firewall evasion signatures in nearly 5,000 autonomous systems, particularly under
-    TCP and UDP. These signatures appear consistent with a combination of implementation
-    flaws and security misconfigurations, spanning both on-path and host-side firewalls.</p>"
+- content: "<p>The handling of IPv6 extension headers by an intermediate autonomous
+    system can affect packet delivery to multiple destination networks. This document
+    follows up on the Internet measurements reported in RFC 7872 with measurements
+    made in September and November 2026. It describes the reachability of IPv6 packets
+    with different extension header types, lengths, and field values. It also identifies
+    possible locations of packet loss in transit and estimates the number of downstream
+    customer networks served by each candidate autonomous system.</p>"
   language:
   - en
   script:
@@ -54,6 +46,16 @@ relation:
       primary: true
     formattedref:
       content: draft-zedongjia-v6ops-ipv6eh-measurement-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-zedongjia-v6ops-ipv6eh-measurement-02
+    docid:
+    - id: draft-zedongjia-v6ops-ipv6eh-measurement-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zedongjia-v6ops-ipv6eh-measurement-02
       format: text/plain
 ext:
   schema-version: v1.0.1

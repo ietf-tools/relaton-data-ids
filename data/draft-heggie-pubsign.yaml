@@ -17,10 +17,11 @@ abstract:
 - content: <p>This document specifies Public Sign (_pubsign) version 1, a minimal,
     vendor-neutral discovery profile that binds a DNS TXT record at "_pubsign.&lt;domain&gt;"
     to an HTTPS Well-Known JSON Web Key Set (JWKS) document at "/.well-known/pubsign".
-    Automated clients, search indexers, and browsers use this binding to authenticate
-    HTTP Message Signatures (RFC 9421) and digest fields (RFC 9530) emitted by a domain
-    controller for official public records. This document supersedes draft-heggie-minds-00,
-    which was withdrawn following Well- Known URI expert review.</p>
+    Automated clients, AI agents, search indexers, and browsers use this binding to
+    authenticate HTTP Message Signatures (RFC 9421) and digest fields (RFC 9530) emitted
+    by a domain controller for official public records. Public Sign is the server-to-client
+    counterpart to client-to-server HTTP bot authentication (such as IETF webbotauth),
+    reusing the same RFC 9421 and JWKS primitives.</p>
   language:
   - en
   script:
@@ -36,6 +37,16 @@ relation:
       primary: true
     formattedref:
       content: draft-heggie-pubsign-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-heggie-pubsign-01
+    docid:
+    - id: draft-heggie-pubsign-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-heggie-pubsign-01
       format: text/plain
 ext:
   schema-version: v1.0.1

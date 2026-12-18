@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-jabley-dnsop-local-signing-algorithm-policy
 title:
-- content: Supporting Quantum-Safe Algorithms in DNSSEC with Local Resolver Policy
+- content: Supporting Post-Quantum Algorithms in DNSSEC with Local Resolver Policy
   language:
   - en
   script:
@@ -16,11 +16,12 @@ abstract:
 - content: "<p>Security-aware resolvers validate signatures, where available, in order
     to protect their clients from inauthentic data. DNSSEC treats all algorithms as
     equal when it comes to validation, such that a single valid signature is considered
-    sufficient proof of authenticity, and that data is only to be judged to be inauthentic
+    sufficient proof of authenticity, and data are only to be judged to be inauthentic
     if all available signatures are found to be invalid. However, a resolver might
-    have a different local policy, e.g. in its handling of quantum-safe signatures.
-    This document discusses such local policy and describes a means to indicate to
-    a client that specific local policy has been applied to response validation.</p>"
+    have a different local policy, e.g. in its handling of post- quantum signatures.
+    This document discusses such local policy and defines an Extended DNS Error that
+    a resolver can use to indicate to a client that a response failed validation because
+    of it.</p>"
   language:
   - en
   script:
@@ -36,6 +37,16 @@ relation:
       primary: true
     formattedref:
       content: draft-jabley-dnsop-local-signing-algorithm-policy-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-jabley-dnsop-local-signing-algorithm-policy-01
+    docid:
+    - id: draft-jabley-dnsop-local-signing-algorithm-policy-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-jabley-dnsop-local-signing-algorithm-policy-01
       format: text/plain
 ext:
   schema-version: v1.0.1
