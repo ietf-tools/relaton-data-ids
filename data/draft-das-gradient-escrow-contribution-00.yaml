@@ -1,0 +1,113 @@
+---
+schema-version: v1.2.3
+id: draft-das-gradient-escrow-contribution-00
+title:
+- content: 'Local Training Is Not Permission to Export: Protected Gradient Escrow,
+    Atomic Contribution Budgets and Proof-Carrying Aggregation for Federated, Edge
+    and Orbital Learning'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-gradient-escrow-contribution-00
+  type: src
+type: standard
+docid:
+- id: draft-das-gradient-escrow-contribution-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-gradient-escrow-contribution
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-gradient-escrow-contribution
+date:
+- type: published
+  value: '2026-12-17'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-17'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Problem. Federated and on-device learning keep raw data local but send
+    derived mathematical state off the device: gradients, weight deltas, embedding
+    updates, adapter or LoRA deltas, optimizer state and secure-aggregation shares.
+    That derived state can reveal the data it came from and can change a shared model.
+    None of the following, on its own, authorizes a specific update to be exported,
+    admitted into an aggregation round or applied to a model: authenticated participation,
+    transport encryption, gradient clipping, noise addition, secure aggregation, or
+    the fact that the update was computed locally. Bookkeeping counters can be overdrawn
+    by concurrent updates, reset by restoring old state, or confused with a mathematically
+    sound differential-privacy accountant. Solution. This document describes an architecture
+    that keeps each derived update in a protected escrow buffer until it is authorized.
+    Buffer generations are pinned and alternate DMA paths are closed. A protected
+    enforcement domain binds the exact update, its origin, model, version and round,
+    its destination, the privacy and contribution scope, and any proof of correct
+    training into a canonical descriptor. It atomically consumes contribution budget
+    and advances a forward-secure chain state in one indivisible transaction, commits
+    a validation receipt, and only then issues a scoped, non- bearer release capability.
+    The native export latch (accelerator, DMA, SmartNIC or DPU) verifies the capability
+    before release. Aggregation admission, proof-carrying encrypted aggregation and
+    model activation are separate governed acts. Privacy-preserving transformations
+    produce new objects that are validated afresh. For satellites, stored gradients
+    are revalidated at the next contact and are not admitted into a round that has
+    already closed. Context. The architecture complements federated averaging, practical
+    secure aggregation, differential-privacy accounting and confidential computing.
+    It is not a learning algorithm. It does not provide a privacy guarantee by itself
+    or prove that an update is free of poisoning, and it explicitly separates a contribution
+    counter from a validated differential-privacy accountant. Basis. This document
+    is based on the publicly disclosed international application PCT/IB2026/055615
+    (WO 2026/150382 A2), filed 4 June 2026 and publicly disclosed at WIPO PATENTSCOPE
+    on 16 July 2026; the referenced filings are pending applications only and no patent
+    grant is asserted.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-gradient-escrow-contribution-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

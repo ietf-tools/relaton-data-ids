@@ -1,0 +1,118 @@
+---
+schema-version: v1.2.3
+id: draft-das-key-activation-anti-downgrade-00
+title:
+- content: 'A Delivered Key Is Not an Activated Key: Protected Key Activation, Anti-Downgrade
+    Control and Payload-Bound Transfer for QKD, Post-Quantum and Hybrid Sessions'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-key-activation-anti-downgrade-00
+  type: src
+type: standard
+docid:
+- id: draft-das-key-activation-anti-downgrade-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-key-activation-anti-downgrade
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-key-activation-anti-downgrade
+date:
+- type: published
+  value: '2026-12-17'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-17'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: '<p>Problem. Key establishment and key use are routinely treated as one
+    event. A key delivered by a quantum key distribution (QKD) key manager, derived
+    by a post-quantum or hybrid handshake, or found in a cached key slot is often
+    installed into a cipher engine as soon as it is available. Several things that
+    look like permission are not permission on their own: delivering a key, confirming
+    it, keeping a tunnel up, or seeing a QKD alarm. None of them, on its own, establishes
+    current authority to activate that key for a particular peer, session, epoch and
+    engine, to fall back to a weaker suite, or to send a restricted payload, such
+    as AI model weights, over the resulting link. Solution. This document describes
+    an architecture that holds key activation in a non-effective state ("key derivation
+    is allowed; key effectuation is blocked"). A protected enforcement domain binds
+    the key handle, peer, session, suite, target engine, epoch and applicable channel
+    evidence (including authenticated QKD status) into a canonical descriptor. It
+    then checks anti-downgrade, hybrid- completeness and freshness rules, consumes
+    nonce and lock state atomically, and commits a validation receipt that references
+    only non-secret key handles. After that it issues a scoped, non-bearer activation
+    capability. The native key loader or cipher engine verifies the capability immediately
+    before an atomic install-and- enable step and zeroizes holding registers on failure.
+    QKD failure never silently authorizes fallback; any fallback is a separate, explicitly
+    authorized act. Payload transfer over the protected link is gated separately,
+    so cipher readiness never implies data authority. Why now. During 2026, post-quantum
+    migration moved from guidance to mandate. A United States executive order brought
+    the federal deadline forward to 2031, NSA told national-security system owners
+    to accelerate, NIST published its transition roadmap, the European Commission
+    proposed adding post-quantum transition to NIS2 strategies, and large providers
+    set company-wide deadlines. Migration means a long period in which classical,
+    post-quantum, hybrid and, in some networks, QKD-derived keys coexist and rotate.
+    That period is exactly when activation-time downgrade, stale-slot and silent-fallback
+    errors are most likely. Context. The architecture complements ETSI QKD key-delivery
+    interfaces, NIST post-quantum standards, and existing IPsec, MACsec, TLS, QUIC
+    and 5G key management. It does not depend on QKD; it applies equally to post-quantum
+    and hybrid deployments, which several national authorities currently prefer. It
+    defines no new QKD protocol, cryptographic algorithm or wire format, and claims
+    no security proof. Basis. This document is based on the publicly disclosed international
+    application PCT/IB2026/055615 (WO 2026/150382 A2), filed 4 June 2026 and publicly
+    disclosed at WIPO PATENTSCOPE on 16 July 2026; the referenced filings are pending
+    applications only and no patent grant is asserted.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-key-activation-anti-downgrade-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

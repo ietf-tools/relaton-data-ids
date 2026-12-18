@@ -1,0 +1,105 @@
+---
+schema-version: v1.2.3
+id: draft-das-checkpoint-restore-authority-00
+title:
+- content: 'Restoring Data Is Not Restoring Authority: Lifecycle-Separated Control
+    of Memory Snapshots, AI Checkpoints and Mirror Promotion'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-checkpoint-restore-authority-00
+  type: src
+type: standard
+docid:
+- id: draft-das-checkpoint-restore-authority-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-checkpoint-restore-authority
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-checkpoint-restore-authority
+date:
+- type: published
+  value: '2026-12-17'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-17'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Problem. Snapshots, mirrors, encrypted backups and checkpoints preserve
+    memory state for reliability and recovery. That preserved state increasingly includes
+    AI model weights, optimizer state, KV caches, embeddings, command queues and security
+    state such as nonces, revocation lists and consumed one-time authorizations. A
+    copy that is intact, authentic and encrypted does not by itself establish that
+    it may be retained, exported, decrypted, restored or promoted to be the authoritative
+    copy now. Restoring an old image can revive revoked permissions, replay commands
+    that were already executed, roll back nonce or counter state, or place a tenant's
+    model state into the wrong runtime. Promoting a synchronized standby without fencing
+    can create two primaries. Solution. This document describes an architecture in
+    which creating or retaining, exporting or importing, restoring, and promoting
+    a preserved memory image are separately governed acts. Each is held in a non-effective
+    state until a protected enforcement domain binds the exact image, its lineage,
+    source and destination, data class, retention and restore scope and current policy
+    into a canonical descriptor, validates current authority, commits protected state
+    and a tamper-evident validation receipt, and issues a scoped, non-bearer capability.
+    Native enforcement points (snapshot commit, checkpoint writers and loaders, mirror
+    role controllers, persistent-memory commit, key release and destination admission)
+    verify that capability and fail closed. Live security state is kept in a continuity
+    store outside the checkpoint rollback boundary, so restoring data never restores
+    obsolete authority. Context. The architecture complements existing snapshot permissions,
+    encryption, consensus and fencing, and distributed checkpointing frameworks. It
+    is informational, defines no wire protocol, and does not claim to recover lost
+    data or to undo external effects.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-checkpoint-restore-authority-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
