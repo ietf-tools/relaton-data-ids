@@ -1,0 +1,109 @@
+---
+schema-version: v1.2.3
+id: draft-das-ppm-dp-release-finality-00
+title:
+- content: 'Noise Computed Is Not Privacy Released: Protected Budget Consumption and
+    Statistical Release Finality for Differentially Private Measurement'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-ppm-dp-release-finality-00
+  type: src
+type: standard
+docid:
+- id: draft-das-ppm-dp-release-finality-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-ppm-dp-release-finality
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-ppm-dp-release-finality
+date:
+- type: published
+  value: '2026-12-18'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent Inventor
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-18'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: '<p>Problem, in plain language: differential privacy (DP) protects people
+    only if every statistic that leaves a system has really been through the approved
+    noise mechanism and has been charged against a privacy budget. In real systems
+    the mathematics can be correct while the release path is not: a raw count can
+    leave through a second DMA or debug path, a caller can restore an older budget
+    and retry, an untrusted driver can resample until it likes the noise, or a result
+    can be sent to a recipient that was never approved. A signed receipt or a log
+    entry saying "budget charged" does not by itself stop any of these. Technical
+    solution: this document describes a release architecture in which the first visibility
+    of a statistical object (an aggregate, telemetry report, gradient, embedding or
+    feature vector) is a separate consequential act. The raw input and noise seed
+    stay in protected memory. A measured perturbation engine writes its result into
+    an isolated, generation-tagged buffer; a protected accountant reserves and durably
+    debits the budget under compare-and-swap; a committed evidence record binds the
+    exact output digest, mechanism profile, privacy unit, cohort, recipient and epochs;
+    and only then does the native release sink (network egress, storage, analytics
+    cache or model ingestion) accept a scoped, non-bearer capability for exactly that
+    output. What is new: DP theory, accountants and enclaves are established and are
+    used as inputs. The contribution is making verified perturbation, committed budget
+    consumption, current authority and sink-local verification of the exact released
+    object inseparable, so that computing noise never becomes permission to release,
+    and a lost acknowledgment never becomes a free fresh sample. Origin and first
+    public disclosure: this architecture is based on the international patent application
+    PCT/IB2026/055615 (the "Mothership" application), filed on 4 June 2026 and first
+    publicly disclosed on 16 July 2026 as WO 2026/150382 on WIPO PATENTSCOPE (https://patentscope.wipo.int/search/en/
+    detail.jsf?docId=WO2026150382). Full machine-readable sources: https://zenodo.org/records/24767451
+    and https://zenodo.org/ records/25321668; full PCT text on TD Commons: https://www.tdcommons.org/dpubs_series/12542/.
+    The patent application is pending; no patent grant is asserted.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-ppm-dp-release-finality-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

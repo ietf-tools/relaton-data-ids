@@ -1,0 +1,64 @@
+---
+schema-version: v1.2.3
+id: draft-das-nmrg-twin-actuation-finality
+title:
+- content: 'Simulated Is Not Current: Live-State Collision Checks and Actuation Finality
+    for Network Digital Twins'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-nmrg-twin-actuation-finality
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: '<p>Problem, in plain language: a network digital twin is a live model
+    of a network that AI and optimization tools use to decide what to change: switch
+    a cell off to save energy, move a route, resize a slice, scale an edge function.
+    The recommendation is computed on a snapshot. By the time it is applied, the real
+    network may have changed: load has risen, a link has flapped, a node has restarted
+    or another controller has acted. A correct recommendation for the snapshot can
+    then be the wrong action for the live network, and nothing at the receiving device
+    checks this. Technical solution: this document describes an actuation boundary
+    for twin-driven changes. Each proposed change is held as a non-effective Candidate
+    Act and bound to its exact target, parameter delta, and a Twin Synchronization
+    State Commitment that records which observations the twin used. Before release,
+    a protected domain checks synchronization-chain continuity and age, compares the
+    assumed state with current protected telemetry under explicit tolerances (worst-
+    case, including measurement and clock uncertainty), checks dependency generations
+    and authority scope, commits evidence and only then issues a scoped, non-bearer
+    capability. The native configuration, routing, scheduler or radio interface verifies
+    it against its own current generation. Divergence beyond tolerance blocks the
+    change and forces replanning; decision and execution records are kept separate,
+    and post-actuation divergence ("bifurcation") suspends dependent actions. What
+    is new: digital twins, telemetry, optimistic concurrency and intent-based automation
+    are established and are used as inputs. The contribution is making the live-state
+    collision result a precondition enforced at the network element that actually
+    applies the change, so that a model prediction never becomes a live fact by default.
+    Origin and first public disclosure: this architecture is based on the international
+    patent application PCT/IB2026/055615 (the "Mothership" application), filed on
+    4 June 2026 and first publicly disclosed on 16 July 2026 as WO 2026/150382 on
+    WIPO PATENTSCOPE (https://patentscope.wipo.int/search/en/ detail.jsf?docId=WO2026150382).
+    Full machine-readable sources: https://zenodo.org/records/24767451 and https://zenodo.org/
+    records/25321668; full PCT text on TD Commons: https://www.tdcommons.org/dpubs_series/12542/.
+    The patent application is pending; no patent grant is asserted.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-nmrg-twin-actuation-finality-00
+    docid:
+    - id: draft-das-nmrg-twin-actuation-finality-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-nmrg-twin-actuation-finality-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

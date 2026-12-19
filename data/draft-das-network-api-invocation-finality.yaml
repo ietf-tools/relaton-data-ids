@@ -1,0 +1,63 @@
+---
+schema-version: v1.2.3
+id: draft-das-network-api-invocation-finality
+title:
+- content: 'Accepted Is Not Applied: Protected Capability Exposure and Invocation
+    Finality for Programmable Network APIs (CAMARA, CAPIF and NEF)'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-network-api-invocation-finality
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: '<p>Problem, in plain language: telecom operators now let outside applications,
+    brokers and AI agents call network APIs: ask for better quality for a video flow,
+    verify a phone number, check a device location, find an edge server or trigger
+    a charge. Today an authenticated call that passes API validation is often treated
+    as permission to change the live network or release subscriber data. But an access
+    token does not prove that this exact effect, for this device and flow, under current
+    consent, purpose, delegation chain, quota and spare capacity, is allowed right
+    now. An HTTP 202 "accepted" also does not prove that anything was applied. Technical
+    solution: this document describes an enforcement layer between the API gateway
+    and the operator function that actually makes the effect real. Each invocation
+    is staged as a non-effective Candidate Act and described by a canonical Network
+    Exposure Intent Descriptor that binds the external request to the exact mapped
+    internal operation and target. A protected domain checks a separate authority
+    object, current consent and purpose, the delegation chain (narrowed, never widened),
+    quota and live capacity with protected emergency headroom; it atomically reserves
+    state, commits a decision record and only then releases a scoped, non-bearer capability.
+    The actual policy, charging, data-release or callback sink verifies it before
+    the effect, and a separate effect record captures what was really applied. What
+    is new: OAuth, DPoP, rich authorization requests, CAPIF and NEF security, and
+    CAMARA consent are used as inputs, not replaced. The contribution is binding current
+    state and committed evidence to the realized network effect at the operator-side
+    sink, with separate decision and outcome records, so that API acceptance never
+    becomes network authority. Origin and first public disclosure: this architecture
+    is based on the international patent application PCT/IB2026/055615 (the "Mothership"
+    application), filed on 4 June 2026 and first publicly disclosed on 16 July 2026
+    as WO 2026/150382 on WIPO PATENTSCOPE (https://patentscope.wipo.int/search/en/
+    detail.jsf?docId=WO2026150382). Full machine-readable sources: https://zenodo.org/records/24767451
+    and https://zenodo.org/ records/25321668; full PCT text on TD Commons: https://www.tdcommons.org/dpubs_series/12542/.
+    The patent application is pending; no patent grant is asserted.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-network-api-invocation-finality-00
+    docid:
+    - id: draft-das-network-api-invocation-finality-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-network-api-invocation-finality-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

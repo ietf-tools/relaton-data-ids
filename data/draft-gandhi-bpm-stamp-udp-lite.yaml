@@ -17,13 +17,15 @@ abstract:
     (STAMP) as defined in RFC 8762 and extended in RFC 8972, over the Lightweight
     User Datagram Protocol (UDP-Lite) for IPv4 and IPv6. Partial checksum coverage
     accommodates timestamp insertion after the checksum computation while protecting
-    the integrity of transport header and IP pseudo-header. This document updates
-    RFC 8762 to permit an explicitly selected UDP- Lite transport with the existing
-    UDP port number rules. This document also updates RFC 8972 for transport-aware
-    session identification, payload length determination, UDP port number reporting
-    in the Location TLV, and replacing the use of the UDP Length field for detecting
-    optional STAMP TLVs. STAMP payload formats and existing UDP-based sessions are
-    unchanged.</p>"
+    the integrity of transport header and IP pseudo-header. This document also defines
+    an optional STAMP TLV for signaling UDP- Lite support, the Session-Reflector's
+    UDP-Lite receive port, and the checksum coverage used in each direction. This
+    document updates RFC 8762 to permit an explicitly selected UDP- Lite transport
+    with the existing UDP port number rules. This document also updates RFC 8972 to
+    specify transport-aware session identification, payload length determination,
+    UDP port number reporting in the Location TLV, detection of optional STAMP TLVs
+    without the UDP Length field, and UDP-Lite authenticated-mode base HMAC processing.
+    STAMP payload formats and existing UDP-based sessions are unchanged.</p>"
   language:
   - en
   script:
@@ -39,6 +41,16 @@ relation:
       primary: true
     formattedref:
       content: draft-gandhi-bpm-stamp-udp-lite-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-gandhi-bpm-stamp-udp-lite-01
+    docid:
+    - id: draft-gandhi-bpm-stamp-udp-lite-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-gandhi-bpm-stamp-udp-lite-01
       format: text/plain
 ext:
   schema-version: v1.0.1

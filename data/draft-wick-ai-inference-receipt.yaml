@@ -1,0 +1,54 @@
+---
+schema-version: v1.2.3
+id: draft-wick-ai-inference-receipt
+title:
+- content: 'Signed Receipts for AI Inference: Receipt, Hash Log and Verification Levels'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-wick-ai-inference-receipt
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: <p>This document specifies a signed receipt for the output of an artificial
+    intelligence (AI) inference service, together with the per-position hash logs
+    that a receipt commits to, the public key set used to verify receipts, an audit
+    export of hash-chained events with signed daily roots, and the verification procedures
+    that operate on these artefacts. A receipt is a small JSON object, signed with
+    Ed25519 over a canonical JSON encoding, that commits to the model weights, the
+    engine build, the input, the decoding parameters and the output of one inference
+    run, and to a digest of the run's per-position hash log. A hash log records, for
+    every position of a run, digests of the engine output at that position, linked
+    by a hash chain. Anyone holding a receipt can check, offline and without contacting
+    the issuer, that the receipt was signed by a trusted key and was not modified.
+    Anyone holding the receipt and its log can check that the log is the one the receipt
+    committed to. Anyone holding the disclosed input and output can check that they
+    are the ones the receipt committed to. Where the inference is bit-exact, an independent
+    re-run of the same request can be compared with the recorded run. The formats
+    in this document are those published by Idemcore as the "Receipt, Log and Hash-Chain
+    Specification" and "Verification Levels", release candidate 1.0.0-rc.1, extended
+    with the "r6-draft" receipt format that the public Idemcore verifier and SDKs
+    accept. This document is published as an Independent Submission so that the formats
+    can be reviewed, implemented and compared with other work on signed statements
+    and transparency.</p>
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-wick-ai-inference-receipt-00
+    docid:
+    - id: draft-wick-ai-inference-receipt-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wick-ai-inference-receipt-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
