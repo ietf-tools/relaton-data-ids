@@ -1,0 +1,108 @@
+---
+schema-version: v1.2.3
+id: draft-das-enterprise-agent-final-action-finality
+title:
+- content: 'From Personal Agent to Enterprise Agent: Protected Final-Action Finality
+    for Using Persistent, Isolated AI Agent Platforms with Enterprise Connectors,
+    Business Agents, Coding Agents and Confidential Runtimes'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-enterprise-agent-final-action-finality
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem, in plain language: AI agent platforms first built for consumers
+    are now being offered to enterprises: the same agent that books a table for a
+    person is asked to change supplier records, release software, issue refunds and
+    answer customers. These agents run inside a persistent, isolated virtual machine
+    with a sealed runtime cell, a separate host-side permission authority that approves
+    outgoing requests, connector workers, and credential mediation so that the model
+    never holds real secrets. Isolation decides which routes exist, and approval decides
+    whether a request may leave. Neither, by itself, guarantees that the exact final
+    action that becomes effective (a database commit, a software release, a refund,
+    a supplier-record change, a disclosure) is the one that was authorized, under
+    authority that is still current. A permitted route can still carry a substituted
+    target, a stale or revoked authority, a replay after a restart or snapshot restore,
+    a retry after a lost acknowledgement, or an effect that travels by an alternate
+    path; and an approved outbound request is not the same thing as an authorized
+    change at the destination. For an enterprise this gap decides whether the agent
+    can be trusted with systems of record: the platform controls its own runtime,
+    but the enterprise owns the authority and the data, and needs proof that only
+    the exact authorized change reached its systems. Enterprise use needs stronger
+    controls than personal use because its changes are binding and often irreversible,
+    authority is split between platform and tenant, many employees, roles and sub-agents
+    act at scale, the damage reaches customers and suppliers, fraud such as fake bank-detail
+    requests targets exactly this path, and auditors and regulators expect evidence
+    of who authorized each exact change. Technical solution: this document specifies
+    how an enterprise can use such a platform with a protected final-action finality
+    profile, without changing the model and without weakening the platform's own controls.
+    Each designated consequential operation is intercepted and held in a Non-Effective
+    State as a Candidate Act with a canonical descriptor. A Protected Enforcement
+    Domain, outside the agent's control, evaluates current task, policy, resource
+    and revocation state, commits protected validation evidence before or atomically
+    with enablement, and only then activates a scoped non-bearer capability bound
+    to the act, its descriptor, the evidence, the protected state, the effectuation
+    boundary, a specific Finality Sink, freshness and scope. The Finality Sink reconstructs
+    the operation actually presented, verifies every binding, consumes the capability
+    atomically, and otherwise keeps the operation non-effective. The profile separates
+    the egress sink (which controls transmission) from the resource sink (which controls
+    the change itself), and covers virtual-machine, micro-VM, process and kernel or
+    hypervisor substrates, with overlay, native, federated, hardware-assisted and
+    confidential-runtime deployments. An enterprise deployment guide covers the split
+    of responsibility between platform and tenant, typical enterprise operations (supplier
+    master data, production releases, refunds, tickets, CRM and HR records, document
+    disclosure), a phased rollout and acceptance tests. Existing sandbox restrictions,
+    user approvals and permission-authority denials remain binding; an approval is
+    an input to authority, never the authority itself. Status: patent-pending concept.
+    Basis and first public disclosure: based on the Mothership application PCT/IB2026/055615
+    and on Indian patent application 202631125689, filed 22 October 2026 (a continuation
+    of Indian application 202631124028), with the related Indian applications 202631126401,
+    filed 23 October 2026 (protected execution finality, independent validation and
+    non-bearer enablement), and 202631127058, filed 25 October 2026 (cross-platform
+    execution finality and protected authority continuity). Sources: the 22 October
+    filing was first disclosed in the Internet-Draft draft- das-sandbox-credential-egress-finality-00
+    (https://datatracker.ietf.org/doc/html/draft-das-sandbox-credential- egress-finality-00),
+    dated 22 October 2026, the same day the application was filed (IETF Datatracker
+    records posting on 23 October 2026), together with draft-das-distributed-agent-authority-finality-
+    00; its full version is published on Zenodo at https://zenodo.org/ records/24554242
+    (26 November 2026, naming 202631125689 and 202631126401; earlier version https://zenodo.org/records/23589576,
+    23 October 2026). Further records: https://zenodo.org/records/24534152 (published
+    25 November 2026) and Technical Disclosure Commons https://www.tdcommons.org/dpubs_series/13426
+    (26 November 2026). The 25 October filing is disclosed in https://zenodo.org/records/23657985
+    (published 27 October 2026). Foundation: the Mothership application PCT/IB2026/055615,
+    filed 4 June 2026 and publicly disclosed 16 July 2026 as WO 2026/150382 (https://patentscope.wipo.int/search/en/
+    detail.jsf?docId=WO2026150382; AI-readable copy: https://zenodo.org/ records/25321668).
+    Related: PCT/IB2026/053385 (WO 2026/115520), filed 7 April 2026, disclosed 4 June
+    2026. Zenodo public disclosure records: Mothership PCT/IB2026/055615 (filed 4
+    June 2026, publicly disclosed 16 July 2026): https://zenodo.org/records/24767451;
+    filing 202631125689 of 22 October 2026, full version (26 November 2026): https://zenodo.org/records/24554242.
+    The document gives 48 edge cases, 36 frequently asked questions, a concept crosswalk
+    to the filing, examiner search aids and keywords, and an AI-generated industry
+    relevance section on how publicly documented agent platforms, first among them
+    persistent personal- agent platforms extending to enterprise use, could apply
+    the profile in their existing infrastructure. That section may contain errors
+    and must be cross-verified against the original public sources and the filings.
+    No affiliation, endorsement, adoption, equivalence or infringement is stated or
+    implied. The related patent applications are pending; no patent has been granted.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-enterprise-agent-final-action-finality-00
+    docid:
+    - id: draft-das-enterprise-agent-final-action-finality-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-enterprise-agent-final-action-finality-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-mcguinness-oauth-id-assertion-framework
 title:
-- content: OAuth Identity Assertion Trust Framework
+- content: OAuth Trust Framework for JWT Authorization Grants
   language:
   - en
   script:
@@ -13,23 +13,13 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Issuer authentication alone does not prove an OAuth authorization server's
-    authority over the subject namespace its identity assertions claim. A federated
-    authorization server can mint an identity assertion naming any email domain; federation
-    membership establishes that the server is a recognized member of an ecosystem,
-    not that the server is entitled to assert about subjects in any particular namespace.
-    Nothing in OAuth today lets a namespace owner declare which authorization servers
-    are authorized to assert identities in its namespace. This document defines an
-    Identity Assertion Trust Framework with two parts. First, an Authority Delegation
-    Model: an abstract pattern (Authority Holder, Delegate, Delegation Artifact, Validator)
-    with independent trust-evaluation categories, a cross-category combination rule,
-    and a lookup-state taxonomy that profiles instantiate. Second, the Identity Assertion
-    Issuer Trust Policy: a JSON policy document that a Resource Authorization Server
-    publishes to declare which trust methods it requires of an Assertion Issuer, including
-    issuer- authentication methods (such as OpenID Federation) and subject- namespace
-    authorization methods defined by separate profiles. The Domain-Authorized Issuer
-    Trust Method is defined separately as one subject-namespace authorization profile
-    usable by this framework.</p>"
+- content: "<p>This document defines how an OAuth authorization server publishes and
+    enforces its requirements for trusting the issuer of a JWT authorization grant.
+    The server advertises the location of a JSON Trust Policy in its metadata and
+    checks the assertion at the token endpoint. This document binds these rules to
+    the Identity Assertion JWT Authorization Grant (ID-JAG), and other grant profiles
+    can define their own bindings. Companion specifications define methods based on
+    OpenID Federation and on authorization by the owner of a DNS domain.</p>"
   language:
   - en
   script:
@@ -45,6 +35,16 @@ relation:
       primary: true
     formattedref:
       content: draft-mcguinness-oauth-id-assertion-framework-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-mcguinness-oauth-id-assertion-framework-01
+    docid:
+    - id: draft-mcguinness-oauth-id-assertion-framework-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-mcguinness-oauth-id-assertion-framework-01
       format: text/plain
 ext:
   schema-version: v1.0.1

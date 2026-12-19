@@ -13,22 +13,11 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document defines the Domain-Authorized Issuer (DAI) Trust Method:
-    a subject_namespace_authorization Trust Method for the OAuth Identity Assertion
-    Trust Framework in which the owner of a subject namespace (typically a DNS domain)
-    publishes a policy listing the OAuth authorization servers it authorizes to assert
-    identities in that namespace. The mechanism uses the DNS-based authority- publication
-    pattern operators already deploy for CAA, MTA-STS, SPF, and DKIM. A Resource Authorization
-    Server uses the published policy to verify that an identity assertion's issuer
-    is authorized for the asserted subject namespace. The lookup defined by this document
-    is verifier-side: given an identity assertion in hand, the Resource Authorization
-    Server locates the Subject Authority's issuer authorization policy. Client-side
-    discovery of which Assertion Issuer to use before an assertion exists is a separate
-    use case and is deferred to future work. This document also defines the Issuer
-    Authorization Policy wire format that the Trust Method consumes. The parent trust
-    framework specification owns the generic Trust Policy document, Trust Method category
-    structure, cross-category combination rule, and Subject Authority Determination
-    concept.</p>"
+- content: "<p>This document defines the Domain-Authorized Issuer (DAI) Trust Method,
+    which extends the OAuth Trust Framework for JWT Authorization Grants. A domain
+    owner lists issuers in DNS or publishes a DNS pointer to an Issuer Authorization
+    Policy served over HTTPS. A Resource Authorization Server uses the policy to check
+    whether an issuer is authorized to assert identities in that domain.</p>"
   language:
   - en
   script:
@@ -44,6 +33,16 @@ relation:
       primary: true
     formattedref:
       content: draft-mcguinness-oauth-domain-authorized-issuer-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-mcguinness-oauth-domain-authorized-issuer-01
+    docid:
+    - id: draft-mcguinness-oauth-domain-authorized-issuer-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-mcguinness-oauth-domain-authorized-issuer-01
       format: text/plain
 ext:
   schema-version: v1.0.1
