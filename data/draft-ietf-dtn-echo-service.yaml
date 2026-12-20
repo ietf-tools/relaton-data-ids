@@ -13,12 +13,14 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies an echo service for Bundle Protocol Version
-    7 (BPv7) networks. An echo service receives bundles at a well-known endpoint and
-    replies to each with a response bundle that returns the payload to the originator.
-    This enables round-trip time measurement and end-to-end connectivity verification
-    in Delay-Tolerant Networks. This document requests IANA allocation of a well-known
-    IPN service number for the echo service.</p>"
+- content: "<p>An echo service receives bundles at a well-known endpoint and replies
+    with a response bundle that returns the payload to the originator, letting operators
+    verify end-to-end connectivity and measure round- trip time in Bundle Protocol
+    Version 7 (BPv7) networks. Echo services are already widely deployed, but existing
+    implementations differ in detail and answer on different service numbers. This
+    document specifies the behavior they share, gives operational and security guidance
+    for deploying an echo service, offers guidance for the ping clients that use it,
+    and requests IANA registration of a well-known ipn service number.</p>"
   language:
   - en
   script:
@@ -34,6 +36,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ietf-dtn-echo-service-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ietf-dtn-echo-service-01
+    docid:
+    - id: draft-ietf-dtn-echo-service-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ietf-dtn-echo-service-01
       format: text/plain
 ext:
   schema-version: v1.0.1

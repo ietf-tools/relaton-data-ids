@@ -1,0 +1,115 @@
+---
+schema-version: v1.2.3
+id: draft-wick-ai-inference-receipt-01
+title:
+- content: 'Signed Receipts for AI Inference: Receipt, Hash Log and Verification Levels'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-wick-ai-inference-receipt-01
+  type: src
+type: standard
+docid:
+- id: draft-wick-ai-inference-receipt-01
+  type: Internet-Draft
+  primary: true
+- id: I-D.wick-ai-inference-receipt
+  type: IETF
+  scope: anchor
+docnumber: I-D.wick-ai-inference-receipt
+date:
+- type: published
+  value: '2026-12-19'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Don
+          language:
+          - en
+        - language:
+          - en
+          initial: D
+        formatted_initials:
+          content: D.
+          language:
+          - en
+      surname:
+        content: Wick
+        language:
+        - en
+      completename:
+        content: Don Wick
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Idemcore (MATEIAM COMPANY LIMITED)
+  role:
+  - type: author
+version:
+- draft: '01'
+revdate: '2026-12-19'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: <p>This document specifies a signed receipt for the output of an artificial
+    intelligence (AI) inference service, together with the per-position hash logs
+    that a receipt commits to, the public key set used to verify receipts, an audit
+    export of hash-chained events with signed daily roots, and the verification procedures
+    that operate on these artefacts. A receipt is a small JSON object, signed with
+    Ed25519 over a canonical JSON encoding, that commits to the model weights, the
+    engine build, the input, the decoding parameters and the output of one inference
+    run, and to a digest of the run's per-position hash log. A hash log records, for
+    every position of a run, digests of the engine output at that position, linked
+    by a hash chain. Anyone holding a receipt can check, offline and without contacting
+    the issuer, that the receipt was signed by a trusted key and was not modified.
+    Anyone holding the receipt and its log can check that the log is the one the receipt
+    committed to. Anyone holding the disclosed input and output can check that they
+    are the ones the receipt committed to. Where the inference is bit-exact, an independent
+    re-run of the same request can be compared with the recorded run. The formats
+    in this document are those published by Idemcore as the "Receipt, Log and Hash-Chain
+    Specification" and "Verification Levels", release candidate 1.0.0-rc.1, extended
+    with the "r6-draft" receipt format that the public Idemcore verifier and SDKs
+    accept. This document is published as an Independent Submission so that the formats
+    can be reviewed, implemented and compared with other work on signed statements
+    and transparency. This revision adds notes on the use of receipts as post-hoc
+    audit records, an informative mapping to SCITT Signed Statements, a test vector
+    appendix, and additional security considerations. It does not change the formats
+    defined in version -00.</p>
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-wick-ai-inference-receipt-00
+    docid:
+    - id: draft-wick-ai-inference-receipt-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wick-ai-inference-receipt-00
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-wick-ai-inference-receipt-01
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

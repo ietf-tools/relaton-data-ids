@@ -1,0 +1,50 @@
+---
+schema-version: v1.2.3
+id: draft-venkateswaran-spring-comparison-ddte-rsvp
+title:
+- content: A Comparison of DDTE and RSVP-TE for SRv6
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-venkateswaran-spring-comparison-ddte-rsvp
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>This document compares two approaches to Traffic Engineering (TE) with
+    bandwidth reservations in Segment Routing over IPv6 (SRv6) networks: Decentralized
+    Disaggregated Traffic Engineering (DDTE), and the Resource Reservation Protocol
+    - Traffic Engineering (RSVP-TE) over Segment Routing (SR). DDTE outperforms RSVP-TE
+    over SR on every point of comparison. In terms of applicability, DDTE supports
+    all of the following cases, and RSVP-TE over SR none of them: host headends; data
+    centers and data center interconnects; nodes running Linux, Cilium, VPP, SONiC,
+    or a custom network operating system; networks that use eBGP as their only routing
+    protocol; and transit nodes that are reused without any change. In terms of control-plane
+    scale and convergence, even when the comparison is restricted to the inner core
+    of the Wide Area Network (WAN), DDTE keeps no state on the transit nodes, whereas
+    RSVP-TE over SR keeps on them the state of every segment list that traverses them,
+    in the order of N^2 sessions for a full mesh of N edge nodes. DDTE also has neither
+    hop-by-hop signaling nor crankback, and it floods no reservation state in the
+    Interior Gateway Protocol (IGP). In terms of operations, the two approaches are
+    equal: DDTE reuses the well-known operational model of a full mesh of auto-bandwidth
+    policies.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-venkateswaran-spring-comparison-ddte-rsvp-00
+    docid:
+    - id: draft-venkateswaran-spring-comparison-ddte-rsvp-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-venkateswaran-spring-comparison-ddte-rsvp-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

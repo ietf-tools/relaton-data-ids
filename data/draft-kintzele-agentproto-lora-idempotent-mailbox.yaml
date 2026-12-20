@@ -15,20 +15,22 @@ docid:
   primary: true
 abstract:
 - content: "<p>This document specifies a deterministic, fail-closed agent mailbox
-    retry and receipt recovery protocol (MBX-RECEIPT-v1, compact wire receipt MB1,
-    and signed key-revocation tombstone MR1) for autonomous agents and human-to-agent
-    terminals operating over ultra-low- bandwidth, high-packet-loss, air-gapped radio
-    links (such as 915 MHz ISM LoRa / Meshtastic LongFast with a strict &lt;= 200-byte
-    payload MTU) without Internet or DNS availability. Although the compact wire encoding
-    targets sub-200-byte RF links, the underlying ownership- fenced claim, reconciliation,
-    and receipt-recovery model is transport-independent. The gateway atomically claims
-    each operation durably (IN_FLIGHT) before invoking the execution handler. A later
-    copy of the same request returns one of seven signed statuses: EXECUTED_ONCE,
-    REFUSED, OUTCOME_UNKNOWN, IN_PROGRESS, EFFECT_UNCONFIRMED, OWNER_LIVENESS_UNDETERMINED,
-    or RECONCILED_CONFIRMED. Directly observed single execution (EXECUTED_ONCE) is
-    separated from post- crash state convergence (RECONCILED_CONFIRMED), outcome-receipt
-    retrieval is separated from new-execution authorization, and when the executor
-    cannot observe the endpoint, the receipt makes no claim about the physical device.</p>"
+    request, retry, and receipt recovery protocol (MBX-RECEIPT-v1 JSON plus single-frame
+    compact binary wire formats MQ1 for signed requests, MB1 for signed receipts,
+    and MR1 for key-revocation tombstones) for autonomous agents and human-to-agent
+    terminals operating over ultra-low-bandwidth, high-packet-loss, Internet- isolated,
+    non-routable radio links (such as 915 MHz ISM LoRa / Meshtastic LongFast with
+    a strict &lt;= 200-byte payload MTU) without Internet or DNS availability. Although
+    the compact wire encodings target sub-200-byte RF links, the underlying ownership-fenced
+    claim, reconciliation, and receipt-recovery model is transport-independent. The
+    gateway atomically claims each operation durably (IN_FLIGHT) before invoking the
+    execution handler. A later copy of the same request returns one of seven signed
+    statuses: EXECUTED_ONCE, REFUSED, OUTCOME_UNKNOWN, IN_PROGRESS, EFFECT_UNCONFIRMED,
+    OWNER_LIVENESS_UNDETERMINED, or RECONCILED_CONFIRMED. Directly observed single
+    execution (EXECUTED_ONCE) is separated from post- crash state convergence (RECONCILED_CONFIRMED),
+    outcome-receipt retrieval is separated from new-execution authorization, and when
+    the executor cannot observe the endpoint, the receipt makes no claim about the
+    physical device.</p>"
   language:
   - en
   script:
@@ -54,6 +56,16 @@ relation:
       primary: true
     formattedref:
       content: draft-kintzele-agentproto-lora-idempotent-mailbox-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kintzele-agentproto-lora-idempotent-mailbox-02
+    docid:
+    - id: draft-kintzele-agentproto-lora-idempotent-mailbox-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kintzele-agentproto-lora-idempotent-mailbox-02
       format: text/plain
 ext:
   schema-version: v1.0.1
