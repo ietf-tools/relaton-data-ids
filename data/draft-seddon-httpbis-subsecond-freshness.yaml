@@ -1,0 +1,43 @@
+---
+schema-version: v1.2.3
+id: draft-seddon-httpbis-subsecond-freshness
+title:
+- content: Millisecond Resolution for HTTP Durations
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-seddon-httpbis-subsecond-freshness
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>HTTP expresses freshness lifetimes and response age in whole seconds.
+    An origin server can ask for a response to be reused for zero seconds or for one
+    second, with nothing in between, and a cache cannot report a fraction of a second
+    of age to the next cache. Some resources, such as live video playlists, have a
+    useful lifetime between those values. This document defines millisecond companions
+    for the cache directives that carry a duration, for the Age response header field
+    and for the ttl parameter of Cache-Status. It also defines companions for the
+    Retry-After header field and the wait preference. Each companion is sent together
+    with its whole-second counterpart, so that implementations which do not support
+    this specification continue to operate as they do today.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-seddon-httpbis-subsecond-freshness-00
+    docid:
+    - id: draft-seddon-httpbis-subsecond-freshness-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-seddon-httpbis-subsecond-freshness-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

@@ -1,0 +1,46 @@
+---
+schema-version: v1.2.3
+id: draft-gravit-agent-key-compromise
+title:
+- content: Key Compromise Recovery for Agent Delegation Credentials
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-gravit-agent-key-compromise
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>An AI agent that acts in another organisation does so under a mandate
+    given by an issuer, and the issuer can suspend, resume or revoke that mandate
+    with signed events. If a signing key of the issuer is compromised, its holder
+    can sign a resumption and lift the very suspension raised because of the compromise;
+    and if the key is then revoked in a registry that records revocation without a
+    time, every event it ever signed disappears, so that legitimate suspensions and
+    revocations are lost as well. This document specifies three rules that close both
+    cases without trusting the signer's clock: suspensions and revocations signed
+    by a revoked key keep counting; a trust root, acting by threshold, can withdraw
+    a single forged event; and a suspension that names a compromise is lifted only
+    by a key the trust root registered after it. It describes the recovery procedure
+    for an issuer, the edge cases including two compromises, and test vectors reproduced
+    by four implementations.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-gravit-agent-key-compromise-00
+    docid:
+    - id: draft-gravit-agent-key-compromise-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-gravit-agent-key-compromise-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
