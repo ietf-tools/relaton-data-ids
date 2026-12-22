@@ -19,9 +19,14 @@ abstract:
     this document proposes three capabilities for dialog metadata: a reference to
     the authorization state a request relies on, verification status that distinguishes
     denial, stale evidence and unavailable verification, and attribution of the decision
-    reported in a checkpoint response. These capabilities support existing authorization
-    mechanisms; this document defines no authorization or freshness mechanism and
-    no audit format.</p>"
+    reported in a checkpoint response. Revision -03 clarifies four distinct properties
+    that earlier revisions left entangled — holder continuity, request continuity,
+    evidence-object continuity, and authority-state freshness — and records evidence-verification
+    outcomes (including verified, unverified, and unverifiable) strictly separately
+    from authorization validity and from application decisions. These capabilities
+    support existing authorization mechanisms; this document defines no authorization
+    or freshness mechanism, no receipt or audit format, and no application decision
+    policy.</p>"
   language:
   - en
   script:
@@ -57,6 +62,16 @@ relation:
       primary: true
     formattedref:
       content: draft-garg-agentproto-authorization-freshness-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-garg-agentproto-authorization-freshness-03
+    docid:
+    - id: draft-garg-agentproto-authorization-freshness-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-garg-agentproto-authorization-freshness-03
       format: text/plain
 ext:
   schema-version: v1.0.1

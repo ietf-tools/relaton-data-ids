@@ -14,14 +14,13 @@ docid:
   primary: true
 abstract:
 - content: "<p>This document defines the Session Identifier Option (SIO), a TCP and
-    UDP option that carries an opaque, deployment-defined identifier in the transport
-    header. LOCAL-ID publishes the sender's identifier and PEER-ID carries the peer's,
-    so stateful forwarding functions in either direction, such as load balancers,
-    source NAT nodes, and private-link network elements, can locate the endpoint that
-    holds a flow's state and reduce or eliminate per-flow state. The identifier is
-    0 to 8 octets (2 by default), and the option is 2 + N octets long (4 + N with
-    the experimental Kind); retransmission mode carries it only on handshakes and
-    timeout retransmissions. Endpoints that do not support the SIO behave as if it
+    UDP option that carries an opaque, deployment-defined identifier in the TCP header
+    or the UDP surplus area. LOCAL-ID publishes the sender's identifier and PEER-ID
+    carries the peer's, so stateful forwarding functions in either direction, such
+    as load balancers, SNAT gateways, and private-link network elements, can locate
+    the endpoint that holds a flow's state and reduce or eliminate per-flow state.
+    The option is compact and saves header space; retransmission mode limits SIO carriage
+    on established traffic. Endpoints that do not support the SIO behave as if it
     were absent.</p>"
   language:
   - en
@@ -88,6 +87,16 @@ relation:
       primary: true
     formattedref:
       content: draft-cmcc-tcp-sro-05
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-cmcc-tcp-sro-06
+    docid:
+    - id: draft-cmcc-tcp-sro-06
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-cmcc-tcp-sro-06
       format: text/plain
 ext:
   schema-version: v1.0.1
