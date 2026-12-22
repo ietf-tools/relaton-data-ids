@@ -14,15 +14,16 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies a framework that uses operational and telemetry
-    information collected by In Situ Operations, Administration, and Maintenance (IOAM)
-    to support the monitoring and parameter adjustment of an L4S Dual-Queue Coupled
-    AQM within a single limited domain. IOAM Direct Export reports path and node information,
-    such as hop-by-hop delay and queue depth, to an IOAM Control Center (IOAM-C).
-    The IOAM-C correlates this information and may adjust operator-configurable AQM
-    target or threshold parameters within configured bounds. This document does not
-    modify the L4S ECN protocol, the IOAM data formats, or the packet forwarding behavior
-    defined by the referenced specifications.</p>"
+- content: "<p>This document specifies a framework for using In Situ Operations, Administration,
+    and Maintenance (IOAM) to monitor an L4S deployment and support bounded management
+    of Dual-Queue Coupled Active Queue Management (AQM) parameters within a single
+    limited domain. IOAM Direct Export provides observations that an IOAM Control
+    Center correlates with queue statistics and configuration information. The framework
+    defines the measurement context, conditions for using observations, and safeguards
+    for operator-authorized target and threshold updates. It preserves the L4S ECN
+    protocol, IOAM data formats, and the forwarding and AQM requirements of the referenced
+    specifications. The parameter-selection algorithm and management protocol encoding
+    are outside its scope.</p>"
   language:
   - en
   script:
@@ -58,6 +59,16 @@ relation:
       primary: true
     formattedref:
       content: draft-quan-l4s-ioam-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-quan-l4s-ioam-03
+    docid:
+    - id: draft-quan-l4s-ioam-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-quan-l4s-ioam-03
       format: text/plain
 ext:
   schema-version: v1.0.1

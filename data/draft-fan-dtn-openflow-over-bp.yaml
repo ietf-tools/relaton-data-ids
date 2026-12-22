@@ -21,8 +21,10 @@ abstract:
     based on DTN Endpoint Identifiers (EIDs). This document further discusses conditions
     that may occur on intermittently connected or high-latency links, including fragmentation,
     duplicate delivery, out-of-order arrival, and expiration, and defines corresponding
-    message handling rules. These rules enable the transmission of OpenFlow messages
-    across DTN without modifying the semantics of the OpenFlow protocol.</p>"
+    message handling rules. The proposed method preserves the native wire format of
+    individual OpenFlow messages without introducing additional application-layer
+    encapsulation headers. It does not emulate a persistent OpenFlow control channel
+    or guarantee in-order delivery of control messages.</p>"
   language:
   - en
   script:
@@ -48,6 +50,16 @@ relation:
       primary: true
     formattedref:
       content: draft-fan-dtn-openflow-over-bp-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-fan-dtn-openflow-over-bp-02
+    docid:
+    - id: draft-fan-dtn-openflow-over-bp-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-fan-dtn-openflow-over-bp-02
       format: text/plain
 ext:
   schema-version: v1.0.1

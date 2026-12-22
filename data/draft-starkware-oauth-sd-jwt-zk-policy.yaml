@@ -1,0 +1,49 @@
+---
+schema-version: v1.2.3
+id: draft-starkware-oauth-sd-jwt-zk-policy
+title:
+- content: 'Zero-Knowledge Policy Predicates for SD-JWT: Enforcing Hidden Delegation
+    Constraints'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-starkware-oauth-sd-jwt-zk-policy
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Selective Disclosure for JWTs (SD-JWT, RFC 9901) lets a Holder hide
+    claims from a Verifier, but a hidden claim cannot be enforced. When an SD-JWT
+    carries constraints that a Delegate Holder must obey (spending limits, allowed
+    counterparties, delivery windows), the Verifier either sees the constraints or
+    cannot check them. This document defines a way to commit to a hierarchy of policy
+    constraints inside an SD-JWT or a Delegate SD-JWT and to prove in zero knowledge
+    that a presentation satisfies every committed constraint, without disclosing the
+    constraints. It defines the zk_policy and zk_proof claims, a Canonical ZK Disclosure
+    Profile, a padded Merkle constraint commitment with tagged padding leaves, a versioned
+    predicate vocabulary, a Merkleized profile of the Token Status List, a canonical
+    public-input transcript, and IANA registries for predicates and proof-system profiles.
+    The design targets transparent, publicly verifiable proof systems whose soundness
+    rests only on collision- resistant hashing, such as STARKs and Ligero-based systems.
+    It works on existing RFC 9901 credentials and does not require re-issuance in
+    a new credential format.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-starkware-oauth-sd-jwt-zk-policy-00
+    docid:
+    - id: draft-starkware-oauth-sd-jwt-zk-policy-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-starkware-oauth-sd-jwt-zk-policy-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
