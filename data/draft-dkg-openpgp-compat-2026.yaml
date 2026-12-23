@@ -16,11 +16,13 @@ abstract:
 - content: <p>This document describes the "Compat 2026" OpenPGP certificate profile.
     At the end of 2026, significant doubts arose about the expected strength of some
     OpenPGP public key algorithms, in particular 256-bit elliptic curves. This profile
-    is intended for use in environments that need widespread backward compatibility,
-    but want a stronger security margin than 256-bit elliptic curves. For those without
-    strong backward compatibility needs, use RFC9980. For backward compatibility,
-    this document recommends using OpenPGP version 4 keys with the NIST P-384 elliptic
-    curve.</p>
+    is intended for use in environments that need widespread compatibility with peers
+    who have not updated their tooling, but want a stronger security margin than 256-bit
+    elliptic curves. For those without these strong backward compatibility needs,
+    use RFC9980. For backward compatibility, this document recommends using OpenPGP
+    version 4 keys with the NIST P-384 elliptic curve, with an additional post-quantum/traditional
+    hybrid (PQ/T) encryption-capable key that can be used by peers who have updated
+    already.</p>
   language:
   - en
   script:
@@ -36,6 +38,16 @@ relation:
       primary: true
     formattedref:
       content: draft-dkg-openpgp-compat-2026-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-dkg-openpgp-compat-2026-01
+    docid:
+    - id: draft-dkg-openpgp-compat-2026-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-dkg-openpgp-compat-2026-01
       format: text/plain
 ext:
   schema-version: v1.0.1
