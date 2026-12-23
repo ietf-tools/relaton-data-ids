@@ -1,0 +1,110 @@
+---
+schema-version: v1.2.3
+id: draft-morrison-identity-attributed-commits-08
+title:
+- content: Identity-Attributed Commit and Review Trailers
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-morrison-identity-attributed-commits-08
+  type: src
+type: standard
+docid:
+- id: draft-morrison-identity-attributed-commits-08
+  type: Internet-Draft
+  primary: true
+- id: I-D.morrison-identity-attributed-commits
+  type: IETF
+  scope: anchor
+docnumber: I-D.morrison-identity-attributed-commits
+date:
+- type: published
+  value: '2026-12-23'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Blake
+          language:
+          - en
+        - language:
+          - en
+          initial: B
+        formatted_initials:
+          content: B.
+          language:
+          - en
+      surname:
+        content: Morrison
+        language:
+        - en
+      completename:
+        content: Blake Morrison
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Alter Meridian Pty Ltd
+  role:
+  - type: author
+version:
+- draft: '08'
+revdate: '2026-12-23'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document defines a trailer grammar that attributes git commits
+    and peer reviews to ~handle identities. Handles are those of the MCP DNS discovery
+    draft and fall into three tiers. Acted-By names the person or organisation that
+    answers for a commit, Executed-By names an automated bot and Drafted-With names
+    an AI instrument. A conformant parser rejects a handle in the slot of another
+    tier. A commit signature uses Ed25519 over the commit's patch identifier, the
+    value git patch-id derives from the change the commit makes. A commit that carries
+    the same change therefore keeps a verifying signature across rebase, cherry-pick
+    and message amendment. A merge commit carries no signature, and a squash is a
+    new change signed by whoever performed it. A review names its reviewer in Reviewed-By,
+    with optional trailers for the stance, the reviewed content and any witnesses.
+    One Ed25519 signature covers the reviewer's role, the stance and the target together,
+    and changing any of them after signing fails verification. Reviews apply to commits,
+    manuscripts and any other artefact that can be hashed, and they verify without
+    the publisher. A reviewer can sign under a handle whose holder is concealed. A
+    further trailer states whom a commit or review is about, or that it concerns no
+    person. A verifier resolves the signing key as the did:alter method draft specifies,
+    from the zone that hosts the handle. It needs no central authority and no service
+    run by a platform.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-morrison-identity-attributed-commits-07
+    docid:
+    - id: draft-morrison-identity-attributed-commits-07
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-identity-attributed-commits-07
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-morrison-identity-attributed-commits-08
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

@@ -17,15 +17,17 @@ abstract:
     can be out of contact with the party that issues authority for anything from about
     2.6 seconds to about two weeks, and learns of no revocation in that time. This
     document profiles the Command Authority Envelope of the operational-technology
-    command authority profile for that case. Two implementations have to agree on
-    how an enforcement point decides, from a signed revocation status and a monotonic
-    counter, that revocation status has gone silent past a declared budget, and on
-    what a grant written in advance, a contingency grant, permits during that silence.
-    The profile adds one grant field and one declared bound, a second revocation latency
-    budget for the grants that field marks. It also states how expiry and maximum
-    age are checked against a declared clock uncertainty, which way an unknown revocation
-    check fails for each action class, and how a human approval signed before a command
-    departs stays bound to one action.</p>"
+    command authority profile for that case. The enforcement point decides from a
+    signed revocation status and a monotonic counter that the status has gone silent
+    past a declared budget, and two implementations have to decide it alike. They
+    also have to agree on what a grant written in advance permits during that silence.
+    This document calls such a grant a contingency grant. The profile adds one grant
+    field and one declared bound, a second revocation latency budget for the grants
+    that field marks. It also states how expiry and maximum age are checked against
+    a declared clock uncertainty and in what direction an unknown revocation check
+    fails for each action class. A human approval signed before a command departs
+    stays bound to one action. An action of the highest risk class is refused wherever
+    a challenge from the enforcement point cannot be answered in time.</p>"
   language:
   - en
   script:
@@ -51,6 +53,16 @@ relation:
       primary: true
     formattedref:
       content: draft-morrison-command-authority-long-delay-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-morrison-command-authority-long-delay-02
+    docid:
+    - id: draft-morrison-command-authority-long-delay-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-command-authority-long-delay-02
       format: text/plain
 ext:
   schema-version: v1.0.1

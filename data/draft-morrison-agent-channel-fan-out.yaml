@@ -2,8 +2,8 @@
 schema-version: v1.2.3
 id: draft-morrison-agent-channel-fan-out
 title:
-- content: An Agent-Channel Frame for Identity-Keyed Fan-Out Delivery to Concurrent
-    Sessions
+- content: 'Identity-Keyed Coordination of Concurrent Agent Sessions: Signed Fan-Out
+    Frames and Armed Waits'
   language:
   - en
   script:
@@ -14,15 +14,25 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This memo specifies a message envelope, a recipient-scope grammar and
-    a subscribe-filter grammar for delivering short structured messages to the concurrent
-    sessions of one identity. A sender names a set of recipients by identity shape,
+- content: "<p>This memo specifies how the concurrent sessions of one identity exchange
+    short structured messages. A sender names a set of recipients by identity shape,
     such as all sessions of one handle or all sessions whose instrument identifier
     has a given prefix, and a delivery server expands that set against live subscriptions
-    at delivery time. Frames are emitted over a per-handle Server-Sent Events stream.
-    The envelope carries a kind discriminator whose set of values is open. The memo
-    defines three kinds, and other documents may define more. The memo specifies the
-    wire elements only; frame retention is out of scope.</p>"
+    at delivery time. Every message is signed. A receiver verifies the signature against
+    a key it obtains from a source the delivery server cannot substitute, and discards
+    a message that fails. Payloads are sealed to a per-handle key that the delivery
+    server does not hold. Messages travel over a per-handle Server-Sent Events stream
+    and carry a kind discriminator whose set of values is open. The memo defines seven
+    kinds. A turn-based agent session can be re-entered by an incoming message without
+    becoming a network-addressable endpoint. At the end of a turn it suspends onto
+    a local projection of the messages delivered to its handle, and an observer on
+    its own host re-enters it when a message of a wake class arrives or a bounded
+    window closes. A question routed to an absent principal that goes unanswered is
+    held open, and the session never acts on silence. The memo relies on the coordination
+    posture of draft-morrison-substrate-observation, in which sessions deconflict
+    by observing what their peers' normal operation leaves behind and safety rests
+    on commit-time mechanisms. Announcements are therefore ambient. The memo replaces
+    draft- morrison-substrate-wake. Frame retention is out of scope.</p>"
   language:
   - en
   script:
@@ -108,6 +118,16 @@ relation:
       primary: true
     formattedref:
       content: draft-morrison-agent-channel-fan-out-07
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-morrison-agent-channel-fan-out-08
+    docid:
+    - id: draft-morrison-agent-channel-fan-out-08
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-agent-channel-fan-out-08
       format: text/plain
 ext:
   schema-version: v1.0.1

@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-zhao-scitt-state-comparison-binding
 title:
-- content: State-Comparison Binding for Action Records
+- content: State-Comparison Binding for Agent Action Records
   language:
   - en
   script:
@@ -13,15 +13,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: <p>An action record can say which controlled state was in force when an
-    artefact was produced. It usually cannot say _which state the record was compared
-    against_, so the question "is the state that was in force still the state now?"
-    has to be answered by asking the producer at verification time. This document
-    defines one field, compared_state, and four processing rules, so that a verifier
-    can decide the state question from the record alone, and so that a later comparison
-    is expressible as a new sealed revision rather than an edit. This is a field definition,
-    not a framework. It adds nothing to the envelope, the lifecycle, or the absence
-    taxonomy of the profiles it references.</p>
+- content: '<p>Records of agent action increasingly carry a state commitment: the
+    revision of the controlled procedure under which an action was taken. That commitment
+    is anchored at the time of the action, which leaves a question that arises later,
+    in audit. Between production and verification the controlled state may have moved,
+    and a verifier holding only the record cannot distinguish "the state never moved"
+    from "the state moved and nobody looked". This document defines a compared_state
+    member that names, inside the digest-covered payload, which state a check was
+    measured against, together with four processing rules and a vector mapping. Revision
+    -01 added a section on the relationship between this present-state comparison
+    and point-in-time questions about the same log, so that a bound is not mistaken
+    for an answer. Revision -02 corrects the citations of three companion drafts,
+    which were carried with wrong author initials and paraphrased titles, and adds
+    cross-references to the four documents in the same series.</p>'
   language:
   - en
   script:
@@ -37,6 +41,26 @@ relation:
       primary: true
     formattedref:
       content: draft-zhao-scitt-state-comparison-binding-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-zhao-scitt-state-comparison-binding-01
+    docid:
+    - id: draft-zhao-scitt-state-comparison-binding-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhao-scitt-state-comparison-binding-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-zhao-scitt-state-comparison-binding-02
+    docid:
+    - id: draft-zhao-scitt-state-comparison-binding-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhao-scitt-state-comparison-binding-02
       format: text/plain
 ext:
   schema-version: v1.0.1

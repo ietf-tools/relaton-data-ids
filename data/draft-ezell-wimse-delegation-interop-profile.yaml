@@ -14,19 +14,18 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Workload Identity in Multi System Environments (WIMSE) and related
-    OAuth specifications define cryptographic primitives for workload authentication,
-    attenuated delegation chains, cross-domain mandates, and authorization audit records.
-    However, enterprise deployments spanning heterogeneous agent runtimes, Model Context
-    Protocol (MCP) servers, Agent-to-Agent (A2A) connectors, and API gateways require
-    consistent rules for combining these primitives at runtime execution boundaries.
-    This document specifies an operational interoperability profile for cross-runtime
-    agentic delegation over HTTP-based transports. It defines strict trust-anchor
-    separation between workload identity providers and grant-signing authorities,
-    per-hop cryptographic verification and monotonic attenuation rules, fail-closed
-    verification under bounded revocation-cache staleness, versioned HTTP transport
-    bindings for MCP and A2A, provisional execution-provenance correlation, and a
-    deterministic negative conformance test matrix.</p>"
+- content: "<p>Autonomous and semi-autonomous AI agent workflows increasingly span
+    multiple execution runtimes, tool servers, and trust boundaries. Delegation across
+    these hops introduces security and operational hazards when identity, scope attenuation,
+    proof-of-possession, replay protection, revocation state, and execution provenance
+    are enforced inconsistently or interpreted differently by inline policy gates
+    and downstream audit systems. This document defines a concrete, deterministic
+    HTTP and JSON interoperability profile for cross-runtime agentic delegation and
+    execution provenance over Workload Identity in Multi-System Environments (WIMSE)
+    and OAuth 2.0 / DPoP mechanisms. It establishes canonical claim and header conventions,
+    fail-closed verification rules, single-use grant lifecycle state handling (including
+    lost- response retry ambiguity), structured audit record correlation, and a baseline
+    conformance test matrix.</p>"
   language:
   - en
   script:
@@ -42,6 +41,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ezell-wimse-delegation-interop-profile-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ezell-wimse-delegation-interop-profile-01
+    docid:
+    - id: draft-ezell-wimse-delegation-interop-profile-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ezell-wimse-delegation-interop-profile-01
       format: text/plain
 ext:
   schema-version: v1.0.1
