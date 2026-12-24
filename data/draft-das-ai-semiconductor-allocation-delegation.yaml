@@ -1,0 +1,92 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-allocation-delegation
+title:
+- content: 'AI Semiconductor Resource Governance: Exclusive Allocation Accounting
+    and Hierarchical Delegation'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-allocation-delegation
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem space and application context. A shared allocation that concurrent
+    evaluators can independently spend is not a conserved authority budget. Where
+    several components draw on a shared allowance for authority to cause physical
+    effect, an over-issue is not a performance problem but a protection failure: exposure
+    occurs that nothing accounted for. The difficulty compounds under delegation,
+    where a parent hands allowance to children that may fail without reporting, and
+    under concurrency, where several admissions are evaluated in the same opportunity
+    against the same remainder. Existing approaches and limitations. Credit-based
+    flow control, rate limits, quotas and token buckets are long established and work
+    well for throughput. These mechanisms address different quantities and do not
+    universally impose the specific conservation and qualified- closure invariant
+    considered here. For example, an authorization scope need not represent a finite
+    consumable quantity; timeout-based reclamation can also be inappropriate when
+    outstanding delegated effects remain unresolved. A timeout is a guess about a
+    component that is not answering, and where the silent component or a device it
+    drives is still acting, reclaiming its allowance authorises the same exposure
+    twice. Technical solution and contribution. It specifies allocation accounting
+    for authority to cause effect. The accounting is stated as an invariant that holds
+    at every observable instant, F + A = B with 0 &lt;= F &lt;= B, where F is free
+    allocation, A accounts for assigned allocation and B is the configured budget,
+    checkable against the corresponding protected ledger and its assumptions. Allocation
+    units are abstract bounded exposure units, not implicitly joules, operations or
+    bytes, and a manifest defines what physical effects fit one. Where a scalar is
+    insufficient, separate balances are kept per coordinate -- execution steps, read
+    bytes, private-write bytes, fabric transfer, tail events -- and admission debits
+    every requested coordinate atomically or fails without debiting any. Concurrent
+    admission is made safe by evaluating eligibility against prefix costs in a fixed
+    priority order rather than against independent copies of the remainder, with admission
+    width bounded by physical record-write capacity. For delegation, a parent charges
+    itself before issuing a grant, records the grant against the child identity and
+    incarnation, and accepts a closure report only if its quantities are non-negative
+    and sum exactly to the grant. Where a child cannot report, the allocation remains
+    unresolved and is not reassigned. Relevance to IETF work. The Web Authorization
+    Protocol (OAuth) and Authentication and Authorization for Constrained Environments
+    (ACE) working groups provide established models of scoped delegation and authorization-server/resource-server
+    separation (RFC 6749 and RFC 9200). The earlier Grant Negotiation and Authorization
+    Protocol (GNAP) working group, now concluded, provides further fine-grained delegation
+    context. The contribution here is a complementary accounting question: can a finite
+    authority to cause effects be conserved across concurrent resource servers and
+    delegated children, with a grant counted exactly once and returned only on qualified
+    closure? Supply Chain Integrity, Transparency, and Trust (SCITT) work provides
+    a useful transparency context for independently checkable grant and closure statements,
+    although a transparency receipt alone does not establish conservation. Remote
+    ATtestation ProcedureS (RATS) work provides an appraisal context for trustworthy
+    claims about the component maintaining a ledger. CBOR and COSE work provides relevant
+    encoding and authentication building blocks for multi-coordinate closure reports
+    with exact quantities. The draft defines the conservation semantics and failure
+    behavior, not a new wire protocol. Disclosure and document status. Part 3 of a
+    nine-part independent informational research series, by Sangam Kumar Das (also
+    published as Sangam Das), based on embodiment SC01 associated with Indian provisional
+    patent application 202631153174 (applicant-reported). The author confirms that
+    the first public disclosure of this specific SC01 subject matter was 20 December
+    2026: Zenodo record 25451387 (https://zenodo.org/records/25451387). The wider
+    November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-allocation-delegation-00
+    docid:
+    - id: draft-das-ai-semiconductor-allocation-delegation-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-allocation-delegation-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

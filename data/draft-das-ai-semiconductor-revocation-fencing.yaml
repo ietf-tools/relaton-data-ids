@@ -1,0 +1,89 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-revocation-fencing
+title:
+- content: 'AI Semiconductor Resilience: Receiver-Effective Revocation, Fencing and
+    Bounded Pre-Cut Exposure'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-revocation-fencing
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: '<p>Problem space and application context. Revocation may be initiated
+    at a sender or central authority while the actual effects occur elsewhere. An
+    authority is told to revoke; a token is listed; the request returns success. What
+    is rarely specified is the instant at which the revocation takes effect at the
+    component actually doing the work, and what becomes of operations that component
+    accepted before that instant. Meanwhile a receiver may be holding a queued grant
+    and a ready signal, and the two events race. The question "was it revoked?" has
+    no useful answer in that race. Existing approaches and limitations. Token revocation
+    endpoints describe exchanges with an authorization server; local resource enforcement
+    also depends on the resource-server implementation and deployment. Short lifetimes
+    and introspection before use reduce the exposure window without defining it. Practice
+    then diverges: some implementations abort work in progress, some complete it,
+    some complete it and report success. In hardware the same gap appears as a fence
+    that is asserted but not qualified at every local accepting edge, or a fence that
+    queues behind ordinary traffic so that congestion silently becomes a security
+    property. Technical solution and contribution. It defines revocation from the
+    receiver''s side, in three rules. A fence becomes effective at a defined receiving-edge
+    cut, not at transmission, and in a same-clock design it is a timing obligation
+    at every governed edge, expressed as a conjunction so it cannot be reordered away.
+    Where a fence and a readiness event coincide, the fence wins. An operation accepted
+    before the cut remains an obligation and is not cancelled: armed but unstarted
+    permits are discarded, held private results are discarded, accepted work is not.
+    The document specifies the cross-clock and cross-die cases -- retained stable-payload
+    mailboxes and asynchronous FIFOs, independent fence delivery that cannot queue
+    behind permit delivery, acknowledgement only after the corresponding cut, and
+    retry of the same retained transaction rather than a fresh identity. It derives
+    a conditional worst-case bound on pre-cut exposure from the outstanding-slot count,
+    effect envelopes and bounded delivery and service assumptions. If those assumptions
+    fail, the bound cannot be asserted. It also states that a reset is not closure.
+    Relevance to IETF work. The Web Authorization Protocol (OAuth) working group and
+    token revocation (RFC 7009) provide the established authorization-server revocation
+    context. The Authentication and Authorization for Constrained Environments (ACE)
+    working group likewise addresses resource authorization in constrained deployments.
+    This draft raises a complementary question for queued or delegated effects: how
+    can a remote party distinguish revocation requested, revocation received, and
+    revocation effective at the actual receiver accepting edge? Remote ATtestation
+    ProcedureS (RATS) provides an evidence-appraisal context for distinguishing claim
+    freshness from a receiver-qualified cut and a bound on residual exposure. Supply
+    Chain Integrity, Transparency, and Trust (SCITT) provides a transparency analogy
+    for verifiable cut acknowledgements and retained obligations. CBOR and COSE offer
+    relevant encoding and integrity- protection mechanisms for cut acknowledgements
+    and fence messages; they do not by themselves guarantee timely delivery or local
+    enforcement. A proposed protocol profile would need to preserve independent deliverability,
+    order acknowledgements after local effect, and explicitly qualify whether a finite
+    pre-cut exposure bound is available. Disclosure and document status. Part 4 of
+    a nine-part independent informational research series, by Sangam Kumar Das (also
+    published as Sangam Das), based on embodiment SC01 associated with Indian provisional
+    patent application 202631153174 (applicant-reported). The author confirms that
+    the first public disclosure of this specific SC01 subject matter was 20 December
+    2026: Zenodo record 25451387 (https://zenodo.org/records/25451387). The wider
+    November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-revocation-fencing-00
+    docid:
+    - id: draft-das-ai-semiconductor-revocation-fencing-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-revocation-fencing-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

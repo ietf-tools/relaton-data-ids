@@ -1,0 +1,87 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-conformance
+title:
+- content: 'AI Semiconductor Conformance: Assertions, Instrumentation, Negative Testing
+    and Evidence Grading'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-conformance
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem space and application context. An execution-governance mechanism
+    in silicon fails silently. A permit that was never charged, an acceptance against
+    a stale generation, an obligation settled by a report matching the wrong record:
+    none announces itself, and the system continues faster than before with the property
+    everyone believed in gone. If the relevant accepting and settlement edges cannot
+    be observed or independently verified, conformance cannot be established from
+    an external test alone. Existing approaches and limitations. Functional hardware
+    verification and security evaluation can provide different classes of evidence.
+    A claim must state whether a property was proved, simulated, emulated, synthesized,
+    measured on silicon or merely asserted. Comparisons require matched baseline assumptions;
+    otherwise a proposed mechanism can be credited with work or protection already
+    provided by the baseline. Technical solution and contribution. It defines conformance
+    by observable behaviour. It states thirty assertions grouped by lifecycle event:
+    admission, acceptance, fencing, settlement, release and delegation. It names the
+    instrumentation points at which each can be evaluated, and the two rules most
+    often broken, namely observe consumption rather than submission and count refusals
+    rather than acceptances. It gives eighteen negative tests, each with its stimulus
+    and the outcome that must occur, covering wrong incarnation and generation, partial
+    and ambiguous matches, fence races, premature and duplicated terminal reports,
+    warm-reset identity reuse, cache bypass, oversubscription, partial coordinate
+    exhaustion, child underreporting and silence, unsupported granularity, release
+    under lapsed authority, and operation substitution. It proposes a seven- level
+    evidence grade from asserted to silicon-measured, with the rule that a claim is
+    reported at the grade of its weakest supporting evidence. The document states
+    matched-baseline conditions and applies the grading rule to the source disclosure.
+    The original SC01 evidence reports 246 reachable states, 1,705,860 bounded transition
+    evaluations, 12,800 seeded random transitions and 16 named directed check entries
+    for a two-endpoint, budget-three model. These are source-reported bounded behavioral
+    results, not a silicon measurement, an RTL result or a cross-clock proof. Relevance
+    to IETF and IRTF work. The Remote ATtestation ProcedureS (RATS) working group
+    (RFC 9334) provides an evidence and appraisal framework within which a relying
+    party might evaluate the provenance, capability and grade of a reported conformance
+    result. Supply Chain Integrity, Transparency, and Trust (SCITT) offers related
+    transparency concepts for recording test statements, artifacts and their provenance;
+    transparency alone does not prove that an assertion was exercised or that the
+    measured accepting edge was the true one. OAuth and Authentication and Authorization
+    for Constrained Environments (ACE) provide a relevant context for discussing tests
+    of when authorization is effective, consumed, revoked or requalified, beyond tests
+    of token syntax. The IRTF Thing-to-Thing Research Group (T2TRG) provides a research
+    context for reproducible constrained- system assurance and clearly qualified evaluation
+    reports. A potential shared reporting vocabulary would distinguish assertions,
+    directed tests, coverage omissions, independent observations, formal proofs and
+    measured implementation evidence, without representing one class as another. Disclosure
+    and document status. Part 8 of a nine-part independent informational research
+    series, by Sangam Kumar Das (also published as Sangam Das), based on embodiment
+    SC01 associated with Indian provisional patent application 202631153174 (applicant-reported).
+    The author confirms that the first public disclosure of this specific SC01 subject
+    matter was 20 December 2026: Zenodo record 25451387 (https://zenodo.org/records/25451387).
+    The wider November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-conformance-00
+    docid:
+    - id: draft-das-ai-semiconductor-conformance-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-conformance-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

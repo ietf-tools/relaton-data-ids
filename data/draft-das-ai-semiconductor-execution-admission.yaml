@@ -1,0 +1,92 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-execution-admission
+title:
+- content: 'Secure-by-Design AI Semiconductor Architecture: Execution Admission and
+    Effect Finality for Arithmetic Clusters'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-execution-admission
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem space and application context. In a scheduler-driven compute
+    cluster, the decision that an operation may proceed is taken at one place and
+    one time, and the operation becomes a real physical effect at another place and
+    a later time. Between those two points the authority that justified the operation
+    can lapse, be revoked, be superseded by a new generation, or be exhausted against
+    a shared budget, while a previously queued operation may still execute unless
+    its authority is requalified at acceptance. The same interval exists wherever
+    a decision travels before it acts: an accelerator command queue, a delegated agent
+    task, a payment authorisation, an actuation command. Existing approaches and limitations.
+    In conventional implementations, the grant may be treated as sufficient authorization
+    for later execution. A scheduler determines readiness; a permission check validates
+    a request; a token is issued with a short lifetime; a completion signal reports
+    success. These mechanisms serve important but distinct functions. If their result
+    is reused without requalification, it can establish permission at preparation
+    time without establishing permission at the edge where the operation actually
+    takes effect. Without receiver-effective fencing, independent closure observation
+    and exclusive accounting, revocation, completion and shared allocation may remain
+    ambiguous or unsafe. Technical solution and contribution. It describes an architecture
+    that keeps five events apart which are frequently collapsed into one: admission,
+    acceptance, execution, closure and publication. A shared protected context holds
+    a current generation, a live indication and a finite unassigned allocation. Admission
+    debits that allocation and publishes an immutable one-use permit as a single protected
+    transaction. A receiver-local interlock consumes the permit at the actual accepting
+    edge, only upon concurrence of native readiness, exact permit identity, current
+    generation and live state, and absence of an effective fence. A fence suppresses
+    new acceptances and new publications from the receiving-edge cut onward without
+    extinguishing obligations already incurred. Terminal evidence from an independent
+    observer settles those obligations, and a separate gate decides whether a completed
+    private result may be published at all. Terminal settlement distinguishes CONSISTENT,
+    INCONSISTENT and UNRESOLVED; unresolved obligations remain outstanding rather
+    than being inferred to have closed. The document states six properties with the
+    specific failure each prevents, and the conditions under which the architecture
+    is worse than the baseline. Relevance to IETF and IRTF work. The Remote ATtestation
+    ProcedureS (RATS) working group provides the attester, verifier and relying- party
+    framework (RFC 9334); a possible research question is how to distinguish evidence
+    of platform state from evidence that authority still subsists at a particular
+    accepting edge. The Web Authorization Protocol (OAuth) and Authentication and
+    Authorization for Constrained Environments (ACE) working groups provide token
+    and resource authorization foundations (RFC 6749 and RFC 9200); the proposed hardware-local
+    one-use consumption and actual-effect acceptance semantics offer a complementary
+    design question, not a replacement for their protocols. Software Updates for Internet
+    of Things (SUIT) manifest work (RFC 9124) provides a useful analogy for declaring
+    bounded effects in a verifiable form. Earlier Trusted Execution Environment Provisioning
+    (TEEP) work concerns provisioning trusted applications; earlier Grant Negotiation
+    and Authorization Protocol (GNAP) work provides a comparison for delegated authority.
+    Both groups are concluded. The IRTF Thing-to-Thing Research Group (T2TRG) offers
+    an adjacent research context for studying the generalizable security semantics
+    of constrained autonomous endpoints. Disclosure and document status. Part 1 of
+    a nine-part independent informational research series, by Sangam Kumar Das (also
+    published as Sangam Das), based on embodiment SC01 associated with Indian provisional
+    patent application 202631153174 (applicant-reported). The author confirms that
+    the first public disclosure of this specific SC01 subject matter was 20 December
+    2026: Zenodo record 25451387 (https://zenodo.org/records/25451387). The wider
+    November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-execution-admission-00
+    docid:
+    - id: draft-das-ai-semiconductor-execution-admission-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-execution-admission-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

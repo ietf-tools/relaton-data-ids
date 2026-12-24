@@ -1,0 +1,136 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-one-use-permits-00
+title:
+- content: 'AI Semiconductor Security: One-Use Execution Permits, Permit-Record Integrity
+    and Replay Resistance'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-das-ai-semiconductor-one-use-permits-00
+  type: src
+type: standard
+docid:
+- id: draft-das-ai-semiconductor-one-use-permits-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.das-ai-semiconductor-one-use-permits
+  type: IETF
+  scope: anchor
+docnumber: I-D.das-ai-semiconductor-one-use-permits
+date:
+- type: published
+  value: '2026-12-24'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Sangam
+          language:
+          - en
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: S.
+          language:
+          - en
+      surname:
+        content: Das
+        language:
+        - en
+      completename:
+        content: Sangam Das
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Independent Inventor
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-24'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Problem space and application context. An authorization that remains
+    reusable after an intended single effect creates a replay and stale- authority
+    problem even when it is not a bearer credential. Where a computing resource accepts
+    work on the strength of a token, a descriptor or a queue entry, the holder of
+    that artefact can in principle replay it, a stale copy can arrive after the authority
+    has changed, and a record identity that has been reassigned can make a late message
+    valid again. In hardware the same problem appears as a descriptor matched on a
+    partial key, or an accelerated eligibility check that is trusted in place of the
+    authority it summarises. Existing approaches and limitations. Established protections
+    include short token lifetimes, audience restriction, proof of possession, nonces,
+    revocation lists, introspection before use. These mechanisms can reduce replay
+    or unauthorized use; their applicability depends on the protocol and deployment.
+    They do not by themselves ensure atomic consumption at a native accepting edge
+    or complete retention of identities while stale presentations or outstanding effects
+    may survive. Technical solution and contribution. It describes protected one-use
+    authority consumed at the instant of native acceptance. An admission authority
+    publishes an immutable, uniquely identified permit in a privileged record, and
+    the receiving interlock consumes that record atomically with acceptance rather
+    than relying on a caller-presented credential. The document specifies three record
+    organisations -- direct-indexed, associative exact-key, and occupancy bitplane
+    backed by protected side records -- and the rule that governs all three: exactly
+    one armed record must match the complete identity presented at the accepting edge,
+    zero matches means no acceptance, and more than one match is a fault that accepts
+    neither. It states the identity-reuse discipline that rejects replay within the
+    stated trust, retention and accepting-edge assumptions, including why a generation
+    cannot be reopened while obligations are outstanding and why a reset is not quiescence.
+    It also draws the line between a permit cache, which is a latency optimisation,
+    and an authorisation: a stored eligibility verdict without native consumption
+    and a current-authority test would bypass the intended one-use enforcement; the
+    draft treats this as an implementation failure. Relevance to IETF work. The Web
+    Authorization Protocol (OAuth) working group, including the proof-of-possession
+    approach in DPoP (RFC 9449), and the Authentication and Authorization for Constrained
+    Environments (ACE) working group (RFC 9200) provide relevant foundations for authorization
+    of resource requests. The question raised here is how a resource-local grant might
+    be consumed atomically with the accepting event, rather than treating possession
+    or presentation as sufficient evidence of effect authorization. The Remote ATtestation
+    ProcedureS (RATS) working group provides an evidence-appraisal context for reporting
+    identity, incarnation and replay-resistant acceptance. Concise Binary Object Representation
+    (CBOR) and CBOR Object Signing and Encryption (COSE) work provides relevant data-representation
+    and integrity-protection building blocks for possible cross-device permit records,
+    including a mandatory complete identity tuple and explicit lifecycle state. Encoding
+    and signing alone cannot enforce the native consumption event; the trusted receiving
+    component must do so. The draft offers an independent design and research question
+    about the relationship between protocol credentials and action-bound execution
+    permits. Disclosure and document status. Part 2 of a nine-part independent informational
+    research series, by Sangam Kumar Das (also published as Sangam Das), based on
+    embodiment SC01 associated with Indian provisional patent application 202631153174
+    (applicant-reported). The author confirms that the first public disclosure of
+    this specific SC01 subject matter was 20 December 2026: Zenodo record 25451387
+    (https://zenodo.org/records/25451387). The wider November and December public
+    disclosure records and Mothership PCT references remain in the source disclosure
+    section. This document specifies no new wire protocol, requests no IANA action,
+    and makes no patent- grant, infringement, affiliation, endorsement or adoption
+    assertion. The working-group discussions above are independent conceptual mappings,
+    not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-das-ai-semiconductor-one-use-permits-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

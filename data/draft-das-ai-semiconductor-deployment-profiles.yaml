@@ -1,0 +1,87 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-deployment-profiles
+title:
+- content: 'AI Semiconductor Deployment Profiles: Overlay, Native and Federated Integration
+    Patterns and Migration'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-deployment-profiles
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem space and application context. Adopting a protected execution-control
+    relationship does not necessarily justify redesigning an existing accelerator.
+    The question an engineer asks is whether the relationship can be placed at a boundary
+    that already exists, at a cost proportionate to the property it buys, with a migration
+    path that does not require everything to change at once. An architecture described
+    only in its strongest form answers none of that, and deployments then claim coverage
+    their placement cannot deliver. Existing approaches and limitations. A security
+    deployment can overstate its protection if the policy assumes finer granularity
+    than the implementation can enforce. Weaker placements must explicitly declare
+    what they cannot govern. A staged migration should provide useful evidence at
+    each step and allow unsuitable integrations to be rejected before expensive native
+    redesign. Technical solution and contribution. It defines three deployment profiles
+    and states for each what it governs, what it does not, what it costs and when
+    it should be rejected. Overlay places admission and the interlock at an existing
+    external boundary such as a command accept, doorbell write or descriptor fetch,
+    reserving the enclosing envelope and recording the granularity on the permit.
+    Native integrates the interlock into the execution pipeline at operand ingress
+    or issue, enabling segment and step enforcement at the highest cost and timing
+    risk, bounded by the steady-state admission condition. Federated distributes disjoint
+    allocation across a hierarchy of owners spanning dies, packages, nodes or administrative
+    domains, and is viable only where cut acknowledgement and trustworthy closure
+    reporting are available. The draft provides a decision procedure whose last branch
+    is to decline deployment. A six-step migration begins with observation-only and
+    accounting-without- enforcement stages, intended to preserve normal authorization
+    semantics while revealing integration limitations; their measurement overhead
+    must still be assessed. It identifies measurement traps and three pilot go/no-go
+    criteria. Relevance to IETF work. OAuth and Authentication and Authorization for
+    Constrained Environments (ACE) provide established authorization and resource-server
+    frameworks; the federated profile raises complementary questions about finite
+    delegated authority, receiver- effective revocation and retained unresolved liabilities
+    across trust domains. Earlier Grant Negotiation and Authorization Protocol (GNAP)
+    and Trusted Execution Environment Provisioning (TEEP) work, from concluded working
+    groups, provides additional context for delegation and trusted-application placement.
+    The Remote ATtestation ProcedureS (RATS) working group provides an evidence-appraisal
+    context for declarations of actually enforceable granularity, cut acknowledgements
+    and independently observed closure. Supply Chain Integrity, Transparency, and
+    Trust (SCITT) provides a related transparency context for recording grants and
+    qualified closure reports crossing administrative domains. The engineering question
+    is whether existing protocol and evidence structures can carry the required deployment
+    qualifications and expose a finite aggregate pre- cut bound, where one exists.
+    A deployment that cannot establish the necessary accepting boundary, closure trust
+    or exposure limit must narrow its stated property or decline enforcement rather
+    than claim an unsupported guarantee. Disclosure and document status. Part 9 of
+    a nine-part independent informational research series, by Sangam Kumar Das (also
+    published as Sangam Das), based on embodiment SC01 associated with Indian provisional
+    patent application 202631153174 (applicant-reported). The author confirms that
+    the first public disclosure of this specific SC01 subject matter was 20 December
+    2026: Zenodo record 25451387 (https://zenodo.org/records/25451387). The wider
+    November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-deployment-profiles-00
+    docid:
+    - id: draft-das-ai-semiconductor-deployment-profiles-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-deployment-profiles-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

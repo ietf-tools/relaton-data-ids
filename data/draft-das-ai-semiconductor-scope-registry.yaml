@@ -1,0 +1,86 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-scope-registry
+title:
+- content: 'AI Semiconductor Enforcement Scope: Bounded Execution Segments, Effect
+    Envelopes and Endpoint Capability Registries'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-scope-registry
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem space and application context. A governance mechanism that
+    claims finer control than the hardware can enforce is worse than one that admits
+    its limits, because the false claim is relied upon. Real execution endpoints are
+    not uniform: one exposes per-instruction issue control, another only a command
+    queue, a third can gate operand ingress but not arithmetic steps, a fourth only
+    where results leave. A specification that silently assumes the finest available
+    granularity can therefore overstate the protection offered by particular deployments.
+    Existing approaches and limitations. Policy is commonly expressed against an assumed
+    uniform interception point, and implementations approximate where the hardware
+    cannot comply. Manifests state what an operation should be permitted to do, which
+    is valuable, but accepting a manifest does not by itself demonstrate that the
+    target can enforce the declared envelope. Attestation and capability evidence
+    must be interpreted against the actual boundary; an absent capability claim must
+    not be treated as positive evidence of enforcement. Technical solution and contribution.
+    It specifies an endpoint- capability registry, keyed by endpoint identity and
+    incarnation, declaring the supported accepting boundaries, the descriptor version
+    and the maximum effect granularity. Admission selects a scope from that explicitly
+    permitted set, never constructed or inferred, and binds both the selected scope
+    and the registry version to the permit. It defines the effect envelope -- separately
+    bounded execution steps, transfer bytes and outstanding effects -- reserved before
+    the permit is published and closed only when the sequencer has terminated and
+    every covered transfer has settled. Five representative scope types are described:
+    operand ingress, warp or wavefront issue, tensor tile or vector operation, enclosing
+    accelerator command, and destination- only release, each with an explicit statement
+    of what it does not govern. Where the needed granularity is unavailable, the architecture
+    reserves a validated enclosing envelope and records that it did so, or refuses
+    admission; it never silently approximates, and it does not claim processor gating
+    from a peripheral wrapper. Relevance to IETF work. Software Updates for Internet
+    of Things (SUIT) manifest work (RFC 9124) supplies a useful analogy for describing
+    in advance what a target is expected to enforce. This draft complements that approach
+    by distinguishing a declared requirement from an independently established capability
+    to refuse effects at a particular granularity. The Remote ATtestation ProcedureS
+    (RATS) working group provides a related context for evidence of endpoint capabilities,
+    including explicit unsupported and unknown states rather than treating absence
+    as proof of enforcement. Earlier Trusted Execution Environment Provisioning (TEEP)
+    work, from a concluded working group, concerns trusted-application provisioning
+    and offers context for placement of the trusted interlock. CBOR and COSE provide
+    relevant compact data representation and cryptographic protection of versioned
+    capability-registry records, manifests and scope bindings. The technical discussion
+    proposed here concerns truthful enforcement claims and fail-closed scope selection;
+    it does not assert that any existing IETF manifest, attestation or provisioning
+    standard already guarantees native arithmetic-level control. Disclosure and document
+    status. Part 5 of a nine-part independent informational research series, by Sangam
+    Kumar Das (also published as Sangam Das), based on embodiment SC01 associated
+    with Indian provisional patent application 202631153174 (applicant-reported).
+    The author confirms that the first public disclosure of this specific SC01 subject
+    matter was 20 December 2026: Zenodo record 25451387 (https://zenodo.org/records/25451387).
+    The wider November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-scope-registry-00
+    docid:
+    - id: draft-das-ai-semiconductor-scope-registry-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-scope-registry-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

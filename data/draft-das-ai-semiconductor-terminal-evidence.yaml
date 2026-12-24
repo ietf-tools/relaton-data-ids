@@ -1,0 +1,88 @@
+---
+schema-version: v1.2.3
+id: draft-das-ai-semiconductor-terminal-evidence
+title:
+- content: 'AI Semiconductor Assurance: Terminal Evidence, Accepted-Effect Settlement
+    and Separate Result Release'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-das-ai-semiconductor-terminal-evidence
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>Problem space and application context. Finishing a computation is not
+    permission to show its output, and a component reporting its own completion is
+    not necessarily sufficient evidence that every covered effect has settled. A typical
+    system treats one completion signal as three claims at once: the work ended, the
+    resources are free, and the output may be released. Each is a separate claim with
+    a separate evidence requirement, and conflating them produces three distinct failures:
+    a sequencer that terminated while transfers were still outstanding is believed
+    to have closed; allocation is reclaimed while exposure continues; and output computed
+    under authority that has since lapsed is published on a decision taken before
+    the work began. Existing approaches and limitations. Completion callbacks, status
+    flags and workflow states record that a step ran. Audit logs record that it was
+    approved. When these records lack independent observation or binding to the accepted
+    operation, they may not establish that the effect which occurred is the effect
+    that was authorized. Timeouts can be useful for liveness, but treating an unknown
+    closure as a completed settlement may prematurely release exposure that is still
+    live. Technical solution and contribution. It specifies the last two transitions
+    of the governed lifecycle. An accepting edge creates an accepted-effect obligation
+    that survives both revocation and reset and blocks reuse of its identity. Settlement
+    requires exact terminal evidence: identity match against one specific record,
+    closure of the governed sequencer, and closure of every covered outstanding effect,
+    supplied by a component independent of the executing endpoint. A wrong or duplicated
+    terminal report retires nothing. Settlement is three-valued, and UNRESOLVED must
+    not be converted by a timeout; the cost is reduced capacity, and the alternative
+    is guessing. Publication is a separate qualification at the release edge -- sink
+    readiness, exact result identity, current authority, absence of a fence -- so
+    a completed result whose authority has lapsed is discarded rather than published.
+    The document closes with the verification assertions that make the whole architecture
+    checkable, and with a statement of exactly what the source's bounded executable
+    model establishes and what it does not. Relevance to IETF work. Remote ATtestation
+    ProcedureS (RATS) (RFC 9334) provides an established evidence, appraisal and relying-party
+    framework. This draft asks how to describe independently observed terminal closure,
+    distinguish an unresolved outstanding effect from a failed appraisal, and limit
+    reuse of a previously valid result at a later effect boundary. Supply Chain Integrity,
+    Transparency, and Trust (SCITT) provides a related transparency context for verifiable
+    closure statements and their provenance; receipt authenticity alone cannot establish
+    that the specific covered obligation has closed. OAuth and Authentication and
+    Authorization for Constrained Environments (ACE) provide authorization context
+    for a resource that requalifies disclosure at response time instead of relying
+    solely on request-time authorization. Earlier Trusted Execution Environment Provisioning
+    (TEEP) work, from a concluded group, offers a provisioning analogy for the observer,
+    protected result storage and separate release interlock. CBOR and COSE provide
+    relevant representation and integrity-protection building blocks for an explicitly
+    typed three-valued outcome and exact evidence identity. Native closure and publication
+    enforcement remain the responsibility of the trusted implementation. Disclosure
+    and document status. Part 6 of a nine-part independent informational research
+    series, by Sangam Kumar Das (also published as Sangam Das), based on embodiment
+    SC01 associated with Indian provisional patent application 202631153174 (applicant-reported).
+    The author confirms that the first public disclosure of this specific SC01 subject
+    matter was 20 December 2026: Zenodo record 25451387 (https://zenodo.org/records/25451387).
+    The wider November and December public disclosure records and Mothership PCT references
+    remain in the source disclosure section. This document specifies no new wire protocol,
+    requests no IANA action, and makes no patent- grant, infringement, affiliation,
+    endorsement or adoption assertion. The working-group discussions above are independent
+    conceptual mappings, not approved IETF or IRTF work items.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-das-ai-semiconductor-terminal-evidence-00
+    docid:
+    - id: draft-das-ai-semiconductor-terminal-evidence-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-das-ai-semiconductor-terminal-evidence-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
