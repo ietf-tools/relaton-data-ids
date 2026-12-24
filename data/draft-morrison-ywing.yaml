@@ -19,15 +19,15 @@ abstract:
     box that encrypts one message to one recipient under three key encapsulations
     from three unrelated families at once: X25519 (elliptic curves), ML-KEM-1024 (module
     lattices) and HQC-5 (quasi-cyclic codes in the Hamming metric). The three shared
-    secrets, every ciphertext and every public key, the two post-quantum keys by their
-    digests, are hashed with SHA3-256, under a fixed label, into one content key.
-    That key seals the message with XChaCha20-Poly1305. With SHA3-256 modelled as
-    a random oracle, the content key stays secret while any one of the three shared
-    secrets stays unknown. The document describes the construction exactly as a running
-    implementation builds it, byte for byte, and states what its security argument
-    covers and what it does not. A second construction, led by the octet 0x05, replaces
-    X25519 with NIST P-384 and takes an application context. It is specified beside
-    the first, and the first stays fully specified.</p>"
+    secrets, every ciphertext and every public key are hashed with SHA3-256 under
+    a fixed label into one content key, and the two post-quantum public keys enter
+    the hash as their digests. That key seals the message with XChaCha20-Poly1305.
+    With SHA3-256 modelled as a random oracle, the content key stays secret while
+    any one of the three shared secrets stays unknown. The document describes the
+    construction exactly as a running implementation builds it, byte for byte, and
+    states what its security argument covers and what it does not. A second construction,
+    led by the octet 0x05, replaces X25519 with NIST P-384 and takes an application
+    context. It is specified beside the first, and the first stays fully specified.</p>"
   language:
   - en
   script:
@@ -63,6 +63,16 @@ relation:
       primary: true
     formattedref:
       content: draft-morrison-ywing-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-morrison-ywing-03
+    docid:
+    - id: draft-morrison-ywing-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-morrison-ywing-03
       format: text/plain
 ext:
   schema-version: v1.0.1
