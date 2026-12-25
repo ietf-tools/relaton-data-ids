@@ -25,7 +25,9 @@ abstract:
     agent identity fields (agentId, delegationMode), a principal identifier (principalUid)
     linking the agent to the authorizing principal, a container-based capability declaration,
     authorization boundary constraints, and delegation authorization evidence with
-    replay protection. A companion PrincipalAuthorization extension anchors Principal-side
+    replay protection. The DelegationAuthorization signature algorithm supports classical
+    signatures, pure ML-DSA (FIPS 204), and Composite ML-DSA (hybrid post-quantum/classical
+    signatures). A companion PrincipalAuthorization extension anchors Principal-side
     grant declarations and delegation policies. An authorizationConstraints container
     provides offline-verifiable execution boundaries (IP range, window). An extensibility
     framework allows vendor-specific and user- specific metadata. This document specifies
@@ -67,6 +69,16 @@ relation:
       primary: true
     formattedref:
       content: draft-wei-aic-identity-cert-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-wei-aic-identity-cert-03
+    docid:
+    - id: draft-wei-aic-identity-cert-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wei-aic-identity-cert-03
       format: text/plain
 ext:
   schema-version: v1.0.1

@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-ietf-iotops-security-protocol-comparison
 title:
-- content: Comparison of CoAP Security Protocols
+- content: Comparison of Constrained Application Protocol (CoAP) Security Protocols
   language:
   - en
   script:
@@ -15,12 +15,17 @@ docid:
 abstract:
 - content: "<p>This document analyzes and compares the sizes of key exchange flights
     and the per-packet message size overheads when using different security protocols
-    to secure CoAP. Small message sizes are very important for reducing energy consumption,
-    latency, and time to completion in constrained radio network such as Low-Power
-    Wide Area Networks (LPWANs). The analyzed security protocols are DTLS 1.2, DTLS
-    1.3, TLS 1.2, TLS 1.3, cTLS, EDHOC, OSCORE, and Group OSCORE. The DTLS and TLS
-    record layers are analyzed with and without 6LoWPAN- GHC compression. DTLS is
-    analyzed with and without Connection ID.</p>"
+    to secure the Constrained Application Protocol (CoAP). Small message sizes are
+    very important for reducing energy consumption, latency, and time to completion
+    in constrained radio networks such as Low-Power Wide Area Networks (LPWANs). The
+    analyzed security protocols are Transport Layer Security (TLS), Datagram Transport
+    Layer Security (DTLS), Ephemeral Diffie-Hellman Over COSE (EDHOC), Object Security
+    for Constrained RESTful Environments (OSCORE), and Group OSCORE. The DTLS and
+    TLS record layers are analyzed with and without Generic Header Compression for
+    IPv6 over Low-Power Wireless Personal Area Networks (6LoWPAN-GHC). DTLS is analyzed
+    with and without Connection ID. The analysis helps deployers, implementers, and
+    protocol designers to estimate the cost of securing CoAP and to choose protocols
+    and options accordingly.</p>"
   language:
   - en
   script:
@@ -126,6 +131,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ietf-iotops-security-protocol-comparison-09
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ietf-iotops-security-protocol-comparison-10
+    docid:
+    - id: draft-ietf-iotops-security-protocol-comparison-10
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ietf-iotops-security-protocol-comparison-10
       format: text/plain
 ext:
   schema-version: v1.0.1

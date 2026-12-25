@@ -2,7 +2,8 @@
 schema-version: v1.2.3
 id: draft-binhnguyen-native-ipv4-ipv6only-routing
 title:
-- content: Native IPv4 Forwarding over IPv6-Only Routing Infrastructure
+- content: 'Native IPv4 over IPv6-Only Addressed Infrastructure: Architectural and
+    Applicability Views'
   language:
   - en
   script:
@@ -13,22 +14,19 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>IPv6 deployment continues to expand within routing infrastructure,
-    while IPv4 connectivity remains necessary for many services, applications, and
-    end systems. Existing routing mechanisms allow IPv4 reachability to be maintained
-    using IPv6 next hops, enabling native IPv4 forwarding even where IPv6 is used
-    for infrastructure addressing, routing adjacencies, and next-hop resolution. This
-    document brings together existing routing mechanisms, deployment patterns, and
-    implementation experience in a common architectural view. It makes explicit the
-    separation between the address-family functions used by the routing infrastructure
-    and the reachability and traffic supported by that infrastructure. It examines
-    how this separation appears in provider-edge/customer-edge interconnections, Internet
-    Exchange Points, and large-scale data-center fabrics. By relating existing standards
-    and deployment experience through this common view, the document identifies a
-    recurring architectural pattern for IPv6-based routing infrastructure that continues
-    to support native IPv4 connectivity, and discusses its applicability and limitations.
-    This document does not define a new routing protocol, forwarding mechanism, BGP
-    extension, or migration procedure.</p>"
+- content: "<p>IPv4 connectivity remains necessary in many networks, but this does
+    not by itself require IPv4 addressing throughout the routing infrastructure. Existing
+    mechanisms allow IPv4 packets to be forwarded natively using IPv6 next hops. Building
+    on existing IETF routing and forwarding specifications, this document presents
+    a common architectural view of IPv6-only addressed infrastructure, in which the
+    relevant infrastructure links have no configured IPv4 addresses while native IPv4
+    connectivity is retained. It distinguishes the address-family roles involved in
+    routing and forwarding and examines their application to provider-edge/customer-
+    edge interconnections, Internet Exchange Points, and data-center fabrics. It provides
+    an applicability assessment to help determine whether IPv4 addressing can be removed
+    from a given link or network segment, and if not, why. This document does not
+    define a new routing protocol, forwarding mechanism, BGP extension, or migration
+    procedure.</p>"
   language:
   - en
   script:
@@ -44,6 +42,16 @@ relation:
       primary: true
     formattedref:
       content: draft-binhnguyen-native-ipv4-ipv6only-routing-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-binhnguyen-native-ipv4-ipv6only-routing-01
+    docid:
+    - id: draft-binhnguyen-native-ipv4-ipv6only-routing-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-binhnguyen-native-ipv4-ipv6only-routing-01
       format: text/plain
 ext:
   schema-version: v1.0.1
