@@ -13,14 +13,15 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies the family of Hashed Token SASL mechanisms,
-    which enable a proof-of-possession-based authentication scheme and are meant to
-    quickly re-authenticate a previous session. The Hashed Token SASL mechanism's
-    authentication sequence consists of only one round-trip. The usage of short-lived,
-    exclusively ephemeral hashed tokens is achieving the single round-trip property.
-    The SASL mechanism specified herein further provides hash agility, mutual authentication,
-    support for channel binding, and the capability to exchange authenticated key/value
-    pairs.</p>"
+- content: "<p>This document specifies the Hashed Token (HT) family of Simple Authentication
+    and Security Layer (SASL) mechanisms. An HT mechanism allows a client that has
+    authenticated before to quickly authenticate again. The client and the server
+    prove to each other that they possess a short-lived secret token, which the client
+    obtained from the server earlier. The authentication exchange takes a single round
+    trip, because the client does not have to wait for a challenge from the server.
+    HT mechanisms provide hash agility, mutual authentication, support for channel
+    binding, and the exchange of authenticated key/value pairs that relate to the
+    authentication.</p>"
   language:
   - en
   script:
@@ -56,6 +57,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ietf-kitten-sasl-ht-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ietf-kitten-sasl-ht-03
+    docid:
+    - id: draft-ietf-kitten-sasl-ht-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ietf-kitten-sasl-ht-03
       format: text/plain
 ext:
   schema-version: v1.0.1

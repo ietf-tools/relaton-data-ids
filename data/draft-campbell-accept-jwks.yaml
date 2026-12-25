@@ -1,0 +1,52 @@
+---
+schema-version: v1.2.3
+id: draft-campbell-accept-jwks
+title:
+- content: Content Negotiation as a Transition Signal for HTTPS JSON Web Key Set (JWKS)
+    Endpoints
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-campbell-accept-jwks
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>The transition toward Post-Quantum Cryptography (PQC) in JSON Object
+    Signing and Encryption (JOSE), such as the introduction of the Algorithm Key Pair
+    (AKP) key type for ML-DSA, has exposed widespread brittleness in deployed JSON
+    Web Key Set (JWKS) consumers. Rather than ignoring unfamiliar keys, a significant
+    number of deployed libraries and applications fail to parse or accept an entire
+    JWK Set when any single key within it uses an unrecognized key type, curve, or
+    algorithm. Consequently, Authorization Servers and OpenID Providers cannot simply
+    publish new PQC keys on their jwks_uri endpoints alongside existing classical
+    keys without the risk of breaking existing clients that lack robust JWK Set processing.
+    This document describes a pragmatic, minimally invasive interim mechanism using
+    the HTTP Accept request header field with a newly defined application/jwks+json
+    media type as a temporal, but also reasonable long-term, capability signal when
+    retrieving a JWK Set. This signal allows servers to selectively include newer
+    key types in jwks_uri responses only for clients that indicate modern, fault-
+    tolerant JWK Set processing, enabling incremental PQC key rollout in parallel
+    with broader ecosystem repairs. This document also updates RFC7517 with stricter
+    rules for ignoring unusable keys within a JWK Set. Operational guidance for multi-key
+    publication, key rotation, and key selection are also provided.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-campbell-accept-jwks-00
+    docid:
+    - id: draft-campbell-accept-jwks-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-campbell-accept-jwks-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

@@ -1,0 +1,44 @@
+---
+schema-version: v1.2.3
+id: draft-jabley-dnsop-bundle-query
+title:
+- content: The BUNDLE Pseudo Query Type
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-jabley-dnsop-bundle-query
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>A DNS client that wants to use a domain name usually needs several
+    RRSets associated with it, such as A and AAAA for addresses, HTTPS for web services,
+    or MX for mail. Today the client has to decide for itself which RRSets to ask
+    for, and asks for each of them using a specific QTYPE. This document specifies
+    BUNDLE, a pseudo query type. A query with QTYPE=BUNDLE asks the responder to return
+    the RRSets that it considers most useful for the query name, in a single response.
+    The selection is made by the responder, which may have context about the name
+    that the client lacks. Existing DNS software does not handle unknown query types
+    in this range consistently, so initiators discover support before using BUNDLE,
+    and fall back to separate queries whenever a response suggests that support is
+    missing.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-jabley-dnsop-bundle-query-00
+    docid:
+    - id: draft-jabley-dnsop-bundle-query-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-jabley-dnsop-bundle-query-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1
