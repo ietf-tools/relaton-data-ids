@@ -13,20 +13,17 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document builds on HTTP Message Signatures (RFC 9421) for requests
-    that automated agents send on behalf of people. RFC 9421 shows who signed a request.
-    It does not show who the agent acts for, or what the agent may do. This document
-    defines an HTTP header field, Agent-Delegation, that carries a chain of delegation
-    links. Each link can only narrow the scope, floors, and expiry of the link before
-    it, and a verifier checks every link. Floors cover two things. The first is the
-    person or account behind the agent: an Attestation Issuer, such as a mobile network
-    operator or an identity- document check, answers with a signed yes or no, bound
-    to the verifier's nonce and to an expiry, and never returns the value behind the
-    answer. The second is what the agent may do: each call has a class, r, w, or x,
-    read as in chmod, with an optional count per class, and a signed menu gives the
-    class of each call. A deployment can set this scope for each job when the job
-    starts. This document does not define a credential format, an identity system,
-    or revocation.</p>"
+- content: "<p>Automated agents can act faster than a person can notice or correct.
+    This document defines an HTTP header field, Agent-Delegation, that carries a chain
+    of signed links. Each link is written for one job. It says what an agent may do
+    and when the grant ends, and it can only narrow the link before it. A verifier
+    checks the chain against a floor. The action floor sets which calls are allowed:
+    r (reads), w (changes that can be set back), and x (calls that cannot be undone),
+    with an optional count for each. The person floor names checks on the person or
+    organization behind the agent, answered with a signed yes or no and never the
+    data behind it. A floor can always be tightened and never loosened. The document
+    builds on HTTP Message Signatures (RFC 9421). It does not define a credential
+    format, an identity system, or a revocation protocol.</p>"
   language:
   - en
   script:
@@ -82,6 +79,16 @@ relation:
       primary: true
     formattedref:
       content: draft-hamr-oauth-agent-delegation-04
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-hamr-oauth-agent-delegation-05
+    docid:
+    - id: draft-hamr-oauth-agent-delegation-05
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-hamr-oauth-agent-delegation-05
       format: text/plain
 ext:
   schema-version: v1.0.1
