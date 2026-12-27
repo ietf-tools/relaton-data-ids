@@ -22,11 +22,11 @@ abstract:
     values, expressed using the JMAP PatchObject already defined for updates. This
     provides optimistic concurrency control scoped to a single object — the equivalent
     of an HTTP "If-Match" precondition — for any JMAP data type. This extension also
-    defines an optional "atomic" argument that applies an entire Foo/set as a single
-    unit: either every change it requests takes effect, or none does. Combined with
-    the per-object precondition, this lets a client express a multi-object change
-    that is safe only when applied together — such as an atomic rename that exchanges
-    two names.</p>'
+    defines an optional "atomic" argument that applies an entire Foo/set or Foo/copy
+    as a single unit: either every change it requests takes effect, or none does.
+    Combined with the per-object precondition, this lets a client express a multi-object
+    change that is safe only when applied together — such as an atomic rename that
+    exchanges two names.</p>'
   language:
   - en
   script:
@@ -72,6 +72,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ietf-jmap-conditional-03
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ietf-jmap-conditional-04
+    docid:
+    - id: draft-ietf-jmap-conditional-04
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ietf-jmap-conditional-04
       format: text/plain
 ext:
   schema-version: v1.0.1
