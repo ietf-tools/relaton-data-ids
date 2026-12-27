@@ -23,11 +23,16 @@ abstract:
     isolation, calibration, and result verification, and the verification procedure
     that makes the log independently checkable offline. ATQC defines the quantum-domain
     event vocabulary only; it reuses existing IETF signing and transparency mechanisms
-    (COSE, JWS, SCITT) to carry and witness its events. ATQC is the evidence layer
-    of a broader Quantum Computer Audit Framework (QCAF) and references the Quantum
-    Weakness Enumeration (QWE) so that each audited event can be related to a named
-    weakness class. ATQC records evidence about a computation; it does not change
-    how a quantum computation is performed.</p>"
+    (COSE, JWS, SCITT) to carry and witness its events. Signatures are hybrid and
+    post-quantum by default: a conforming recorder signs every event with both a classical
+    algorithm and a post-quantum algorithm (ML-DSA), so trail integrity survives a
+    future quantum adversary. This revision also defines the Quantumness Receipt Statement
+    (QRS), a portable, self-contained signed receipt for a single quantum output,
+    derived from and pointing back to an ATQC trail. ATQC is the evidence layer of
+    a broader Quantum Computer Audit Framework (QCAF) and references the Quantum Weakness
+    Enumeration (QWE) so that each audited event can be related to a named weakness
+    class. ATQC records evidence about a computation; it does not change how a quantum
+    computation is performed.</p>"
   language:
   - en
   script:
@@ -43,6 +48,26 @@ relation:
       primary: true
     formattedref:
       content: draft-sharif-atqc-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sharif-atqc-01
+    docid:
+    - id: draft-sharif-atqc-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sharif-atqc-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-sharif-atqc-02
+    docid:
+    - id: draft-sharif-atqc-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sharif-atqc-02
       format: text/plain
 ext:
   schema-version: v1.0.1

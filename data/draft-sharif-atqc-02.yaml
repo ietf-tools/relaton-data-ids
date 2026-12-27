@@ -1,0 +1,111 @@
+---
+schema-version: v1.2.3
+id: draft-sharif-atqc-02
+title:
+- content: 'ATQC: An Audit Trail Format for Quantum Computation'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-sharif-atqc-02
+  type: src
+type: standard
+docid:
+- id: draft-sharif-atqc-02
+  type: Internet-Draft
+  primary: true
+- id: I-D.sharif-atqc
+  type: IETF
+  scope: anchor
+docnumber: I-D.sharif-atqc
+date:
+- type: published
+  value: '2026-12-26'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Raza
+          language:
+          - en
+        - language:
+          - en
+          initial: R
+        formatted_initials:
+          content: R.
+          language:
+          - en
+      surname:
+        content: Sharif
+        language:
+        - en
+      completename:
+        content: Raza Sharif
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: CyberSecAI Ltd
+  role:
+  - type: author
+version:
+- draft: '02'
+revdate: '2026-12-26'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document defines ATQC, an interoperable audit trail format for
+    computation performed on quantum processing units (QPUs), including shared and
+    cloud-hosted devices. A quantum computation today crosses a tenant, a gateway,
+    a compiler, a provider control plane, and physical qubits, and a relying party
+    has no common, tamper-evident record of what actually happened. ATQC specifies
+    a canonical audit event, its signing envelope, a hash-chained event log, a taxonomy
+    of events spanning the job lifecycle, randomness, compilation, execution, tenant
+    isolation, calibration, and result verification, and the verification procedure
+    that makes the log independently checkable offline. ATQC defines the quantum-domain
+    event vocabulary only; it reuses existing IETF signing and transparency mechanisms
+    (COSE, JWS, SCITT) to carry and witness its events. Signatures are hybrid and
+    post-quantum by default: a conforming recorder signs every event with both a classical
+    algorithm and a post-quantum algorithm (ML-DSA), so trail integrity survives a
+    future quantum adversary. This revision also defines the Quantumness Receipt Statement
+    (QRS), a portable, self-contained signed receipt for a single quantum output,
+    derived from and pointing back to an ATQC trail. ATQC is the evidence layer of
+    a broader Quantum Computer Audit Framework (QCAF) and references the Quantum Weakness
+    Enumeration (QWE) so that each audited event can be related to a named weakness
+    class. ATQC records evidence about a computation; it does not change how a quantum
+    computation is performed.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-sharif-atqc-01
+    docid:
+    - id: draft-sharif-atqc-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-sharif-atqc-01
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-sharif-atqc-02
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

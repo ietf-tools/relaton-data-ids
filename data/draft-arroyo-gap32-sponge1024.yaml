@@ -15,17 +15,21 @@ docid:
 abstract:
 - content: "<p>This document specifies Sponge-1024, a 1024-bit table-free, constant-
     time ARX-multiplicative cryptographic permutation (24 bijective rounds, zero S-box
-    lookup tables), together with its high-capacity duplex authenticated encryption
-    mode Blok AEAD (rate r = 512 bits, capacity c = 512 bits, 256-bit key, 192-bit
-    nonce, 256-bit authentication tag), the GAP32-V5 keyed-first MAC, and the IANA
-    Private Enterprise Number 67975 OID registry subtree. Version -01 isolates the
-    core symmetric primitives, incorporates official IANA PEN 67975 object identifiers,
-    references reproducible Known Answer Tests (KATs) in the public MIT repository,
-    and summarizes formal and empirical reduced-round cryptanalysis (Z3 64-bit SMT,
-    OR-Tools CP-SAT, truncated/impossible differential, boomerang quartet, integral
-    cube, rotational, and linear probes). All mode-level security bounds hold strictly
-    within the ideal- permutation sponge/duplex model; public independent cryptanalysis
-    is explicitly invited.</p>"
+    lookup tables), together with its MonkeyDuplex authenticated encryption mode Blok
+    AEAD v1 (rate r = 512 bits, capacity c = 512 bits, 256-bit key, 192-bit nonce,
+    256-bit authentication tag), the GAP32-V5 keyed-first MAC, and the versioned IANA
+    Private Enterprise Number 67975 OID registry subtree. Revision -02 incorporates
+    feedback from public CFRG review: it provides exact byte-level encoding, multi-rate
+    10*1 padding, explicit domain separation constants, and boundary-case processing
+    rules (empty inputs, partial blocks, 63-byte coalesced padding, and exact 64-byte/128-byte
+    block boundaries); defines normative nonce- management requirements for concurrent,
+    distributed, and persistent deployments; establishes conservative per-key operational
+    usage limits with fail-closed key retirement; separates the base permutation OID
+    from versioned mode OIDs; separates functional/ interoperability, cryptographic
+    security, and implementation side- channel evidence; and provides full positive
+    boundary and negative interoperability Known Answer Tests (KATs). All mode-level
+    security bounds hold strictly within the ideal-permutation model; independent
+    full-round cryptanalysis is explicitly invited.</p>"
   language:
   - en
   script:
@@ -51,6 +55,16 @@ relation:
       primary: true
     formattedref:
       content: draft-arroyo-gap32-sponge1024-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-arroyo-gap32-sponge1024-02
+    docid:
+    - id: draft-arroyo-gap32-sponge1024-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-arroyo-gap32-sponge1024-02
       format: text/plain
 ext:
   schema-version: v1.0.1
