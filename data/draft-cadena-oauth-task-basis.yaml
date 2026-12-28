@@ -23,9 +23,11 @@ abstract:
     value from what it observed or verified when the task was created, and never from
     a client''s or agent''s own statement of how its task began. The value is bound
     to a task identifier, the "txn" claim, so that a continuation of the same task
-    carries the same value across refresh and OAuth 2.0 Token Exchange, and new work
-    gets a value of its own. This document also says how resource servers treat a
-    missing value, and requires that the value only ever restrict what a token allows.</p>'
+    carries the same value across refresh, OAuth 2.0 Token Exchange, and a grant that
+    an authorization server signed, and new work gets a value of its own. It also
+    defines the "task_iat" claim, the time at which the issuer created the task. This
+    document also says how resource servers treat a missing value, and requires that
+    the value only ever restrict what a token allows.</p>'
   language:
   - en
   script:
@@ -51,6 +53,16 @@ relation:
       primary: true
     formattedref:
       content: draft-cadena-oauth-task-basis-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-cadena-oauth-task-basis-02
+    docid:
+    - id: draft-cadena-oauth-task-basis-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-cadena-oauth-task-basis-02
       format: text/plain
 ext:
   schema-version: v1.0.1

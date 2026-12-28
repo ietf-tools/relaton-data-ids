@@ -1,0 +1,41 @@
+---
+schema-version: v1.2.3
+id: draft-martinez-oauth-post-quantum-jwks
+title:
+- content: Post-Quantum Migration of JSON Web Key Sets with Nested Keys
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-martinez-oauth-post-quantum-jwks
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>This document describes a way to add post-quantum signature keys to
+    an existing JSON Web Key (JWK) Set so that existing readers can keep working.
+    Each new key, such as an ML-DSA key, travels inside an entry that has the form
+    of a classical key. Existing readers use the outer key, as they do today. Updated
+    readers open the entry and use the key inside. The set stays at the same address,
+    and each client decides when to move to the post-quantum algorithm. The security
+    gain comes when a client stops accepting the old algorithm. The scope of this
+    experimental document is OpenID Connect ID Tokens.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-martinez-oauth-post-quantum-jwks-00
+    docid:
+    - id: draft-martinez-oauth-post-quantum-jwks-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-martinez-oauth-post-quantum-jwks-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

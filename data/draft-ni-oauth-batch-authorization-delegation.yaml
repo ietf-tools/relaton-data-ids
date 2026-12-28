@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-ni-oauth-batch-authorization-delegation
 title:
-- content: Batch Authorization Delegation
+- content: OAuth 2.0 Batch Authorization with Agent-Specific Permissions
   language:
   - en
   script:
@@ -13,9 +13,12 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document describes a mechanism for Batch Authorization Delegation,
-    which enables a batch of fine-grained, actor-bound permissions in a single request
-    and securely delegates them to multiple collaborating actors.</p>"
+- content: "<p>This document defines an OAuth 2.0 mechanism that allows an orchestrator
+    to request permissions for multiple sub-agents in a single authorization request.
+    The user can approve all or a subset of these permissions in one interaction.
+    The mechanism extends Rich Authorization Requests (RAR) to specify the intended
+    sub-agent for each permission and uses Token Exchange to ensure that each sub-agent
+    obtains only the permissions approved for it.</p>"
   language:
   - en
   script:
@@ -31,6 +34,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ni-oauth-batch-authorization-delegation-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ni-oauth-batch-authorization-delegation-01
+    docid:
+    - id: draft-ni-oauth-batch-authorization-delegation-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ni-oauth-batch-authorization-delegation-01
       format: text/plain
 ext:
   schema-version: v1.0.1
