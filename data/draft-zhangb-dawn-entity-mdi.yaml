@@ -13,21 +13,20 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>The DAWN Minimum Discoverable Information (MDI) information model [I-D.cui-dawn-mdi-model]
-    defines a small, encoding-neutral common header: mandatory Name and Endpoint elements,
-    a SHOULD-level Freshness element, a short set of optional elements, and the minimal
-    constraints among them. In parallel, local-discovery work [I-D.jakab-dawn-agent-discovery-mdns]
-    [I-D.blwm-dawn-common-discovery-parameters] has converged on a single-DNS-SD-service-type
-    model in which one generic service type carries instances of every agent protocol,
-    distinguished by a protocol key, with one instance per protocol and a reference
-    pointing to richer metadata. This document proposes separate DNS-SD base service
-    types for the other initial entity types. This document defines a generalized
-    MDI model for DAWN entities, including agents, catalogs, services, and models.
-    Name and Endpoint form the common minimum. Entity Type is required for non-agent
-    entities and may be omitted for agents. Freshness is optional. Services may advertise
-    an Authentication Hint. Entity profiles specialize the common model. This document
-    also defines common mapping rules for discovery bindings and illustrates them
-    using DNS- SD.</p>"
+- content: "<p>The DAWN Minimum Discoverable Information (MDI) model [I-D.cui-dawn-mdi-model]
+    defines a small, protocol-independent header with mandatory Name and Endpoint
+    elements and six optional elements. In parallel, local-discovery work [I-D.jakab-dawn-agent-discovery-mdns]
+    [I-D.blwm-dawn-common-discovery-parameters] uses a single DNS-SD service type
+    for agent protocols, distinguished by a protocol key, one instance per protocol,
+    and a reference to richer metadata. This document reuses that eight-element MDI
+    baseline once and specifies how DAWN applies it across entity types -- agent,
+    catalog, service, and model -- under two Endpoint modes (carried in Endpoint.purpose):
+    _interactive_ for immediate use after discovery (connection information and recommended
+    compact capability hints via the _caps_ Extension) and _description_ for later
+    retrieval of a native card or document via a resolvable URL (with an optional
+    brief, non-authoritative _summary_ Extension for triage). It defines the entity
+    type registry, per-type profiles, proposed separate DNS-SD base service types
+    with protocol subtypes, and detailed TXT, SVCB, and illustrative JSON bindings.</p>"
   language:
   - en
   script:
@@ -53,6 +52,16 @@ relation:
       primary: true
     formattedref:
       content: draft-zhangb-dawn-entity-mdi-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-zhangb-dawn-entity-mdi-02
+    docid:
+    - id: draft-zhangb-dawn-entity-mdi-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhangb-dawn-entity-mdi-02
       format: text/plain
 ext:
   schema-version: v1.0.1
