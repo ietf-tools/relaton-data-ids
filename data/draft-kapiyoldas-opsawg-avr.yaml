@@ -13,18 +13,15 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>Network devices increasingly expose software inventory and vulnerability
-    information, and secure software delivery mechanisms are available. An independently
-    updating device, however, can make a locally correct remediation decision that
-    causes a network-wide service outage when other devices are updated or unavailable.
-    This document proposes an informational architecture for vulnerability- triggered
-    software activation within a single administrative domain. It separates evidence
-    of applicability, authorization to use an update artifact, and authorization to
-    temporarily reduce service capacity. It describes a bounded activation grant,
-    coordinated reservation of service impact budgets, revalidation immediately before
-    activation, and evidence-based release of reservations. The architecture reuses
-    existing inventory, update and service assurance mechanisms. It does not define
-    a wire protocol or an update package format.</p>"
+- content: "<p>Two redundant routers can independently select an appropriate security
+    fix and still interrupt service by activating it at the same time. This document
+    describes how an operator can coordinate vulnerability-triggered software changes
+    within one administrative domain. It separates evidence that a device is affected,
+    approval of a specific update, and permission to reduce service capacity. It describes
+    direct retrieval, enterprise repositories and disconnected operation, followed
+    by coordinated reservations, bounded activation grants and independent verification
+    of recovery. The architecture uses existing inventory, update and assurance mechanisms.
+    It defines no wire protocol or update package format.</p>"
   language:
   - en
   script:
@@ -40,6 +37,16 @@ relation:
       primary: true
     formattedref:
       content: draft-kapiyoldas-opsawg-avr-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kapiyoldas-opsawg-avr-01
+    docid:
+    - id: draft-kapiyoldas-opsawg-avr-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kapiyoldas-opsawg-avr-01
       format: text/plain
 ext:
   schema-version: v1.0.1

@@ -13,14 +13,13 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies a mechanism to define a unique Message key
-    for a YANG to Message Broker integration and a topic addressing scheme based on
-    YANG-Push subscription type and YANG Schema Node Identifier. This enables YANG
-    data consumption of a subset of subscribed YANG data, either per specific YANG
-    data node, identifier or telemetry message type, by indexing and organizing in
-    Message Broker topics. It helps to index the information by using data taxonomy
-    and organizes data in partitions and shards of Message Brokers and time series
-    databases.</p>"
+- content: "<p>This document defines a deterministic message key and topic naming
+    convention for integrating YANG-modeled data with message brokers. While YANG-Push
+    [RFC8639] [RFC8641] serves as the primary subscription mechanism and is used in
+    the examples throughout this document, the message key and topic derivation rules
+    are transport- agnostic. They apply equally to any YANG data collection mechanism
+    (such as NETCONF or RESTCONF) that publishes YANG datastore instances to a message
+    broker.</p>"
   language:
   - en
   script:
@@ -56,6 +55,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ietf-nmop-yang-message-broker-message-key-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ietf-nmop-yang-message-broker-message-key-03
+    docid:
+    - id: draft-ietf-nmop-yang-message-broker-message-key-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ietf-nmop-yang-message-broker-message-key-03
       format: text/plain
 ext:
   schema-version: v1.0.1

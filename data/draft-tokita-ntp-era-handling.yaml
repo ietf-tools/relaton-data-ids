@@ -27,10 +27,12 @@ abstract:
     for clients and servers, rules for the cold- start case (a device that boots after
     the rollover with an unset or default clock, which is common in embedded equipment
     without a battery-backed real-time clock), a test method based on serving era-
-    boundary timestamps from a configurable virtual-clock NTP server, and operational
-    guidance for inventories and monitoring. The guidance is addressed to the installed
-    base of NTPv4 and SNTP implementations, which will remain in service across the
-    2036 rollover regardless of the progress of any successor protocol version.</p>'
+    boundary timestamps from a configurable virtual-clock NTP server, operational
+    guidance for inventories and monitoring, and guidance on signed storage and arithmetic
+    at the receiving side, which can defeat an otherwise correct era estimation. The
+    guidance is addressed to the installed base of NTPv4 and SNTP implementations,
+    which will remain in service across the 2036 rollover regardless of the progress
+    of any successor protocol version.</p>'
   language:
   - en
   script:
@@ -56,6 +58,16 @@ relation:
       primary: true
     formattedref:
       content: draft-tokita-ntp-era-handling-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-tokita-ntp-era-handling-02
+    docid:
+    - id: draft-tokita-ntp-era-handling-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-tokita-ntp-era-handling-02
       format: text/plain
 ext:
   schema-version: v1.0.1

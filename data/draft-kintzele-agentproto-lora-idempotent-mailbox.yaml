@@ -22,15 +22,17 @@ abstract:
     non-routable radio links (such as 915 MHz ISM LoRa / Meshtastic LongFast with
     a strict &lt;= 200-byte payload MTU) without Internet or DNS availability. Although
     the compact wire encodings target sub-200-byte RF links, the underlying ownership-fenced
-    claim, reconciliation, and receipt-recovery model is transport-independent. The
-    gateway atomically claims each operation durably (IN_FLIGHT) before invoking the
-    execution handler. A later copy of the same request returns one of seven signed
+    claim, reconciliation, monotonic dominance, and receipt-recovery model is transport-independent.
+    The gateway atomically claims each operation durably (IN_FLIGHT) before invoking
+    the execution handler. A later copy of the same request returns one of seven signed
     statuses: EXECUTED_ONCE, REFUSED, OUTCOME_UNKNOWN, IN_PROGRESS, EFFECT_UNCONFIRMED,
     OWNER_LIVENESS_UNDETERMINED, or RECONCILED_CONFIRMED. Directly observed single
     execution (EXECUTED_ONCE) is separated from post- crash state convergence (RECONCILED_CONFIRMED),
-    outcome-receipt retrieval is separated from new-execution authorization, and when
-    the executor cannot observe the endpoint, the receipt makes no claim about the
-    physical device.</p>"
+    non-terminal liveness uncertainty (OWNER_LIVENESS_UNDETERMINED) preserves the
+    intact claim for safe recovery, subtype-scoped status-2 refusal rules respect
+    finite retention bounds, outcome-receipt retrieval is separated from new-execution
+    authorization, and when the executor cannot observe the endpoint, the receipt
+    makes no claim about the physical device.</p>"
   language:
   - en
   script:
@@ -66,6 +68,16 @@ relation:
       primary: true
     formattedref:
       content: draft-kintzele-agentproto-lora-idempotent-mailbox-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kintzele-agentproto-lora-idempotent-mailbox-03
+    docid:
+    - id: draft-kintzele-agentproto-lora-idempotent-mailbox-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kintzele-agentproto-lora-idempotent-mailbox-03
       format: text/plain
 ext:
   schema-version: v1.0.1
