@@ -14,21 +14,17 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: '<p>When a software agent acts for a person — in particular when it spends
-    the person''s money — the approval at the centre of the flow is, in current agent
-    protocols, a statement by the agent itself. The Personal Agent Protocol''s Operations
-    extension states the consequence in its own security considerations: an approval
-    there does not prove that the user saw the terms or approved them; it "works on
-    trust". This document describes the design of a running system that removes the
-    trust step for the approval half of the problem — an owner-set, machine-checkable
-    mandate; a deterministic check performed and recorded before any spendable token
-    exists; approval by the owner on a surface the agent cannot operate or imitate;
-    a single-use decision token bound to the hash of the exact action approved; and
-    a sealed, owner-held receipt that grades its contents (approval PROVEN; the performer''s
-    completion report, including payment facts, REPORTED and PINNED) — and specifies
-    an optional approval-evidence object that agent action protocols can carry so
-    that a relying party can verify an approval mechanically instead of trusting the
-    agent''s assertion.</p>'
+- content: "<p>When a software agent spends a person's money, current agent protocols
+    often carry only the agent's statement that the owner approved. Personal Agent
+    Protocol 1.0, Operations version 3, labels user and agent approvals, but the company
+    still cannot see how approval was given or check the instruction behind an agent
+    approval. This document describes a running system -- an owner-set machine- checkable
+    mandate, a deterministic recorded check, approval on a surface the agent cannot
+    operate, a single-use token bound to the exact action, and a sealed owner-held
+    receipt grading approval PROVEN and completion REPORTED and PINNED -- and specifies
+    the sealed approval evidence a relying party can verify mechanically. The design
+    narrows trust to the approval service, without entering the payment path or claiming
+    counterparty-signed settlement.</p>"
   language:
   - en
   script:
@@ -44,6 +40,16 @@ relation:
       primary: true
     formattedref:
       content: draft-gunuganti-agent-approval-evidence-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-gunuganti-agent-approval-evidence-01
+    docid:
+    - id: draft-gunuganti-agent-approval-evidence-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-gunuganti-agent-approval-evidence-01
       format: text/plain
 ext:
   schema-version: v1.0.1

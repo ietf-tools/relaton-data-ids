@@ -13,18 +13,16 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document defines a Supply Chain Integrity, Transparency, and Trust
-    (SCITT) payload profile for agent session provenance: signed records that bind
-    an autonomous agent session's lifecycle (start, governed tool dispatch, state
-    transitions, termination, and settlement) to offline-verifiable cryptographic
-    evidence, with an explicit head commitment that detects local hash-chain truncation
-    and whole-store rollback. It reuses the SCITT architecture and COSE receipt envelope:
-    the Causal Provenance Receipt (CPR) bundle is the signed statement payload, and
-    registration with a Transparency Service is optional and explicitly disclosed.
-    This profile addresses the session-lifecycle and resumption-evidence grain rather
-    than isolated per-action telemetry, while preserving bounded verifier semantics:
-    a verifier checks cryptographic signatures, canonical digests, chain links, and
-    external anchors; it does not prove that unallegeable physical events occurred.</p>"
+- content: "<p>This document updates draft-bailey-scitt-agent-session-receipt-00,
+    defining a Supply Chain Integrity, Transparency, and Trust (SCITT) payload profile
+    for deterministic agent session provenance. It binds an agent session's lifecycle
+    (grant, kernel-confined execution, mediated egress byte counts, host-observed
+    mounted-file read sets, termination, and revocation or supersession) to offline-verifiable
+    cryptographic evidence compatible with COSE (RFC 9052), CWT (RFC 9597), COSE Receipts
+    (RFC 9942), SCITT Architecture (RFC 9943), COSE Key Thumbprints (RFC 9679), and
+    ML-DSA (RFC 9964). It preserves strict verifier honesty: a verifier checks signatures,
+    canonical digests, chain links, and externally pinned head commitments; it does
+    not assert physical ground truth outside its measurement boundary.</p>"
   language:
   - en
   script:
@@ -40,6 +38,16 @@ relation:
       primary: true
     formattedref:
       content: draft-bailey-scitt-agent-session-receipt-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-bailey-scitt-agent-session-receipt-01
+    docid:
+    - id: draft-bailey-scitt-agent-session-receipt-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-bailey-scitt-agent-session-receipt-01
       format: text/plain
 ext:
   schema-version: v1.0.1
