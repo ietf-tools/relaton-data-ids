@@ -46,7 +46,16 @@ abstract:
     It also states how canonical JSON treats strings, numeric strings, JSON escapes,
     duplicate keys and number tokens, and records boundary vectors and a cross-check
     of signed refusals. It does not change the receipt, log, key set or audit export
-    formats defined in versions -00 and -01.</p>
+    formats defined in versions -00 and -01. Revision -03 keeps the scope strictly
+    on runtime inference-output provenance. It separates issuer-side evidence strength
+    (L1, L2, disclosure, L3) from receiver-side reliance appraisal (ALLOW, REFUSE,
+    NOT_EVALUABLE, STALE) and lifecycle qualification state ("model_qualification_state",
+    "change_authorisation_ref", "evidence_as_of") evaluated outside the issuer's signature;
+    reinforces normative RFC 8785 JCS binding, duplicate-key and non- canonical-number
+    rejection, and strict Ed25519 checks for signed refusals including tool-call digests;
+    and adds one optional upstream provenance hook ("training_provenance_ref") in
+    "r6-draft" linking "weights_hash" to a training receipt ([I-D.wick-ai-training-receipt])
+    and/or an OpenSSF Model Signing bundle.</p>
   language:
   - en
   script:
@@ -82,6 +91,16 @@ relation:
       primary: true
     formattedref:
       content: draft-wick-ai-inference-receipt-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-wick-ai-inference-receipt-03
+    docid:
+    - id: draft-wick-ai-inference-receipt-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wick-ai-inference-receipt-03
       format: text/plain
 ext:
   schema-version: v1.0.1
