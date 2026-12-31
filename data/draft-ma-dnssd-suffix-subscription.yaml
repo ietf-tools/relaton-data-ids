@@ -1,0 +1,46 @@
+---
+schema-version: v1.2.3
+id: draft-ma-dnssd-suffix-subscription
+title:
+- content: Suffix-Based Bulk Subscriptions for DNS Push Notifications
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-ma-dnssd-suffix-subscription
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: "<p>DNS Push Notifications (RFC 8765) allow a client to subscribe to resource
+    records at a given name and receive updates when those records change. In DNS-Based
+    Service Discovery (DNS-SD), a single PTR subscription can track the set of advertised
+    service instances. An instance's SRV or TXT record can change without a corresponding
+    change to its PTR record. Since SUBSCRIBE (RFC 8765) specifies a single name and
+    does not support wildcard matching, tracking these changes requires separate subscriptions
+    for each instance name. This document defines a new DNS Stateful Operations (DSO)
+    Primary TLV for Suffix Subscription. The asterisk in a subscription name such
+    as *._demo._tcp.example.com. matches exactly one label. A single subscription
+    can thus cover records of a given type and class at multiple names in the same
+    zone. The server uses PUSH messages to send matching records and subsequent changes.
+    The client need not issue a new request when records appear at another matching
+    name.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-ma-dnssd-suffix-subscription-00
+    docid:
+    - id: draft-ma-dnssd-suffix-subscription-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ma-dnssd-suffix-subscription-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

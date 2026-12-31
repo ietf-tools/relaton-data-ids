@@ -14,12 +14,14 @@ docid:
   primary: true
 abstract:
 - content: "<p>A traffic engineering coordinator can fail after an ingress has switched
-    a flow but before traffic has drained from its old path. Its successor may also
-    encounter commands issued by the previous coordinator that have yet to reach an
-    ingress. Either condition can invalidate an otherwise feasible recovery plan.
-    This document describes the state needed to distinguish these cases, illustrates
-    the consequences of premature capacity reuse, and proposes test cases for implementations.
-    It specifies no protocol extensions.</p>"
+    a flow but before traffic has drained from its old path. A successor may observe
+    the new selected path while an earlier action can still contribute load to the
+    old resource, or while an earlier command remains unresolved. This document presents
+    a conservative accounting model and implementation test cases for deciding when
+    an old-path capacity claim may be reduced. It discusses how the question relates
+    to existing stateful PCEP and recovery-admission work. It defines no protocol
+    extensions and does not claim that a selected-path report alone proves downstream
+    drain.</p>"
   language:
   - en
   script:
@@ -35,6 +37,16 @@ relation:
       primary: true
     formattedref:
       content: draft-kapiyoldas-teas-recovery-capacity-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kapiyoldas-teas-recovery-capacity-01
+    docid:
+    - id: draft-kapiyoldas-teas-recovery-capacity-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kapiyoldas-teas-recovery-capacity-01
       format: text/plain
 ext:
   schema-version: v1.0.1

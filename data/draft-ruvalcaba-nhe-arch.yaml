@@ -2,8 +2,8 @@
 schema-version: v1.2.3
 id: draft-ruvalcaba-nhe-arch
 title:
-- content: 'An Architecture for Non-Human Entities (NHE): A Reference Model for Persistent,
-    Identity-Bearing Autonomous Agents'
+- content: 'An Architecture for Non-Human Entities (NHE): A Class Model for Applications,
+    Systems, Agents and Synthetic Human Intellect (SHI)'
   language:
   - en
   script:
@@ -14,19 +14,26 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document defines a reference architecture for a Non-Human Entity
-    (NHE): a persistent, identity-bearing autonomous software agent that maintains
-    continuity of memory and identity across sessions and hosts, acts under bounded
-    authority, and produces a tamper-evident record of its reasoning and actions.
-    The document specifies the NHE as a functional artifact: a bounded, inspectable,
-    and terminable software system. It makes no claim that an NHE is alive, sentient,
-    or a moral or legal person, and such claims are explicitly out of scope. The architecture
-    decomposes an NHE into a small set of components joined by well-defined interfaces.
-    Each interface at which two independent implementations must interoperate is a
-    candidate for a separate Standards-Track specification; this document is the informational
-    reference model that names those interfaces and the trust relationships among
-    them. It is intended to frame a suite of companion protocol documents, of which
-    the Hash-Chain Context Transfer Protocol (HCTP) is the first.</p>"
+- content: "<p>This document defines a reference architecture for Non-Human Entities
+    (NHE). An NHE is any non-human software entity that acts: it takes operations
+    on other entities or resources under some grant of authority. NHE is described
+    as an abstract base class. It defines the members every entity has: an identity,
+    declared permissions, an intent source, a contextual baseline, parent and child
+    links, a communication graph and an audit record. Subclasses specialize those
+    members: Application, System or Server, Container, Cluster or Service, Scheduled
+    Job, and Agent. Synthetic Human Intellect (SHI) is a specialized subclass of Agent:
+    an agent that meets the four architectural properties of the SHI framework (memory-as-identity,
+    emergent personality, adversarial resilience and behavioral identity verification).
+    SHI is a subset of NHE, not a synonym for it. Revision -00 of this document defined
+    an NHE as a persistent, identity-bearing autonomous agent only; this revision
+    makes NHE the base of the whole family. The document specifies the NHE as a functional
+    artifact: a bounded, inspectable and terminable software system. It makes no claim
+    that any NHE is alive, sentient, or a moral or legal person, and such claims are
+    explicitly out of scope. It decomposes an NHE into components joined by interfaces,
+    states which members and components each class specializes, separates the acting
+    entity (the NHE) from the credentials it presents (non-human identities), and
+    frames a suite of companion documents, including a companion that specifies how
+    each action an NHE takes is assessed as allowed, intended and normal.</p>"
   language:
   - en
   script:
@@ -42,6 +49,16 @@ relation:
       primary: true
     formattedref:
       content: draft-ruvalcaba-nhe-arch-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-ruvalcaba-nhe-arch-01
+    docid:
+    - id: draft-ruvalcaba-nhe-arch-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-ruvalcaba-nhe-arch-01
       format: text/plain
 ext:
   schema-version: v1.0.1

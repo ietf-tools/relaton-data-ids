@@ -13,16 +13,15 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document specifies SayWhere, an open-source system for encoding
-    geographic coordinates (latitude, longitude, and optional altitude) into human-memorable
-    word phrases and decoding them back to coordinates. The system provides deterministic,
-    reversible encoding with two-layer error detection (per-word parity and optional
-    terminal word-phrase checksum) and supports three-dimensional positioning for
-    multi-level structures. SayWhere introduces hierarchical variable- length phrases
-    with true prefix relationships, enabling precision scaling from regional (1 word)
-    to meter-level accuracy (6 words). The system uses the Bitcoin Improvement Proposal
-    39 (BIP-39) mnemonic wordlist for multilingual support and geohash spatial indexing
-    for efficient location encoding.</p>"
+- content: "<p>This document specifies SayWhere, a system for sharing a location as
+    a short, memorable phrase. For example, a hiker can read the phrase over the radio
+    to tell a rescue team where to search. Neither the hiker nor the team needs a
+    street address or an Internet connection. SayWhere encodes latitude and longitude
+    as one to six English location words. Each additional location word narrows the
+    area. The decoder returns the center and bounds of that area. A parity bit in
+    each word and an optional checksum word help detect transcription errors. A SayWhere
+    Uniform Resource Name (URN) can carry the phrase and an optional altitude in meters
+    above the WGS-84 ellipsoid.</p>"
   language:
   - en
   script:
@@ -48,6 +47,16 @@ relation:
       primary: true
     formattedref:
       content: draft-saywhere-geocoding-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-saywhere-geocoding-02
+    docid:
+    - id: draft-saywhere-geocoding-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-saywhere-geocoding-02
       format: text/plain
 ext:
   schema-version: v1.0.1

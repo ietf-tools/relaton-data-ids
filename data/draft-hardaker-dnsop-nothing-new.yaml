@@ -18,8 +18,10 @@ abstract:
     due to both the size increases and requiring TCP instead of only UDP. Of particular
     note is the expected large increase in records relating to post-quantum signing
     algorithms. To help mitigate, but not entirely prevent, these impacts, this document
-    proposes a new "nothing new" NN flag, a LARGE Redirection Resource record type,
-    and how these can integrate with current and future DNSSEC DNSKEY and RRSIG records.</p>
+    proposes a new "nothing new" (NN) flag that augments the existing Truncation (TC)
+    flag that provides better guidance on when a complete data refresh is required.
+    The net effect of this technique will be reduced bandwidth and latency for both
+    today's and future DNSSEC deployments.</p>
   language:
   - en
   script:
@@ -35,6 +37,16 @@ relation:
       primary: true
     formattedref:
       content: draft-hardaker-dnsop-nothing-new-00
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-hardaker-dnsop-nothing-new-01
+    docid:
+    - id: draft-hardaker-dnsop-nothing-new-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-hardaker-dnsop-nothing-new-01
       format: text/plain
 ext:
   schema-version: v1.0.1
