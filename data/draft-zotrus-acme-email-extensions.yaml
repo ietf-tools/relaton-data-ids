@@ -1,0 +1,45 @@
+---
+schema-version: v1.2.3
+id: draft-zotrus-acme-email-extensions
+title:
+- content: 'ACME Email Challenge Extensions: email-http-00 and email-dns-01'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-zotrus-acme-email-extensions
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: '<p>RFC 8823 defines the "email-reply-00" challenge type for Automatic
+    Certificate Management Environment (ACME) email identifier validation. In operational
+    deployments, requiring Certificate Authorities (CAs) to operate inbound email
+    ingestion, parsing, and reply-verification pipelines creates significant deployment
+    friction, while outbound validation emails may also be blocked or quarantined
+    by enterprise mail gateways. This document specifies two Experimental ACME challenge
+    extensions building on RFC 8823: * "email-http-00": enables clients to submit
+    the email verification code over the ACME HTTPS channel by joining two token parts
+    with a literal dot ("."), minimizing CA-side modifications to existing verification
+    systems. * "email-dns-01": provides a DNS TXT fallback based on a SHA-256 digest
+    of the submitted CSR, scoped to the current order, to reduce round trips when
+    challenge emails cannot be delivered.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-zotrus-acme-email-extensions-00
+    docid:
+    - id: draft-zotrus-acme-email-extensions-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zotrus-acme-email-extensions-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

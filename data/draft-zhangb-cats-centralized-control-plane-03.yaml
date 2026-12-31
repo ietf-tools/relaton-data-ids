@@ -1,0 +1,161 @@
+---
+schema-version: v1.2.3
+id: draft-zhangb-cats-centralized-control-plane-03
+title:
+- content: A Centralized Control Plane for Computing-Aware Traffic Steering
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-zhangb-cats-centralized-control-plane-03
+  type: src
+type: standard
+docid:
+- id: draft-zhangb-cats-centralized-control-plane-03
+  type: Internet-Draft
+  primary: true
+- id: I-D.zhangb-cats-centralized-control-plane
+  type: IETF
+  scope: anchor
+docnumber: I-D.zhangb-cats-centralized-control-plane
+date:
+- type: published
+  value: '2026-12-30'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Bin
+          language:
+          - en
+        - language:
+          - en
+          initial: B
+        formatted_initials:
+          content: B.
+          language:
+          - en
+      surname:
+        content: Zhang
+        language:
+        - en
+      completename:
+        content: Bin Zhang
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Pengcheng Laboratory
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Bowen
+          language:
+          - en
+        - language:
+          - en
+          initial: B
+        formatted_initials:
+          content: B.
+          language:
+          - en
+      surname:
+        content: Shen
+        language:
+        - en
+      completename:
+        content: Bowen Shen
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Harbin Institute of Technology
+  role:
+  - type: author
+- person:
+    name:
+      given:
+        forename:
+        - content: Guanming
+          language:
+          - en
+        - language:
+          - en
+          initial: G
+        formatted_initials:
+          content: G.
+          language:
+          - en
+      surname:
+        content: Zeng
+        language:
+        - en
+      completename:
+        content: Guanming Zeng
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Huawei Technologies
+  role:
+  - type: author
+version:
+- draft: '03'
+revdate: '2026-12-30'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document describes a centralized control-plane implementation
+    of Computing-Aware Traffic Steering (CATS). In the control plane, the C-PS receives
+    service request metadata from an ingress CATS- Forwarder, resolves the requested
+    service to an eligible service contact instance using computing service and network
+    information, and then invokes the PCE's path-computation function for the selected
+    destination. The path-computation request contains a resolved headend, endpoint,
+    and network constraints. After path computation, the C-PS returns a steering binding
+    to the ingress CATS-Forwarder. The binding identifies the selected destination
+    address, the egress CATS-Forwarder, and a realizable path or policy. In the data
+    plane, the ingress forwarder applies the destination replacement and path encapsulation
+    to the first packet and forwards it. The egress forwarder removes the path encapsulation
+    and delivers the packet to the selected service contact instance. Subsequent packets
+    use the installed flow binding, and reverse traffic uses the corresponding return
+    binding.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-zhangb-cats-centralized-control-plane-02
+    docid:
+    - id: draft-zhangb-cats-centralized-control-plane-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhangb-cats-centralized-control-plane-02
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-zhangb-cats-centralized-control-plane-03
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

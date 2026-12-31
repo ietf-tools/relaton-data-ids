@@ -1,0 +1,124 @@
+---
+schema-version: v1.2.3
+id: draft-correa-wysiwys-consent-binding-01
+title:
+- content: 'WYSIWYS Consent Binding: Binding a Human Approval to the Action an Agent
+    Dispatches'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-correa-wysiwys-consent-binding-01
+  type: src
+type: standard
+docid:
+- id: draft-correa-wysiwys-consent-binding-01
+  type: Internet-Draft
+  primary: true
+- id: I-D.correa-wysiwys-consent-binding
+  type: IETF
+  scope: anchor
+docnumber: I-D.correa-wysiwys-consent-binding
+date:
+- type: published
+  value: '2026-12-30'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Cleiton
+          language:
+          - en
+        - language:
+          - en
+          initial: C
+        - language:
+          - en
+          initial: A
+        - language:
+          - en
+          initial: C
+        formatted_initials:
+          content: C. A. C.
+          language:
+          - en
+      surname:
+        content: Bezerra
+        language:
+        - en
+      completename:
+        content: Cleiton Augusto Correa Bezerra
+        language:
+        - en
+  role:
+  - type: author
+version:
+- draft: '01'
+revdate: '2026-12-30'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>Software agents increasingly show a human a surface (a purchase summary,
+    a button, a tool call with its arguments), obtain an approval, and then dispatch
+    an action. In most current agent protocols the approval is not bound to the action:
+    the values the human saw and the payload that is dispatched travel in independent
+    fields, and the state they come from can change between the approval and the dispatch.
+    An agent, or content that steers it, can show one thing and act on another. This
+    document defines a consent binding: a deterministic digest over a canonical encoding
+    of the displayed surface and the resolved action target, optionally signed, carried
+    with the approval. The party that performs the action recomputes the digest from
+    what it is about to do, at the moment it does it, and refuses on any mismatch.
+    The document fixes a byte layout, a carrier object, the verification rule and
+    conformance vectors, and it states which property the binding gives (integrity
+    of the surface about to be acted on) and which it does not (authenticity of what
+    a human actually saw). About This Document This note is to be removed before publishing
+    as an RFC. Earlier versions of this text (v0.1 to v0.4, November and December
+    2026) were archived under the concept DOI 10.5281/zenodo.23933179 [ZENODO]. The
+    canonical byte layout and the conformance vectors are unchanged from v0.2 of that
+    series. Source, vectors and a reference implementation are at https://github.com/cleitonaugusto/wysiwys-
+    consent-binding. Changes from -00 This note is to be removed before publishing
+    as an RFC. * A signature the verifier does not verify against a key it trusts
+    no longer counts as a signature, and a binding that carries one the verifier cannot
+    check is refused (Section 4.1, Section 5). Running a third party's test cases
+    against the reference implementation showed that -00 left this case open. * A
+    mapping now lists by name the fields of the action its surface encodes; for payments
+    the list includes the payee (Section 3). * New text on how the binding composes
+    with a display attestation made at approval time (Section 6), and the corresponding
+    prior art (Appendix B). * Whether an action requires a signed binding is stated
+    to be verifier policy (Section 4.1). * A profile over the JSON Canonicalization
+    Scheme is listed as an open issue (Section 10). * The canonical v1 encoding and
+    the conformance vectors are unchanged.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-correa-wysiwys-consent-binding-00
+    docid:
+    - id: draft-correa-wysiwys-consent-binding-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-correa-wysiwys-consent-binding-00
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-correa-wysiwys-consent-binding-01
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

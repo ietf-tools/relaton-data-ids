@@ -2,7 +2,8 @@
 schema-version: v1.2.3
 id: draft-zhangb-cats-csma-implementation
 title:
-- content: CATS C-SMA Service-Metrics Snapshots and C-SMA-to-C-PS Transport Bindings
+- content: 'CATS Service Metric Reporting for Centralized Deployments: SCI-C-SMA and
+    C-SMA-C-PS Message Specification'
   language:
   - en
   script:
@@ -13,14 +14,20 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>This document defines a service-metrics snapshot published by a CATS
-    Service Metric Agent (C-SMA) to a CATS Path Selector (C-PS). The snapshot conveys
-    service-metric records and their observation window, together with publication
-    context supporting versioning and the FULL, INVALIDATE, and WITHDRAW operations.
-    The document defines the snapshot contract and two transport modes for the C-SMA-to-C-PS
-    interface: Centralized Mode, using YANG-modeled operational state delivered by
-    gNMI, and Distribution Mode, proposing a BGP-LS service-metadata mapping. The
-    BGP-LS mapping is illustrative until its wire encoding and code points are specified.</p>"
+- content: "<p>This document defines service metric messages for centralized CATS
+    deployments, where the CATS Path Selector (C-PS) operates as a logically centralized
+    controller component. It specifies messages exchanged between a Service Contact
+    Instance (SCI) and a CATS Service Metric Agent (C-SMA), and between a C-SMA and
+    a C-PS, including message types, common information elements, interaction patterns,
+    concrete message structures, and processing rules. Dynamic metric observations
+    are carried as metric entry lists, with metric identifiers and metric attributes
+    reused from the CATS metric definition specification. The CATS YANG data model
+    remains the preferred mechanism for managed configuration, including which metrics
+    are collected, sampling intervals, filters, and suppression. The document does
+    not define a specific transport protocol, encoding, wire format, or protocol binding,
+    and it is not intended for widespread distributed flooding of service metrics
+    across forwarding nodes in a routing domain. It identifies the transport capabilities
+    required to support these messages.</p>"
   language:
   - en
   script:
@@ -76,6 +83,16 @@ relation:
       primary: true
     formattedref:
       content: draft-zhangb-cats-csma-implementation-04
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-zhangb-cats-csma-implementation-05
+    docid:
+    - id: draft-zhangb-cats-csma-implementation-05
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-zhangb-cats-csma-implementation-05
       format: text/plain
 ext:
   schema-version: v1.0.1

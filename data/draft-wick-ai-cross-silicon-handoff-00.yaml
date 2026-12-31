@@ -1,0 +1,98 @@
+---
+schema-version: v1.2.3
+id: draft-wick-ai-cross-silicon-handoff-00
+title:
+- content: Cryptographic Protocol and Receipts for Bidirectional 0-ULP Cross-Silicon
+    AI Execution Handoff
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-wick-ai-cross-silicon-handoff-00
+  type: src
+type: standard
+docid:
+- id: draft-wick-ai-cross-silicon-handoff-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.wick-ai-cross-silicon-handoff
+  type: IETF
+  scope: anchor
+docnumber: I-D.wick-ai-cross-silicon-handoff
+date:
+- type: published
+  value: '2026-12-31'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Don
+          language:
+          - en
+        - language:
+          - en
+          initial: D
+        formatted_initials:
+          content: D.
+          language:
+          - en
+      surname:
+        content: Wick
+        language:
+        - en
+      completename:
+        content: Don Wick
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Idemcore (MATEIAM COMPANY LIMITED)
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2026-12-31'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: <p>This document specifies a hardware-agnostic wire protocol, canonical
+    handoff receipt format, and offline verification procedures for bidirectional,
+    bit-identical (0-ULP) mid-execution checkpoint handoff across heterogeneous AI
+    accelerators — including general-purpose GPUs, domain-specific ASICs, NPUs, and
+    radiation-tolerant or edge accelerators. It forms the silicon-layer foundation
+    beneath [I-D.wick-ai-training-receipt] and [I-D.wick-ai-inference-receipt], completing
+    a three-layer verifiable AI provenance stack from heterogeneous silicon execution
+    through training to runtime inference. A cross-silicon handoff receipt ("idemcore-cross-silicon-handoff/v1")
+    is a canonical JSON object identified by a domain-separated SHA-256 digest and
+    optionally wrapped in an Ed25519 signature envelope. It binds sequential execution
+    segments across distinct silicon classes via a continuous cryptographic step-chain
+    digest and canonical one- way resume-state commitments, enabling independent third
+    parties to verify that multi-hop bidirectional handoffs (e.g., Accelerator A -&gt;
+    GPU -&gt; Accelerator A) produce bit-for-bit identical final model states to an
+    uninterrupted single-device run, and to detect silent data corruption or single-event
+    upsets (SEUs) without disclosing proprietary hardware microarchitecture, internal
+    numerical representations, or raw checkpoint layouts.</p>
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-wick-ai-cross-silicon-handoff-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
