@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-schrock-human-authorization-binding
 title:
-- content: Binding Named-Human Authorization Evidence into Agent-Action Records
+- content: Linking a Human Decision to an Agent's Action
   language:
   - en
   script:
@@ -13,14 +13,16 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>An action record may say that a person approved an operation. A relying
-    party needs to verify the evidence and determine whether it covers the operation
-    in the record. This document describes two ways to bind that evidence into an
-    existing record. The record can reference the authorization artifact by digest
-    or embed a claim carrying the approvals. Five requirements govern the binding.
-    The document applies them to SCITT Signed Statements and illustrates how to compare
-    actions across formats and handle changes to a tool definition. The authorization
-    artifact retains its own verification rules.</p>"
+- content: "<p>A supplier receives a signed order. A buyer approved an order. How
+    can the supplier tell whether the buyer approved this one? This document specifies
+    how a record of an action can carry signed evidence of a person's decision or
+    refer to it by digest. A verifier checks the evidence against the record and,
+    when available, the operation the recipient intends to perform. It reports one
+    of four results (approved, refused, mismatch, or unproven) and identifies the
+    limits of the check. The binding lets approval systems and record formats evolve
+    separately. Each describes how to read and verify its own data. The parties still
+    need a common interpretation of the action. The recipient chooses whom to trust
+    and whether to act.</p>"
   language:
   - en
   script:
@@ -46,6 +48,16 @@ relation:
       primary: true
     formattedref:
       content: draft-schrock-human-authorization-binding-01
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-schrock-human-authorization-binding-02
+    docid:
+    - id: draft-schrock-human-authorization-binding-02
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-schrock-human-authorization-binding-02
       format: text/plain
 ext:
   schema-version: v1.0.1

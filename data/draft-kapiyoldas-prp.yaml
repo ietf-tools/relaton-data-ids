@@ -2,7 +2,7 @@
 schema-version: v1.2.3
 id: draft-kapiyoldas-prp
 title:
-- content: 'Peaceful Routing Protocol (PRP): Unified, Multi-Metric Routing Protocol'
+- content: The Peaceful Routing Protocol (PRP)
   language:
   - en
   script:
@@ -13,20 +13,15 @@ docid:
   type: Internet-Draft
   primary: true
 abstract:
-- content: "<p>The Peaceful Routing Protocol (PRP) defines a routing protocol architecture
-    and bounded experimental procedures for selecting and transitioning routing paths
-    across intra-domain, inter-domain, and overlay environments. PRP separates the
-    dissemination of reachability information from policy evaluation, path computation,
-    and capacity-aware forwarding transitions. Candidate paths are first checked against
-    routing policy and feasibility constraints, including available capacity and effective
-    MTU, and are then compared using a deterministic profile of utilization, delay,
-    packet loss, and stability-related attributes. Within a bounded administrative
-    capacity domain, a transition coordinator accounts for reservations on both existing
-    and replacement paths until operation-bound evidence permits the old reservation
-    to be released. The architecture also specifies experimental procedures for preauthorized
-    local repair, coordinator restart, ingress fencing, and recovery of outstanding
-    capacity claims. This document describes the routing architecture, the bounded
-    transition and recovery profiles, and their safety requirements.</p>"
+- content: "<p>This document specifies the Peaceful Routing Protocol (PRP), an experimental
+    multi-metric routing protocol for IPv4. PRP combines link-state routing within
+    a domain with path-vector routing between domains. Routers use signed link-state
+    advertisements to compute separate paths for three traffic classes based on delay,
+    loss, bandwidth, and optional link utilization. They retain equal-cost next hops
+    and precompute loop-free alternates for local repair. Border routers exchange
+    prefix reachability and apply customer, peer, and provider policies. This document
+    defines neighbor discovery, packet formats, authentication, route selection, and
+    the segmentation of large messages in packet version 3.</p>"
   language:
   - en
   script:
@@ -92,6 +87,36 @@ relation:
       primary: true
     formattedref:
       content: draft-kapiyoldas-prp-05
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kapiyoldas-prp-06
+    docid:
+    - id: draft-kapiyoldas-prp-06
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kapiyoldas-prp-06
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kapiyoldas-prp-07
+    docid:
+    - id: draft-kapiyoldas-prp-07
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kapiyoldas-prp-07
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kapiyoldas-prp-08
+    docid:
+    - id: draft-kapiyoldas-prp-08
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kapiyoldas-prp-08
       format: text/plain
 ext:
   schema-version: v1.0.1
