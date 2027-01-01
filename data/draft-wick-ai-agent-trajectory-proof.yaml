@@ -1,0 +1,52 @@
+---
+schema-version: v1.2.3
+id: draft-wick-ai-agent-trajectory-proof
+title:
+- content: End-to-End Cryptographic Proof-of-Trajectory for Verifiable Enterprise
+    AI Agents (ZAGT v1 / ZAGP v1)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+docid:
+- id: draft-wick-ai-agent-trajectory-proof
+  type: Internet-Draft
+  primary: true
+abstract:
+- content: '<p>This document specifies Layer 5 of the verifiable AI trust stack: a
+    compact, self-contained cryptographic Proof-of-Trajectory wire format ("ZAGT"
+    v1) and caller-pinned Enterprise Agent Policy format ("ZAGP" v1) for independently
+    auditing multi-step autonomous AI agent executions. Sitting directly above Layer
+    4 ([I-D.wick-ai-zk-execution-proof]), Layer 5 binds three previously disjoint
+    verification domains into a single hash-chained trajectory bundle: (Layer A) external
+    HTTPS/TLS data provenance with selective disclosure hiding bearer tokens and PII,
+    (Layer B) embedded deterministic AI inference execution proofs ("Idemcore-ZK-PoE")
+    verifying the model weights and reasoning step, and (Layer C) six fail-closed
+    enterprise policy invariants covering tool allowlists, single-transaction and
+    cumulative spend caps, Merkle beneficiary allowlists, prerequisite step ordering
+    and quote freshness, human co- signature thresholds, and zero secret egress. Conforming
+    verifiers execute offline with zero GPU resources, including inside standard web
+    browsers via a standalone WebAssembly module ("verify_zk_agent_trajectory", verified
+    in 44.2 ms median on a 4-step regulated banking wire-transfer trajectory of 1.022
+    MiB with 0 leaked secret bytes). The specification is verifier-focused and prover-opaque,
+    backed by a 10-class adversarial rejection matrix and machine-checked Lean 4 formal
+    proofs (0 sorry, 0 custom axioms).</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: includes
+  bibitem:
+    id: draft-wick-ai-agent-trajectory-proof-00
+    docid:
+    - id: draft-wick-ai-agent-trajectory-proof-00
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wick-ai-agent-trajectory-proof-00
+      format: text/plain
+ext:
+  schema-version: v1.0.1

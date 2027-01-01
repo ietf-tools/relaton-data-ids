@@ -1,0 +1,114 @@
+---
+schema-version: v1.2.3
+id: draft-wick-ai-zk-execution-proof-02
+title:
+- content: Cryptographic Proof Envelope, Caller-Pinned Policy, and Zero-GPU Verification
+    Profile for Verifiable AI Inference Execution
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-wick-ai-zk-execution-proof-02
+  type: src
+type: standard
+docid:
+- id: draft-wick-ai-zk-execution-proof-02
+  type: Internet-Draft
+  primary: true
+- id: I-D.wick-ai-zk-execution-proof
+  type: IETF
+  scope: anchor
+docnumber: I-D.wick-ai-zk-execution-proof
+date:
+- type: published
+  value: '2027-01-01'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Don
+          language:
+          - en
+        - language:
+          - en
+          initial: D
+        formatted_initials:
+          content: D.
+          language:
+          - en
+      surname:
+        content: Wick
+        language:
+        - en
+      completename:
+        content: Don Wick
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Idemcore (MATEIAM COMPANY LIMITED)
+  role:
+  - type: author
+version:
+- draft: '02'
+revdate: '2027-01-01'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: '<p>This document specifies a hardware-agnostic cryptographic proof envelope,
+    a caller-pinned verification policy format ("IDEMPOL1", "IDZKV2P1", and "IDEMV3PL"),
+    101.0-bit ("V2Soundness100Bit") and opt- in 128.0-bit ("V3Soundness128Bit") proven
+    Johnson soundness profiles, zero-public-index Private MoE Routing ("PrivateRoutingProof"),
+    256-token immutable "PagedKVMerkle" commitments, and a zero-GPU WebAssembly (WASM)
+    verification profile for independently verifying that an artificial intelligence
+    (AI) inference output was produced by executing a committed neural network model
+    over a committed prompt and decode transcript. It forms Layer 4 of a four-layer
+    verifiable AI trust stack above [I-D.wick-ai-cross-silicon-handoff] (Layer 1,
+    cross-silicon handoff), [I-D.wick-ai-training-receipt] (Layer 2, Proof-of-Training),
+    and [I-D.wick-ai-inference-receipt] (Layer 3, signed inference receipts). Unlike
+    attestation-only or re-execution schemes that require trusting the operator''s
+    hardware or provisioning equivalent GPU capacity to audit a response, this specification
+    defines a compact, self- contained binary proof bundle verified in milliseconds
+    on commodity CPUs or inside standard web browsers without GPUs. Conforming verifiers
+    enforce an out-of-band caller-pinned TrustedPolicy binding the expected model
+    weight Merkle root, architecture dimensions, prompt and generated token sequences,
+    and minimum cryptographic security parameters prior to checking the proof. The
+    specification is strictly verifier-focused and prover-opaque: it mandates wire
+    formats, deterministic proof identity invariants, and a twelve-class negative
+    security test matrix (N1 through N12) without disclosing or constraining internal
+    prover arithmetic or hardware execution strategies.</p>'
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+relation:
+- type: updates
+  bibitem:
+    id: draft-wick-ai-zk-execution-proof-01
+    docid:
+    - id: draft-wick-ai-zk-execution-proof-01
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-wick-ai-zk-execution-proof-01
+      format: text/plain
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-wick-ai-zk-execution-proof-02
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1
