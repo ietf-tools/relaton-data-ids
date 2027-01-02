@@ -1,0 +1,113 @@
+---
+schema-version: v1.2.3
+id: draft-fabian-majik-signature-00
+title:
+- content: The Majik Signature Envelope Format (MJKSIG)
+  language:
+  - en
+  script:
+  - Latn
+  format: text/plain
+link:
+- content: https://datatracker.ietf.org/doc/html/draft-fabian-majik-signature-00
+  type: src
+type: standard
+docid:
+- id: draft-fabian-majik-signature-00
+  type: Internet-Draft
+  primary: true
+- id: I-D.fabian-majik-signature
+  type: IETF
+  scope: anchor
+docnumber: I-D.fabian-majik-signature
+date:
+- type: published
+  value: '2027-01-01'
+contributor:
+- person:
+    name:
+      given:
+        forename:
+        - content: Josef
+          language:
+          - en
+        - language:
+          - en
+          initial: J
+        - language:
+          - en
+          initial: E
+        - language:
+          - en
+          initial: D
+        - language:
+          - en
+          initial: S
+        formatted_initials:
+          content: J. E. D. S.
+          language:
+          - en
+      surname:
+        content: Fabian
+        language:
+        - en
+      completename:
+        content: Josef Elijah Delos Santos Fabian
+        language:
+        - en
+    affiliation:
+    - organization:
+        name:
+        - content: Majikah Solutions OPC
+  role:
+  - type: author
+version:
+- draft: '00'
+revdate: '2027-01-01'
+language:
+- en
+script:
+- Latn
+abstract:
+- content: "<p>This document specifies the Majik Signature Envelope Format (MJKSIG),
+    a versioned, detached digital-signature envelope using Concise Binary Object Representation
+    (CBOR). The V3 envelope contains one record per distinct signer. Each signer record
+    binds a signer fingerprint, a set of namespaced signature-algorithm identifiers,
+    the corresponding public keys and signature values, an algorithm-tagged content
+    digest, and a mandatory commitment to an issuer-defined envelope policy. The envelope
+    supports multiple independently identified signature algorithms for one signer,
+    embedded public key material for cryptographic verification, issuer-defined signer
+    admission and algorithm rules, required signers and distinct-signer quorum, and
+    an optional authenticated seal over a deterministic-CBOR snapshot of the complete
+    unsealed envelope. The binary container uses a self- identifying header and deterministic
+    CBOR encoding. MJKSIG is a signature-envelope format, not an X.509 certificate
+    profile or public key infrastructure. Embedded public keys allow cryptographic
+    verification without key-directory retrieval, but do not establish real-world
+    identity or trust. Original content remains detached; commitment-only verification
+    does not prove that a separately supplied file matches the signed digest. This
+    document defines the base V3 envelope and does not specify the companion MJKSMAP
+    batch-manifest or MajikTimestamp timestamp-attestation protocols. V3 signer records
+    can authenticate co-signing order by committing each subsequent signer to the
+    immediately preceding immutable signer record. Verification distinguishes cryptographic
+    validity from caller-established signer identity and applies trusted-identity
+    requirements to V3 verification and identity-based policy evaluation. This document
+    is an author-proposed Informational specification prepared for independent review.
+    It does not represent IETF consensus or endorsement.</p>"
+  language:
+  - en
+  script:
+  - Latn
+  format: text/html
+series:
+- type: main
+  title:
+    content: Internet-Draft
+    language:
+    - en
+    script:
+    - Latn
+    format: text/plain
+  number: draft-fabian-majik-signature-00
+doctype: internet-draft
+ext:
+  schema-version: v1.0.1

@@ -20,11 +20,14 @@ abstract:
     operational data without centralizing tenant data. The architecture separates
     agent communication from learning coordination. Existing or emerging agent protocols
     can provide discovery, messaging, authentication, and transport. This document
-    defines the privacy and security requirements for the learning layer: cohort formation,
-    update submission, secure aggregation, differential privacy, privacy accounting,
-    auditability, and model distribution. The document is scoped to cross-tenant and
-    cross-organization settings. It does not define a new agent protocol, a new transport
-    protocol, or a new machine learning algorithm.</p>"
+    defines the privacy and security requirements for the learning layer: authority
+    to contribute, cohort formation, update submission, secure aggregation, differential
+    privacy, privacy accounting for each party that can observe the system, auditability,
+    and model distribution. It also covers agents that learn by exchanging skills,
+    rules, and memory entries instead of model updates, where clipping, noise, and
+    secure aggregation do not apply directly. The document is scoped to cross-tenant
+    and cross-organization settings. It does not define a new agent protocol, a new
+    transport protocol, or a new machine learning algorithm.</p>"
   language:
   - en
   script:
@@ -60,6 +63,16 @@ relation:
       primary: true
     formattedref:
       content: draft-kale-agntcy-federated-privacy-02
+      format: text/plain
+- type: includes
+  bibitem:
+    id: draft-kale-agntcy-federated-privacy-03
+    docid:
+    - id: draft-kale-agntcy-federated-privacy-03
+      type: Internet-Draft
+      primary: true
+    formattedref:
+      content: draft-kale-agntcy-federated-privacy-03
       format: text/plain
 ext:
   schema-version: v1.0.1
